@@ -31,19 +31,12 @@
     ) 
     // {
       nixosConfigurations = {
-        "nixos" = nixpkgs.lib.nixosSystem {
+        "nixos-virtualbox" = nixpkgs.lib.nixosSystem {
           modules = [ 
             ./hosts/default/nixos-configuration.nix
             ./hosts/default/hardware-configuration.nix
 
-            home-manager.nixosModules.home-manager {
-              home-manager.useGlobalPkgs = true;
-              home-manager.useUserPackages = true;
-
-              home-manager.users.everdro1d = import ./home-manager/home.nix;
-              home-manager.backupFileExtension = "backup";
-              home-manager.extraSpecialArgs = { inherit inputs; };
-            }
+            ./home-manager/home-manager-configuration.nix
           ];
           specialArgs = { inherit inputs; };
         };

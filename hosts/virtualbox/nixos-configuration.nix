@@ -1,0 +1,80 @@
+{ config, lib, pkgs, home-manager, ... }:
+
+{
+  boot.loader = {
+    timeout = 10;
+    grub = {
+      enable = true;
+      device = "/dev/sda";
+      useOSProber = true;
+      default = 0;
+    };
+  };
+
+  networking = {
+    hostName = "nixos-virtualbox";
+    enableIPv6 = true;
+    networkmanager = {
+      enable = true;
+      insertNameservers = [
+        "9.9.9.9"
+        "149.112.112.112"
+        "2620:fe::fe"
+        "2620:fe::9"
+      ];
+    };
+    firewall = {
+      enable = true;
+      allowPing = false;
+      allowedTCPPorts = [];
+      allowedUDPPorts = [];
+    };
+  };
+
+  time.timeZone = "America/Edmonton";
+
+  i18n.defaultLocale = "en_CA.UTF-8";
+
+
+  fonts = {
+    fontconfig.enable = true;
+    packages = with pkgs; [
+      corefonts
+      nerd-fonts.jetbrains-mono
+      nerd-fonts.noto
+    ];
+  };
+
+  users.users.everdro1d = {
+    isNormalUser = true;
+    description = "everdro1d";
+    extraGroups = [ "networkmanager" "wheel" ];
+    packages = with pkgs; [];
+  };
+
+  nixpkgs = {
+    config = {
+      allowUnfree = true;
+      pulseaudio = true;
+      permittedInsecurePackages = [];
+      allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [];
+    };
+  };
+
+  environment = {
+    systemPackages = import ../../nixos-packages.nix { inherit pkgs; };
+    sessionVariables = {
+      NIXOS_OZONE_WL = "1";
+    };
+    variables = {
+      EDITOR = "nvim";
+    };
+  };
+
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+
+  programs = import ../../nixos-programs.nix { inherit config pkgs; };
+  services = import ../../nixos-services.nix { inherit config pkgs; };
+
+  system.stateVersion = "25.05";
+}
