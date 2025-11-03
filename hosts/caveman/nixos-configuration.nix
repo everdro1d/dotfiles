@@ -52,7 +52,7 @@
   users.users.everdro1d = {
     isNormalUser = true;
     description = "everdro1d";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [ "networkmanager" "wheel" "input" ];
     packages = with pkgs; [];
   };
 

@@ -15,7 +15,7 @@
       modules-left = [
         "hyprland/workspaces"
 	"custom/divider"
-	"idle_inhibitor"
+	"keyboard-state"
 	"pulseaudio"
 	"network"
 	"custom/divider"
@@ -42,9 +42,9 @@
       };
 
       keyboard-state = {
-        numlock = false;
-        capslock = false;
-        format = "{name}, {icon}";
+        numlock = true;
+        capslock = true;
+        format = "{name} {icon}";
         format-icons = {
             locked = "";
             unlocked = "";
@@ -83,7 +83,7 @@
       };
 
       clock = {
-        format = " {:%I:%M %p   %d/%m} ";
+        format = "{:%d - %I:%M}";
         tooltip-format = ''
           <big>{:%Y %B}</big>
           <tt><small>{calendar}</small></tt>'';

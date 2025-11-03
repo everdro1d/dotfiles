@@ -21,20 +21,20 @@
 }
 
 #waybar {
-	font-family: 'JetBrains Mono Nerd Font',monospace;
-	font-size: 12;
-	font-weight: 400;
+  font-family: 'JetBrains Mono Nerd Font',monospace;
+  font-size: 10;
+  font-weight: 400;
   color: @base04;
   background: @base01;
 }
 
 #workspaces {
-  margin: 0 4px;
+  margin: 0 2px;
 }
 
 #workspaces button {
-  margin: 4px 0;
-  padding: 0 4px;
+  margin: 2px 0;
+  padding: 0 2px;
   color: @base05;
 }
 
@@ -65,7 +65,7 @@
   border-left: none;
 }
 
-#mode, #battery, #cpu, #memory, #network, #pulseaudio, #idle_inhibitor, #backlight, #custom-storage, #custom-updates, #custom-weather, #custom-mail, #clock, #temperature, #language{
+#mode, #battery, #cpu, #memory, #network, #pulseaudio, #idle_inhibitor, #backlight, #custom-storage, #custom-updates, #custom-weather, #custom-mail, #clock, #temperature, #language, #keyboard-state {
   margin: 4px 2px;
   padding: 0 6px;
   background-color: @base02;
@@ -93,12 +93,12 @@
 
 #window {
   font-size: 0.9em;
-	font-weight: 400;
-	font-family: sans-serif;
+  font-weight: 400;
+  font-family: sans-serif;
 }
 
 #language {
-	font-size: 0.9em;
-	font-weight: 500;
-	letter-spacing: -1px;
+  font-size: 0.9em;
+  font-weight: 500;
+  letter-spacing: -1px;
 }
