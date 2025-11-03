@@ -15,5 +15,10 @@
         hello = pkgs.hello;
         default = hello;
       };
+
+      devShells.${system} = rec {
+        kitty = mkShell { buildInputs = [ hello ]; };
+        default = kitty;
+      };
     };
 }
