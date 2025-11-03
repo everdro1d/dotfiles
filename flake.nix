@@ -42,9 +42,7 @@
 
               home-manager.users.everdro1d = import ./home-manager/home.nix;
               home-manager.backupFileExtension = "backup";
-              home-manager.extraSpecialArgs = {
-                inherit inputs;
-              };
+              home-manager.extraSpecialArgs = { inherit inputs; };
             }
           ];
           specialArgs = { inherit inputs; };

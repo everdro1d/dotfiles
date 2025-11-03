@@ -4,7 +4,7 @@
   programs.waybar = {
     enable = true;
     systemd.enable = true;
-    style = builtins.readFile /etc/nixos/home-manager/waybar-style.css;
+    style = builtins.readFile ./raw/waybar-style.css;
 
     settings = [{
       layer = "top";

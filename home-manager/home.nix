@@ -4,8 +4,11 @@
   };
 
   imports = [
+    ./home-programs.nix
+
     ./hypr.nix
     ./waybar.nix
+
     ./git.nix
   ];
 }

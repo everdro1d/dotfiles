@@ -53,7 +53,6 @@
   users.users.everdro1d = {
     isNormalUser = true;
     description = "everdro1d";
-    shell = pkgs.kitty;
     extraGroups = [ "networkmanager" "wheel" ];
     packages = with pkgs; [];
   };
