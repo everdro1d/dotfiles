@@ -9,7 +9,7 @@
     };
     grub = {
       enable = true;
-      device = "nodev";
+      device = "/dev/sda";
       useOSProber = true;
       efiSupport = true;
       default = 0;
