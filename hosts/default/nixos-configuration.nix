@@ -79,8 +79,8 @@
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
-  programs = import ../../nixos-programs.nix { inherit pkgs; };
-  services = import ../../nixos-services.nix { inherit pkgs; };
+  programs = import ../../nixos-programs.nix { inherit config pkgs; };
+  services = import ../../nixos-services.nix { inherit config pkgs; };
 
   system.stateVersion = "25.05";
 }

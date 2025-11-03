@@ -1,3 +1,4 @@
+{ pkgs, ... }:
 {
   getty.autologinUser = "everdro1d";
 
