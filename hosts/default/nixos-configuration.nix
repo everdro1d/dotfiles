@@ -1,12 +1,6 @@
-{ config, pkgs, ... }:
+{ config, lib, pkgs, home-manager, ... }:
 
 {
-  imports =
-    [
-      <home-manager/nixos>
-      ./hardware-configuration.nix
-    ];
-
   boot.loader = {
     timeout = 10;
     efi = {
@@ -46,10 +40,6 @@
 
   i18n.defaultLocale = "en_CA.UTF-8";
 
-  services.xserver.xkb = {
-    layout = "us";
-    variant = "";
-  };
 
   fonts = {
     fontconfig.enable = true;
@@ -67,8 +57,6 @@
     extraGroups = [ "networkmanager" "wheel" ];
     packages = with pkgs; [];
   };
-
-  services.getty.autologinUser = "everdro1d";
 
   nixpkgs = {
     config = {
@@ -91,8 +79,8 @@
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
-  programs = import ../../nixos-programs.nix { inherit pkgs };
-  services = import ../../nixos-services.nix { inherit pkgs };
+  programs = import ../../nixos-programs.nix { inherit pkgs; };
+  services = import ../../nixos-services.nix { inherit pkgs; };
 
   system.stateVersion = "25.05";
 }

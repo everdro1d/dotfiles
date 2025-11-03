@@ -16,14 +16,11 @@
     self, 
     nixpkgs, 
     nixos, 
-    pkgs, 
     flake-utils,
     home-manager
   } 
   @ inputs: 
-  {
-    flake-utils.lib.eachDefaultSystem (
-      system:
+    flake-utils.lib.eachDefaultSystem (system:
       let pkgs = nixpkgs.legacyPackages.${system};
 
       in {
@@ -32,7 +29,7 @@
         devShells = import ./flake-utils/shells.nix { inherit nixpkgs pkgs; };
       }
     ) 
-    {
+    // {
       nixosConfigurations = {
         "nixos" = nixpkgs.lib.nixosSystem {
           modules = [ 
@@ -54,5 +51,4 @@
         };
       };
     };
-  };
 }
