@@ -31,7 +31,10 @@
 
       nixosConfigurations = {
         "nixos" = nixpkgs.lib.nixosSystem {
-          modules = [ ./nixos-configuration.nix ];
+          modules = [ 
+            ./hosts/default/nixos-configuration.nix
+            ./hosts/default/hardware-configuration.nix
+          ];
           specialArgs = { inherit pkgs; };
         };
       };
