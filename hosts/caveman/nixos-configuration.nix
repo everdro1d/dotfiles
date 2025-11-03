@@ -77,6 +77,12 @@
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than +3";
+  };
+
   programs = import ../../nixos-programs.nix { inherit config pkgs; };
   services = import ../../nixos-services.nix { inherit config pkgs; };
 
