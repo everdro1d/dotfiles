@@ -28,5 +28,12 @@
         };
         default = htop;
       };
+
+      nixosConfigurations = {
+        "nixos" = nixpkgs.lib.nixosSystem {
+          modules = [ ./nixos-configuration.nix ];
+          specialArgs = { inherit pkgs; };
+        };
+      };
     };
 }
