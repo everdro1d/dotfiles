@@ -46,8 +46,8 @@
         capslock = true;
         format = "{name} {icon}";
         format-icons = {
-            locked = "";
-            unlocked = "";
+            locked = " ";
+            unlocked = " ";
         };
       };
 
