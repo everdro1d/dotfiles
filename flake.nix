@@ -1,0 +1,26 @@
+{
+  description = "everdro1d's nix flake";
+
+  inputs = {
+    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
+
+  };
+
+  outputs = { nixpkgs }: {
+
+    let
+      system = "x86_64-linux";
+      pkgs = nixpkgs.legacyPackages.${system};
+
+    in with pkgs; {
+
+      packages.${system} = rec {
+        hello = pkgs.hello;
+        default = hello;
+      }
+
+    }
+
+  };
+
+}
