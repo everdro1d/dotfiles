@@ -35,7 +35,6 @@
 
   i18n.defaultLocale = "en_CA.UTF-8";
 
-
   fonts = {
     fontconfig.enable = true;
     packages = with pkgs; [
