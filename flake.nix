@@ -22,11 +22,11 @@
       };
 
       apps.${system} = rec {
-        htop = {
+        btop = {
           type = "app";
-          program = "${pkgs.htop}/bin/htop";
+          program = "${pkgs.btop}/bin/btop";
         };
-        default = htop;
+        default = btop;
       };
     };
 }
