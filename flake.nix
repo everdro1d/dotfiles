@@ -2,41 +2,57 @@
   description = "everdro1d's nix flake";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    nixos.url = "github:nixos/nixpkgs/nixos-unstable";
+    flake-utils.url = "github:numtide/flake-utils";
+
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { nixpkgs, ... }:
-    let
-      system = "x86_64-linux";
-      pkgs = nixpkgs.legacyPackages.${system};
+  outputs = { 
+    self, 
+    nixpkgs, 
+    nixos, 
+    pkgs, 
+    flake-utils,
+    home-manager
+  } 
+  @ inputs: 
+  {
+    flake-utils.lib.eachDefaultSystem (
+      system:
+      let pkgs = nixpkgs.legacyPackages.${system};
 
-    in with pkgs; {
-      packages.${system} = rec {
-        hello = pkgs.hello;
-        default = hello;
-      };
-
-      devShells.${system} = rec {
-        kitty = mkShell { buildInputs = [ hello ]; };
-        default = kitty;
-      };
-
-      apps.${system} = rec {
-        htop = {
-          type = "app";
-          program = "${pkgs.htop}/bin/htop";
-        };
-        default = htop;
-      };
-
+      in {
+        apps = import ./flake-utils/apps.nix { inherit pkgs; };
+        packages = import ./flake-utils/packages.nix { inherit pkgs; };
+        devShells = import ./flake-utils/shells.nix { inherit nixpkgs pkgs; };
+      }
+    ) 
+    {
       nixosConfigurations = {
         "nixos" = nixpkgs.lib.nixosSystem {
           modules = [ 
             ./hosts/default/nixos-configuration.nix
             ./hosts/default/hardware-configuration.nix
+
+            home-manager.nixosModules.home-manager {
+              home-manager.useGlobalPkgs = true;
+              home-manager.useUserPackages = true;
+
+              home-manager.users.everdro1d = import ./home-manager/home.nix;
+              home-manager.backupFileExtension = "backup";
+              home-manager.extraSpecialArgs = {
+                inherit inputs;
+              };
+            }
           ];
-          specialArgs = { inherit pkgs; };
+          specialArgs = { inherit inputs; };
         };
       };
     };
+  };
 }
