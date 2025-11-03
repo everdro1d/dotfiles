@@ -12,12 +12,12 @@
       device = "nodev";
       useOSProber = true;
       efiSupport = true;
-      default = 0;
+      default = 2;
     };
   };
 
   networking = {
-    hostName = "caveman-nixos";
+    hostName = "nixos-caveman";
     enableIPv6 = true;
     networkmanager = {
       enable = true;
