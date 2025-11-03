@@ -9,7 +9,7 @@
     };
     grub = {
       enable = true;
-      device = "/dev/sda";
+      device = "nodev";
       useOSProber = true;
       efiSupport = true;
       default = 0;
@@ -17,7 +17,7 @@
   };
 
   networking = {
-    hostName = "nixos";
+    hostName = "caveman-nixos";
     enableIPv6 = true;
     networkmanager = {
       enable = true;
