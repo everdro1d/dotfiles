@@ -20,5 +20,13 @@
         kitty = mkShell { buildInputs = [ hello ]; };
         default = kitty;
       };
+
+      apps.${system} = rec {
+        htop = {
+          type = "app";
+          program = "${pkgs.htop}/bin/htop";
+        };
+        default = htop;
+      };
     };
 }
