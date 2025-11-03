@@ -1,6 +1,7 @@
 { pkgs, ... }:
 with pkgs; [
   git
+  gh
   vim
   wget
 
