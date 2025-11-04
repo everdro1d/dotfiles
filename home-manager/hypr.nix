@@ -7,7 +7,7 @@
     portalPackage = null;
 
     settings = {
-      monitors = [
+      monitor = [
         "eDP-1,preferred,auto,1.5"
 	"desc:ViewSonic Corporation VA2855 SERIES U2W183860190,preferred,auto,1.5"
 	"desc:Dell Inc. DELL P2319H 9KYM8L3,preferred,auto,1.5,mirror,eDP-1"
