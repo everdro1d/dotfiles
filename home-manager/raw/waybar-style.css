@@ -57,7 +57,7 @@
 }
 
 #tray * {
-  padding: 0 6px;
+  padding: 0 3px;
   border-left: 1px solid @base00;
 }
 
@@ -65,12 +65,17 @@
   border-left: none;
 }
 
-#mode, #battery, #cpu, #memory, #network, #pulseaudio, #idle_inhibitor, #backlight, #custom-storage, #custom-updates, #custom-weather, #custom-mail, #clock, #temperature, #language, #keyboard-state, #powermenu {
+#mode, #battery, #cpu, #memory, #network, #pulseaudio, #idle_inhibitor, #backlight, #custom-storage, #custom-updates, #custom-weather, #custom-mail, #clock, #temperature, #language, #keyboard-state, #custom-powermenu {
   margin: 2px 2px;
-  padding: 0 6px;
+  padding: 0 3px;
   background-color: @base02;
   border-radius: 4px;
-  min-width: 10px;
+  min-width: 20px;
+}
+
+#custom-powermenu {
+  font-size: 11px;
+  padding-right: 4px;
 }
 
 #pulseaudio.muted {
@@ -89,12 +94,6 @@
 
 #temperature.critical {
   color: @base0F;
-}
-
-#window {
-  font-size: 0.9em;
-  font-weight: 400;
-  font-family: sans-serif;
 }
 
 #language {
