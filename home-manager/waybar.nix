@@ -34,6 +34,7 @@
 	"tray"
 	"custom/divider"
         "clock"
+        "custom/powermenu"
       ];
 
       "hyprland/workspaces" = {
@@ -44,10 +45,15 @@
       keyboard-state = {
         numlock = true;
         capslock = true;
-        format = "{name} {icon}";
+	scrolllock = true;
+        format = {
+          "numlock" = "N:{icon} ";
+	  "capslock" = "C:{icon} ";
+	  "scrolllock" = "S:{icon} ";
+	};
         format-icons = {
-            locked = " ";
-            unlocked = " ";
+            locked = "";
+            unlocked = "";
         };
       };
 
@@ -123,6 +129,19 @@
         format = " | ";
         interval = "once";
         tooltip = false;
+      };
+
+      "custom/powermenu" = {
+        format = "⏻";
+	tooltip = false;
+	menu = "on-click";
+	menu-file = "./raw/power-menu.xml";
+	menu-actions = {
+          "shutdown" = "shutdown";
+	  "reboot" = "reboot";
+	  "suspend" = "systemctl suspend";
+	  "hibernate" = "systemctl hibernate";
+	};
       };
     }];
   };
