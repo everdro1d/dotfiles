@@ -11,4 +11,16 @@
 
     ./git.nix
   ];
+
+
+  gtk = {
+    enable = true;
+
+    colorScheme = "dark";
+
+    font = {
+      name = "JetBrains Mono Nerd Font";
+      size = 12;
+    };
+  };
 }
