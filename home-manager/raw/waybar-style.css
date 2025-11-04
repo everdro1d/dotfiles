@@ -70,7 +70,7 @@
   padding: 0 6px;
   background-color: @base02;
   border-radius: 4px;
-  min-width: 20px;
+  min-width: 10px;
 }
 
 #pulseaudio.muted {

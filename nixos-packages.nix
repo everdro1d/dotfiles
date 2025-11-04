@@ -20,6 +20,7 @@ with pkgs; [
   hyprpaper
   hyprpolkitagent
   waybar
+  wlogout
   imagemagick
   anyrun
   

@@ -39,7 +39,7 @@
 	"$mod, V, togglefloating"
 	"$mod SHIFT, V, exec, kitty --class clipse -e 'clipse'"
 	"$mod, R, exec, anyrun"
-	"$mod, P, pseudo"
+	"$mod, P, exec, wlogout"
 	"$mod, J, togglesplit"
 	"$mod, F, exec, firefox"
 	"$mod, A, exec, kitty --class superfile -e 'superfile'"

@@ -131,17 +131,14 @@
         tooltip = false;
       };
 
+      "hyprland/window" = {
+        separate-outputs = true;
+      };
+
       "custom/powermenu" = {
         format = "⏻";
 	tooltip = false;
-	menu = "on-click";
-	menu-file = "./raw/power-menu.xml";
-	menu-actions = {
-          "shutdown" = "shutdown";
-	  "reboot" = "reboot";
-	  "suspend" = "systemctl suspend";
-	  "hibernate" = "systemctl hibernate";
-	};
+        on-click = "wlogout";
       };
     }];
   };
