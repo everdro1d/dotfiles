@@ -133,6 +133,7 @@
 
       "hyprland/window" = {
         separate-outputs = true;
+	max-length = 100;
       };
 
       "custom/powermenu" = {
