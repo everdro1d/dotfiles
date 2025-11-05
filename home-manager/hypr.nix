@@ -3,21 +3,17 @@
 {
   wayland.windowManager.hyprland = {
     enable = true;
+
+    systemd.enable = false;
+    systemd.variables = [ "--all" ];
+    
     package = null;
     portalPackage = null;
 
     settings = {
-      monitor = [
-        # builtin
-        "eDP-1,preferred,auto,1.5"
-
-	# workroom K
-	"desc:ViewSonic Corporation VA2855 SERIES U2W183860190,preferred,auto,1.5"
-	"desc:Dell Inc. DELL P2319H 9KYM8L3,preferred,auto,1.5"
-      ];
-
       exec-once = [
         "clipse -listen"
+        "kanshi"
         "waybar" 
         "hyprpaper"
         "systemctl --user start hyprpolkitagent"
@@ -179,7 +175,6 @@
     #  pkgs.hyprlandPlugins.<plugin>
     #};
 
-    systemd.variables = [ "--all" ];
   };
 
 

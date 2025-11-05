@@ -17,6 +17,7 @@ with pkgs; [
   pipewire
   wireplumber
   
+  kanshi
   hyprpaper
   hyprpolkitagent
   waybar

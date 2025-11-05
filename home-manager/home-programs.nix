@@ -17,4 +17,6 @@
   };
 
   xdg.configFile."hyprpaper".source = config.lib.file.mkOutOfStoreSymlink "./raw/hyprpaper.conf";
+
+  xdg.configFile."uwsm/env".source = "${config.home.sessionVariablesPackage}/etc/profile.d/hm-session-vars.sh";
 }

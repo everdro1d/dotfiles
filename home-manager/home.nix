@@ -8,10 +8,10 @@
 
     ./hypr.nix
     ./waybar.nix
+    ./kanshi.nix
 
     ./git.nix
   ];
-
 
   gtk = {
     enable = true;
@@ -23,4 +23,5 @@
       size = 12;
     };
   };
+
 }

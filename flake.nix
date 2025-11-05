@@ -18,7 +18,7 @@
     nixos, 
     flake-utils,
     home-manager
-  } 
+  }
   @inputs: 
     flake-utils.lib.eachDefaultSystem (system:
       let pkgs = nixpkgs.legacyPackages.${system};
@@ -40,7 +40,7 @@
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
             
-              home-manager.users.everdro1d = import ./home-manager/home.nix;
+              home-manager.users.everdro1d = import ./home-manager/home.nix ;
               home-manager.backupFileExtension = "backup";
               home-manager.extraSpecialArgs = { inherit inputs; };
             }
