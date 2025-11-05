@@ -10,6 +10,8 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    hyprdynamicmonitors.url = "github:fiffeek/hyprdynamicmonitors";
   };
 
   outputs = { 
@@ -17,7 +19,8 @@
     nixpkgs, 
     nixos, 
     flake-utils,
-    home-manager
+    home-manager,
+    hyprdynamicmonitors
   }
   @inputs: 
     flake-utils.lib.eachDefaultSystem (system:
@@ -56,6 +59,10 @@
             home-manager.nixosModules.home-manager {
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
+
+	      home-manager.sharedModules = [
+                inputs.hyprdynamicmonitors.homeManagerModules.default
+              ];
             
               home-manager.users.everdro1d = import ./home-manager/home.nix;
               home-manager.backupFileExtension = "backup";

@@ -1,6 +1,11 @@
+{ config, pkgs, inputs, ... }:
 {
   home = {
     stateVersion = "25.05";
+
+    packages =  [
+      inputs.hyprdynamicmonitors.packages.${pkgs.system}.default
+    ];
   };
 
   imports = [
@@ -8,7 +13,7 @@
 
     ./hypr.nix
     ./waybar.nix
-    ./kanshi.nix
+    ./hyprdynamicmonitors.nix
 
     ./git.nix
   ];

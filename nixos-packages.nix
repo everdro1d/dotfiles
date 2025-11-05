@@ -14,10 +14,10 @@ with pkgs; [
   kitty-themes
   
   mako
+  libnotify
   pipewire
   wireplumber
   
-  kanshi
   hyprpaper
   hyprpolkitagent
   waybar
