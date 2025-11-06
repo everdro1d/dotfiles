@@ -1,0 +1,22 @@
+# Generated with hyprdynamicmonitors freeze.
+# This is a template that you can edit, it is just a starter that pulled your current monitor setup,
+# adjust as needed.
+# You can use templates here etc, see https://github.com/fiffeek/hyprdynamicmonitors/blob/main/examples/basic/hyprconfigs/template.go.tmpl.
+# Monitors are given arbitrary tags (the "monitor" prefix and the ID coming from hyprland).
+# If you are using tui to edit, leave this at the end of your file (the last monitor config applies)
+# and leave the markers.
+# <<<<< TUI AUTO START
+monitor=desc:China Star Optoelectronics Technology Co. Ltd MNG007QX2-2,1920x1200@144.00200,0x0,1.50000000,transform,0,vrr,0
+# <<<<< TUI AUTO END
+
+workspace = 1,monitor:eDP-1,default:true
+workspace = 2,monitor:eDP-1
+
+# Input configuration optimized for laptop
+input {
+    touchpad {
+        natural_scroll = true
+        tap-to-click = true
+        middle_button_emulation = true
+    }
+}

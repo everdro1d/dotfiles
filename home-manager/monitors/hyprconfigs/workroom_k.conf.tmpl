@@ -1,0 +1,11 @@
+{{- $laptop := index .MonitorsByTag "laptop" -}}
+{{- $left := index .MonitorsByTag "left" -}}
+{{- $right := index .MonitorsByTag "right" -}}
+
+monitor=desc:{{$laptop.Description}},disable
+
+monitor=desc:{{$left.Description}},1920x1080@60,0x0,1.25
+monitor=desc:{{$right.Description}},1920x1080@60,1280x0,1.25
+
+workspace = 1,monitor:{{$left.Name}},default:true
+workspace = 2,monitor:{{$right.Name}}

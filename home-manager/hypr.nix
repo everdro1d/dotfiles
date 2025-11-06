@@ -47,7 +47,6 @@
 	"$mod, P, exec, wlogout"
 	"$mod, J, togglesplit"
 	"$mod, F, exec, firefox"
-	"$mod, A, exec, kitty --class superfile -e 'superfile'"
 
 	"$mod, left, movefocus, l"
 	"$mod, right, movefocus, r"
@@ -174,6 +173,10 @@
     #plugins = {
     #  pkgs.hyprlandPlugins.<plugin>
     #};
+
+    extraConfig = ''
+      source = ./monitors.conf
+    '';
 
   };
 
