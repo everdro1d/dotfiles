@@ -7,24 +7,31 @@ with pkgs; [
 
   wl-clipboard
   clipse
+
   htop
-  home-manager
+
+  brightnessctl
+  pamixer
+  bluetui
 
   kitty
   kitty-themes
   
   mako
   libnotify
+
   pipewire
   wireplumber
   
+  home-manager
   hyprpaper
   hyprpolkitagent
   waybar
   wlogout
-  imagemagick
+
   anyrun
   
+  imagemagick
   nwg-look
   cifs-utils  
 ]

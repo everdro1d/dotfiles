@@ -16,8 +16,8 @@
         "hyprland/workspaces"
 	"custom/divider"
 	"keyboard-state"
+	"backlight"
 	"pulseaudio"
-	"network"
 	"custom/divider"
       ];
 
@@ -27,9 +27,11 @@
 
       modules-right = [
 	"custom/divider"
-	"cpu"
+	  #"cpu"
+	  #"temperature"
+	"network"
+	"bluetooth"
 	"memory"
-	"temperature"
 	"battery"
 	"tray"
 	"custom/divider"
@@ -98,7 +100,7 @@
       pulseaudio = {
         format = "{icon} {volume}%";
         tooltip = false;
-        format-muted = " Muted";
+        format-muted = " M";
         on-click = "pamixer -t";
         on-scroll-up = "pamixer -i 5";
         on-scroll-down = "pamixer -d 5";
@@ -110,20 +112,33 @@
           phone = "";
           portable = "";
           car = "";
-          default = [ "" "" "" ];
+          default = [ "" "" ];
         };
       };
 
-      "pulseaudio#microphone" = {
-        format = "{format_source}";
-        tooltip = false;
-        format-source = "{volume}%";
-        format-source-muted = "Muted";
-        on-click = "pamixer --default-source -t";
-        on-scroll-up = "pamixer --default-source -i 5";
-        on-scroll-down = "pamixer --default-source -d 5";
-        scroll-step = 5;
+      backlight = {
+        device = "amdgpu_bl1";
+        format = "{icon} {percent}%";
+	format-icons = {
+	  default = [""];
+	};
       };
+
+      bluetooth = {
+        format-on = " {num_connections}";
+	format-off = "";
+        format-disabled = "󰂲";
+        format-connected = " {device_alias}"; # Display connected device alias
+	format-connected-battery = " {device_alias} {device_battery_percentage}%";
+
+	tooltip-format = "{controller_alias}\t{controller_address}\n\n{num_connections} connected";
+	tooltip-format-connected = "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}";
+	tooltip-format-enumerate-connected = "{device_alias}\t{device_address}";
+	tooltip-format-enumerate-connected-battery = "{device_alias}\t{device_address}\t{device_battery_percentage}%";
+
+        on-click = "kitty --class bluetui -e 'bluetui'";
+      };
+
 
       "custom/divider" = {
         format = " | ";

@@ -32,6 +32,9 @@
         "float,class:(clipse)"
         "size 622 652,class:(clipse)"
 	
+        "float,class:(bluetui)"
+        "size 622 652,class:(bluetui)"
+
 	"opaque,class:^(firefox)$"
       ];
 

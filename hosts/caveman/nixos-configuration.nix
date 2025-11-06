@@ -28,6 +28,7 @@
         "2620:fe::9"
       ];
     };
+    
     firewall = {
       enable = true;
       allowPing = false;
@@ -36,9 +37,11 @@
     };
   };
 
-  hardware.bluetooth = {
-    enable = true;
-    powerOnBoot = true;
+  hardware = {
+    bluetooth = {
+      enable = true;
+      powerOnBoot = true;
+    };
   };
 
   time.timeZone = "America/Edmonton";
@@ -57,7 +60,7 @@
   users.users.everdro1d = {
     isNormalUser = true;
     description = "everdro1d";
-    extraGroups = [ "networkmanager" "wheel" "input" ];
+    extraGroups = [ "networkmanager" "wheel" "input" "audio" "video" ];
     packages = with pkgs; [];
   };
 
