@@ -5,9 +5,9 @@
 
     packages =  [
       inputs.hyprdynamicmonitors.packages.${pkgs.system}.default
+      inputs.gazelle.packages.${pkgs.system}.default
     ];
   };
-
   imports = [
     ./home-programs.nix
 

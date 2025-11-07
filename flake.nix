@@ -12,6 +12,7 @@
     };
 
     hyprdynamicmonitors.url = "github:fiffeek/hyprdynamicmonitors";
+    gazelle.url = "github:everdro1d/gazelle-tui";
   };
 
   outputs = { 
@@ -20,7 +21,8 @@
     nixos, 
     flake-utils,
     home-manager,
-    hyprdynamicmonitors
+    hyprdynamicmonitors,
+    gazelle
   }
   @inputs: 
     flake-utils.lib.eachDefaultSystem (system:
@@ -62,6 +64,7 @@
 
 	      home-manager.sharedModules = [
                 inputs.hyprdynamicmonitors.homeManagerModules.default
+                inputs.gazelle.homeModules.gazelle
               ];
             
               home-manager.users.everdro1d = import ./home-manager/home.nix;

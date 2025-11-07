@@ -14,6 +14,14 @@
         background_opacity = "0.85";
       };
     };
+
+    gazelle = {
+      enable = true;
+
+      settings = {
+        theme = "gruvbox";
+      };
+    };
   };
 
   xdg.configFile."hyprpaper".source = config.lib.file.mkOutOfStoreSymlink "./raw/hyprpaper.conf";
