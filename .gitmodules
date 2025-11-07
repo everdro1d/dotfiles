@@ -1,4 +1,0 @@
-[submodule "home-manager/raw/nvim"]
-	path = home-manager/raw/nvim
-	url = git@github.com:everdro1d/.dotfiles.git
-	branch = neovim
