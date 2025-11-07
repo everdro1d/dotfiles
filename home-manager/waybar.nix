@@ -88,6 +88,8 @@
         format-ethernet = "{ifname}: {ipaddr}/{cidr} 󰖩  up: {bandwidthUpBits} down: {bandwidthDownBits}";
         format-linked = "{ifname} (No IP) 󰖩 ";
         format-wifi = "{essid} ({signalStrength}%) 󰖩 ";
+
+        on-click-right = "kitty --class gazelle -e 'gazelle'";
       };
 
       clock = {

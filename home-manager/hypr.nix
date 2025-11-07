@@ -35,6 +35,9 @@
         "float,class:(bluetui)"
         "size 622 652,class:(bluetui)"
 
+        "float,class:(gazelle)"
+        "size 922 652,class:(gazelle)"
+
 	"opaque,class:^(firefox)$"
       ];
 

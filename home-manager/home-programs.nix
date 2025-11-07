@@ -19,7 +19,7 @@
       enable = true;
 
       settings = {
-        theme = "gruvbox";
+        theme = "tokyo-night";
       };
     };
   };
