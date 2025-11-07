@@ -27,4 +27,7 @@
   xdg.configFile."hyprpaper".source = config.lib.file.mkOutOfStoreSymlink "./raw/hyprpaper.conf";
 
   xdg.configFile."uwsm/env".source = "${config.home.sessionVariablesPackage}/etc/profile.d/hm-session-vars.sh";
+
+  xdg.configFile."nvim".source = "./raw/nvim";
+  xdg.configFile."nvim".recursive = true;
 }
