@@ -28,7 +28,7 @@
         "2620:fe::9"
       ];
     };
-    
+
     firewall = {
       enable = true;
       allowPing = false;
@@ -91,7 +91,9 @@
     options = "--delete-older-than +3";
   };
 
-  programs = import ../../nixos-programs.nix { inherit config pkgs; };
+  security = import ../../nixos-security.nix { inherit pkgs; };
+
+  programs = import ../../nixos-programs.nix { inherit config lib pkgs; };
   services = import ../../nixos-services.nix { inherit config pkgs; };
 
   system.stateVersion = "25.05";

@@ -13,6 +13,7 @@
 
     hyprdynamicmonitors.url = "github:fiffeek/hyprdynamicmonitors";
     gazelle.url = "github:everdro1d/gazelle-tui";
+    neovim-dotfiles.url = "github:everdro1d/neovim-dotfiles";
   };
 
   outputs = { 
@@ -22,7 +23,8 @@
     flake-utils,
     home-manager,
     hyprdynamicmonitors,
-    gazelle
+    gazelle,
+    neovim-dotfiles
   }
   @inputs: 
     flake-utils.lib.eachDefaultSystem (system:
@@ -62,11 +64,12 @@
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
 
-	      home-manager.sharedModules = [
+              home-manager.sharedModules = [
                 inputs.hyprdynamicmonitors.homeManagerModules.default
                 inputs.gazelle.homeModules.gazelle
+                inputs.neovim-dotfiles.homeFiles.nvimConfig
               ];
-            
+
               home-manager.users.everdro1d = import ./home-manager/home.nix;
               home-manager.backupFileExtension = "backup";
               home-manager.extraSpecialArgs = { inherit inputs; };

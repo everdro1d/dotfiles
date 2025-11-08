@@ -6,7 +6,7 @@
 
     systemd.enable = false;
     systemd.variables = [ "--all" ];
-    
+
     package = null;
     portalPackage = null;
 
@@ -14,7 +14,7 @@
       exec-once = [
         "clipse -listen"
         "hyprdynamicmonitors run"
-        "waybar" 
+        "waybar"
         "hyprpaper"
         "systemctl --user start hyprpolkitagent"
       ];
@@ -25,42 +25,46 @@
 
       windowrule = [
         "suppressevent maximize, class:.*"
-	"nofocus,class:^$,title:^$,xwayland:1,floating:1,fullscreen:0,pinned:0"
+        "nofocus,class:^$,title:^$,xwayland:1,floating:1,fullscreen:0,pinned:0"
       ];
 
       windowrulev2 = [
         "float,class:(clipse)"
         "size 622 652,class:(clipse)"
-	
+
         "float,class:(bluetui)"
         "size 622 652,class:(bluetui)"
 
         "float,class:(gazelle)"
         "size 922 652,class:(gazelle)"
 
-	"opaque,class:^(firefox)$"
+        "float,class:(bandwhich)"
+        "size 1125 685,class:(bandwhich)"
+
+        "opaque,class:^(firefox)$"
       ];
 
       "$mod" = "SUPER";
 
       bind = [
-	"$mod, Q, exec, kitty"
-	"$mod, C, killactive"
-	"$mod, M, exit"
-	"$mod, V, togglefloating"
-	"$mod SHIFT, V, exec, kitty --class clipse -e 'clipse'"
-	"$mod, R, exec, anyrun"
-	"$mod, P, exec, wlogout"
-	"$mod, J, togglesplit"
-	"$mod, F, exec, firefox"
+        "$mod, Q, exec, kitty"
+        "$mod, C, killactive"
+        "$mod, M, exit"
+        "$mod, V, togglefloating"
+        "$mod SHIFT, V, exec, kitty --class clipse -e 'clipse'"
+        "$mod, R, exec, anyrun"
+        "$mod, P, exec, wlogout"
+        "$mod, J, togglesplit"
+        "$mod SHIFT, P, exec, hyprpicker -a"
+        "$mod, F, exec, firefox"
 
-	"$mod, left, movefocus, l"
-	"$mod, right, movefocus, r"
-	"$mod, up, movefocus, u"
-	"$mod, down, movefocus, d"
+        "$mod, left, movefocus, l"
+        "$mod, right, movefocus, r"
+        "$mod, up, movefocus, u"
+        "$mod, down, movefocus, d"
 
-	"$mod, S, togglespecialworkspace, magic"
-	"$mod SHIFT, S, movetoworkspace, special:magic"
+        "$mod, S, togglespecialworkspace, magic"
+        "$mod SHIFT, S, movetoworkspace, special:magic"
 
         "$mod SHIFT, left, workspace, e-1"
         "$mod SHIFT, right, workspace, e+1"
@@ -74,13 +78,13 @@
               "$mod, code:1${toString i}, workspace, ${toString ws}"
               "$mod SHIFT, code:1${toString i}, movetoworkspace, ${toString ws}"
             ]
-          )  
+          )
         9)
       );
 
       bindm = [
         "$mod, mouse:272, movewindow"
-	"$mod, mouse:273, resizewindow"
+        "$mod, mouse:273, resizewindow"
       ];
 
       bindel = [
@@ -101,53 +105,52 @@
 
       general = {
         gaps_in = 0; #2
-	gaps_out = 2; #5
+        gaps_out = 0; #5
 
-	border_size = 2;
+        border_size = 1;
 
-	"col.active_border" = "rgba(3C467AFF) rgba(3C47DDEE) 45deg";
-	"col.inactive_border" = "rgba(08245D59)";
+        "col.active_border" = "rgba(DDD8BBFF) rgba(DDD8BBEE) 45deg";
+        "col.inactive_border" = "rgba(DDD8BB59)";
 
-	resize_on_border = true;
+        resize_on_border = true;
 
-	allow_tearing = false;
+        allow_tearing = false;
 
-	layout = "dwindle";
+        layout = "dwindle";
       };
 
       decoration = {
         rounding = 2;
-	rounding_power = 4;
+        rounding_power = 4;
 
         active_opacity = "0.8";
-	inactive_opacity = "0.5";
+        inactive_opacity = "0.5";
 
         blur = {
           enabled = true;
-	  size = 3;
-	  passes = 1;
-	};
+          size = 3;
+          passes = 1;
+        };
 
-	shadow = {
-	  enabled = true;
-	  range = 3;
-	  render_power = 3;
-	  color = "rgba(1a1a1aee)";
-	};
+        shadow = {
+          enabled = true;
+          range = 3;
+          render_power = 3;
+          color = "rgba(1a1a1aee)";
+        };
       };
 
       animations = {
         enabled = true;
 
         bezier = [
-	  "easeOutQuint,0.23,1,0.32,1"
+          "easeOutQuint,0.23,1,0.32,1"
           "easeOutQuint,0.23,1,0.32,1"
           "easeInOutCubic,0.65,0.05,0.36,1"
           "linear,0,0,1,1"
           "almostLinear,0.5,0.5,0.75,1.0"
           "quick,0.15,0,0.1,1"
-
-	];
+        ];
 
         animation = [
           "global, 1, 5, default"
@@ -185,6 +188,5 @@
     '';
 
   };
-
 
 }

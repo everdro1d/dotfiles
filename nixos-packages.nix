@@ -4,6 +4,7 @@ with pkgs; [
   gh
   vim
   wget
+  jq
 
   wl-clipboard
   clipse
@@ -13,25 +14,35 @@ with pkgs; [
   brightnessctl
   pamixer
   bluetui
+  bandwhich
 
   kitty
   kitty-themes
-  
+
+  kanagawa-gtk-theme
+  kanagawa-icon-theme
+
   mako
   libnotify
 
   pipewire
   wireplumber
-  
+
   home-manager
+
+  hyprpicker
   hyprpaper
   hyprpolkitagent
   waybar
   wlogout
 
   anyrun
-  
+
   imagemagick
   nwg-look
-  cifs-utils  
+  cifs-utils
+
+  libgcc
+  clang
+  cargo
 ]

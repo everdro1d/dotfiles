@@ -14,11 +14,11 @@
 
       modules-left = [
         "hyprland/workspaces"
-	"custom/divider"
-	"keyboard-state"
-	"backlight"
-	"pulseaudio"
-	"custom/divider"
+        "custom/divider"
+        "keyboard-state"
+        "backlight"
+        "pulseaudio"
+        "custom/divider"
       ];
 
       modules-center = [
@@ -26,15 +26,15 @@
       ];
 
       modules-right = [
-	"custom/divider"
-	  #"cpu"
-	  #"temperature"
-	"network"
-	"bluetooth"
-	"memory"
-	"battery"
-	"tray"
-	"custom/divider"
+        "custom/divider"
+        "network"
+        "bluetooth"
+        "battery"
+          #"cpu"
+          #"temperature"
+          #"memory"
+        "tray"
+        "custom/divider"
         "clock"
         "custom/powermenu"
       ];
@@ -47,56 +47,24 @@
       keyboard-state = {
         numlock = true;
         capslock = true;
-	scrolllock = true;
+        scrolllock = true;
         format = {
           "numlock" = "N:{icon} ";
-	  "capslock" = "C:{icon} ";
-	  "scrolllock" = "S:{icon} ";
-	};
+          "capslock" = "C:{icon} ";
+          "scrolllock" = "S:{icon} ";
+        };
         format-icons = {
             locked = "";
             unlocked = "";
         };
       };
 
-      battery = { format = "󰁹 {capacity}%"; };
-      
-      cpu = {
-        interval = 10;
-        format = "󰻠 {}%";
-        max-length = 10;
-        on-click = "";
-      };
-      
-      memory = {
-        interval = 30;
-        format = "  {}%";
-        format-alt = " {used:0.1f}G";
-        max-length = 10;
-      };
-
-      tray = {
-        icon-size = 13;
-        tooltip = false;
-        spacing = 10;
-      };
-
-      network = {
-        interval = 1;
-        format-alt = "{ifname}: {ipaddr}/{cidr}";
-        format-disconnected = "Disconnected 󰖪 ";
-        format-ethernet = "{ifname}: {ipaddr}/{cidr} 󰖩  up: {bandwidthUpBits} down: {bandwidthDownBits}";
-        format-linked = "{ifname} (No IP) 󰖩 ";
-        format-wifi = "{essid} ({signalStrength}%) 󰖩 ";
-
-        on-click-right = "kitty --class gazelle -e 'gazelle'";
-      };
-
-      clock = {
-        format = "{:%d - %I:%M}";
-        tooltip-format = ''
-          <big>{:%Y %B}</big>
-          <tt><small>{calendar}</small></tt>'';
+      backlight = {
+        device = "amdgpu_bl1";
+        format = "{icon} {percent}%";
+        format-icons = {
+          default = [""];
+        };
       };
 
       pulseaudio = {
@@ -118,29 +86,80 @@
         };
       };
 
-      backlight = {
-        device = "amdgpu_bl1";
-        format = "{icon} {percent}%";
-	format-icons = {
-	  default = [""];
-	};
+      "hyprland/window" = {
+        separate-outputs = true;
+        max-length = 100;
+      };
+
+      network = {
+        interval = 1;
+        format = "󰖩";
+        format-ethernet = "󰈀";
+        format-linked = "󱚵";
+        format-disconnected = "󰖪";
+
+        tooltip = true;
+        tooltip-format = ''
+          --- Device Info. ---
+          Interface:       {ifname}
+          Gateway:         {gwaddr}
+          Address:         {ipaddr}/{cidr}
+          IPv6:            {cidr6}
+          ---  Connection  ---
+          SSID:            {essid}
+          Bitrate:         ↑ {bandwidthUpBits}
+                           ↓ {bandwidthDownBits}
+          Frequency:       {frequency} GHz
+          Signal Strength: {signalStrength}%'';
+
+        on-click = "kitty --class gazelle -e 'gazelle'";
+        on-click-right = "kitty --class bandwhich -e 'bandwhich'";
       };
 
       bluetooth = {
-        format-on = " {num_connections}";
-	format-off = "";
+        format-on = "󰂯";
+        format-off = "󰂲";
         format-disabled = "󰂲";
-        format-connected = " {device_alias}"; # Display connected device alias
-	format-connected-battery = " {device_alias} {device_battery_percentage}%";
+        format-connected = "󰂯";
+        #format-connected-battery = " {device_alias} {device_battery_percentage}%";
 
-	tooltip-format = "{controller_alias}\t{controller_address}\n\n{num_connections} connected";
-	tooltip-format-connected = "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}";
-	tooltip-format-enumerate-connected = "{device_alias}\t{device_address}";
-	tooltip-format-enumerate-connected-battery = "{device_alias}\t{device_address}\t{device_battery_percentage}%";
+        tooltip-format = "{controller_alias}\t{controller_address}\n\n{num_connections} connected";
+        tooltip-format-connected = "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}";
+        tooltip-format-enumerate-connected = "{device_alias}\t{device_address}";
+        tooltip-format-enumerate-connected-battery = "{device_alias}\t 󰁹 {device_battery_percentage}%\t{device_address}";
 
         on-click = "kitty --class bluetui -e 'bluetui'";
       };
 
+      cpu = {
+        interval = 10;
+        format = "󰻠 {}%";
+        max-length = 10;
+        on-click = "";
+      };
+
+      memory = {
+        interval = 30;
+        format = "  {}%";
+        format-alt = " {used:0.1f}G";
+        max-length = 10;
+      };
+
+      battery = {
+        interval = 1;
+        format = "{icon} {capacity}%";
+        format-charging = "{icon}󱐋{capacity}%";
+        #format-plugged = "{icon}󰚥{capacity}%"; # https://github.com/Alexays/Waybar/pull/4616
+        format-icons = [
+          "󱊡" "󱊢" "󱊣"
+        ];
+      };
+
+      tray = {
+        icon-size = 13;
+        tooltip = false;
+        spacing = 10;
+      };
 
       "custom/divider" = {
         format = " | ";
@@ -148,14 +167,16 @@
         tooltip = false;
       };
 
-      "hyprland/window" = {
-        separate-outputs = true;
-	max-length = 100;
+      clock = {
+        format = "{:%d - %I:%M}";
+        tooltip-format = ''
+          <big>{:%Y %B}</big>
+          <tt><small>{calendar}</small></tt>'';
       };
 
       "custom/powermenu" = {
         format = "⏻";
-	tooltip = false;
+        tooltip = false;
         on-click = "wlogout";
       };
     }];

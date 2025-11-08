@@ -1,19 +1,19 @@
 @define-color base00 #181818;
-@define-color base01 rgba(43, 46, 55, 0.6);
-@define-color base02 rgba(59,62,71,0.8);
-@define-color base03 #585858;
-@define-color base04 #b8b8b8;
-@define-color base05 rgba(216,216,216,0.8);
-@define-color base06 #e8e8e8;
-@define-color base07 #f8f8f8;
+@define-color base01 rgba(54,54,68,0.6); /* bar background - bak:rgba(43, 46, 55, 0.6) */
+@define-color base02 rgba(31,31,40,0.8); /* module background - bak:rgba(59,62,71,0.8) */
+@define-color base03 #614a82; /* active workspace background */
+@define-color base04 #ddd8bb; /* foreground - bak:b8b8b8*/
+@define-color base05 #363644; /* inactive workspace background */
+@define-color base06 #c84053; /* urgent red */
+@define-color base07 rgba(221,216,187,0.4); /* foreground secondary */
 @define-color base08 #ab4642;
 @define-color base09 #dc9656;
 @define-color base0A #f7ca88;
 @define-color base0B #a1b56c;
-@define-color base0C #86c1b9;
+@define-color base0C #4d699b; /* bluetooth blue */
 @define-color base0D #7cafc2;
 @define-color base0E #ba8baf;
-@define-color base0F #a16946;
+@define-color base0F #cc6d00; /* warning orange - bak:a16946 */
 
 * {
   transition: none;
@@ -22,7 +22,7 @@
 
 #waybar {
   font-family: 'JetBrains Mono Nerd Font',monospace;
-  font-size: 10;
+  font-size: 11;
   font-weight: 400;
   color: @base04;
   background: @base01;
@@ -34,20 +34,25 @@
 
 #workspaces button {
   margin: 2px 0;
-  padding: 0 2px;
-  color: @base05;
-}
+  padding: 0;
+  padding-left: 3px;
+  padding-right: 2px;
 
-#workspaces button.visible {
+  min-width: 12px;
+  min-height: 12px;
+
+  border-radius: 999px;
+
+  color: @base04;
+  background-color: @base05;
 }
 
 #workspaces button.active {
-  border-radius: 4px;
-  background-color: @base02;
+  background-color: @base03;
 }
 
 #workspaces button.urgent {
-  color: rgba(238, 46, 36, 1);
+  color: @base06;
 }
 
 #tray {
@@ -67,18 +72,27 @@
 
 #mode, #battery, #cpu, #memory, #network, #pulseaudio, #idle_inhibitor, #backlight, #custom-storage, #custom-updates, #custom-weather, #custom-mail, #clock, #temperature, #language, #keyboard-state, #custom-powermenu, #bluetooth {
   margin: 2px 2px;
-  padding: 0 3px;
+  padding: 0;
+  padding-left: 6px;
+  padding-right: 8px;
   background-color: @base02;
   border-radius: 4px;
-  min-width: 20px;
+  min-width: 10px;
 }
 
 #custom-powermenu {
-  font-size: 11px;
-  padding-right: 4px;
+  min-width: 20px;
 }
 
-#pulseaudio.muted, #bluetooth.disabled {
+#keyboard-state label {
+  color: @base07;
+}
+
+#keyboard-state label.locked {
+  color: @base04;
+}
+
+#pulseaudio.muted, #bluetooth.disabled, #temperature.critical {
   color: @base0F;
 }
 
@@ -86,14 +100,18 @@
   color: @base0C;
 }
 
+#bluetooth {
+  padding-right: 5px;
+}
+
+#bluetooth.off {
+  color: @base07;
+}
+
 #clock {
   margin-left: 0px;
   margin-right: 4px;
   background-color: transparent;
-}
-
-#temperature.critical {
-  color: @base0F;
 }
 
 #language {

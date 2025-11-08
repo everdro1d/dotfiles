@@ -60,11 +60,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1762504696,
-        "narHash": "sha256-iGf/pwF0kJjRGwzVn2KhCfFXtH6aIcipyKatCssAveg=",
+        "lastModified": 1762507597,
+        "narHash": "sha256-JYNr2DqITkKDNoSRAWXdrr7imgdHxGyTghE5erp4NMI=",
         "owner": "everdro1d",
         "repo": "gazelle-tui",
-        "rev": "feee2bb92447ad96082bbf684bbe6302ae382e03",
+        "rev": "7f91e867c9f67a872fb5c518c9439c3284765fa1",
         "type": "github"
       },
       "original": {
@@ -109,6 +109,21 @@
       "original": {
         "owner": "fiffeek",
         "repo": "hyprdynamicmonitors",
+        "type": "github"
+      }
+    },
+    "neovim-dotfiles": {
+      "locked": {
+        "lastModified": 1762632893,
+        "narHash": "sha256-qMrHHQXEju1jN/k/t+9vG341WEAK/BhmulldGjD7Fos=",
+        "owner": "everdro1d",
+        "repo": "neovim-dotfiles",
+        "rev": "5741f750d75697046abfbf640b71d6867cdf36ea",
+        "type": "github"
+      },
+      "original": {
+        "owner": "everdro1d",
+        "repo": "neovim-dotfiles",
         "type": "github"
       }
     },
@@ -182,6 +197,7 @@
         "gazelle": "gazelle",
         "home-manager": "home-manager",
         "hyprdynamicmonitors": "hyprdynamicmonitors",
+        "neovim-dotfiles": "neovim-dotfiles",
         "nixos": "nixos",
         "nixpkgs": "nixpkgs_3"
       }

@@ -8,6 +8,7 @@
       inputs.gazelle.packages.${pkgs.system}.default
     ];
   };
+
   imports = [
     ./home-programs.nix
 
@@ -22,6 +23,16 @@
     enable = true;
 
     colorScheme = "dark";
+
+    theme = {
+      package = pkgs.kanagawa-gtk-theme;
+      name = "Kanagawa-B";
+    };
+
+    iconTheme = {
+      package = pkgs.kanagawa-icon-theme;
+      name = "oomox-Kanagawa";
+    };
 
     font = {
       name = "JetBrains Mono Nerd Font";
