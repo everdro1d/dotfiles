@@ -13,8 +13,8 @@
     ./home-programs.nix
     ./home-directory/home-setup.nix
 
-    ./hypr.nix
     ./waybar.nix
+    ./hypr/hypr.nix
     ./hypr/hyprdynamicmonitors.nix
 
     ./utils/git.nix
