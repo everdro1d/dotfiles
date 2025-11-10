@@ -21,6 +21,9 @@
 
       layerrule = [
         "ignorezero,waybar"
+        "blur,wlogout"
+        "blur,wlogout-wrapper"
+        "blur,logout_dialog"
       ];
 
       windowrule = [
@@ -54,7 +57,7 @@
         "$mod, V, togglefloating"
         "$mod SHIFT, V, exec, kitty --class clipse -e 'clipse'"
         "$mod, R, exec, anyrun"
-        "$mod, P, exec, wlogout"
+        "$mod, P, exec, wlogout-wrapper"
         "$mod, J, togglesplit"
         "$mod SHIFT, P, exec, hyprpicker -a"
         "$mod, F, exec, firefox"

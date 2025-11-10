@@ -19,6 +19,7 @@
 
     ./utils/git.nix
     ./utils/btop.nix
+    ./utils/wlogout.nix
   ];
 
   home.file.".config/hypr/hyprpaper.conf".source = ./raw/hypr/hyprpaper.conf;

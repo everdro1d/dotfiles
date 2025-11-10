@@ -1,0 +1,61 @@
+window {
+  font-family: "JetBrains Mono Nerd Font", monospace;
+  font-size: 24;
+  color: #DDD8BB;
+  background-color: rgba(31,31,40,0.65);
+}
+
+button {
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 50%;
+  background-color: rgba(54,54,68,0.65);
+
+  margin: 2px;
+  padding-top: 100px;
+  padding-bottom: 50px;
+
+  min-width: 150px;
+
+  border: none;
+  border-radius: 20px 20px 20px 20px;
+
+  box-shadow: none;
+  text-shadow: none;
+
+  transition: background-color 0.2s ease-in-out;
+}
+
+button:hover {
+  background-color: rgba(54,54,68,0.8);
+  outline-style: none;
+}
+
+button:focus, button:active {
+	background-color: #614A82;
+	outline-style: none;
+}
+
+#lock {
+    background-image: image(url("/home/everdro1d/.nix-dotfiles/home-manager/raw/utils/wlogout/icons/lock.png"));
+}
+
+#logout {
+    background-image: image(url("/home/everdro1d/.nix-dotfiles/home-manager/raw/utils/wlogout/icons/logout.png"));
+}
+
+#suspend {
+    background-image: image(url("/home/everdro1d/.nix-dotfiles/home-manager/raw/utils/wlogout/icons/suspend.png"));
+}
+
+#hibernate {
+    background-image: image(url("/home/everdro1d/.nix-dotfiles/home-manager/raw/utils/wlogout/icons/hibernate.png"));
+}
+
+#shutdown {
+    background-image: image(url("/home/everdro1d/.nix-dotfiles/home-manager/raw/utils/wlogout/icons/shutdown.png"));
+}
+
+#reboot {
+    background-image: image(url("/home/everdro1d/.nix-dotfiles/home-manager/raw/utils/wlogout/icons/reboot.png"));
+}
