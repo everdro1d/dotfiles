@@ -11,6 +11,7 @@
 
   imports = [
     ./home-programs.nix
+    ./home-directory/home-setup.nix
 
     ./hypr.nix
     ./waybar.nix
