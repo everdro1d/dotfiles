@@ -16,17 +16,17 @@
     neovim-dotfiles.url = "github:everdro1d/neovim-dotfiles";
   };
 
-  outputs = { 
-    self, 
-    nixpkgs, 
-    nixos, 
+  outputs = {
+    self,
+    nixpkgs,
+    nixos,
     flake-utils,
     home-manager,
     hyprdynamicmonitors,
     gazelle,
     neovim-dotfiles
   }
-  @inputs: 
+  @inputs:
     flake-utils.lib.eachDefaultSystem (system:
       let pkgs = nixpkgs.legacyPackages.${system};
 
@@ -35,18 +35,18 @@
         packages = import ./flake-utils/packages.nix { inherit pkgs; };
         devShells = import ./flake-utils/shells.nix { inherit nixpkgs pkgs; };
       }
-    ) 
+    )
     // {
       nixosConfigurations = {
         "nixos-virtualbox" = nixpkgs.lib.nixosSystem {
-          modules = [ 
+          modules = [
             ./hosts/virtualbox/nixos-configuration.nix
             ./hosts/virtualbox/hardware-configuration.nix
 
             home-manager.nixosModules.home-manager {
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
-            
+
               home-manager.users.everdro1d = import ./home-manager/home.nix ;
               home-manager.backupFileExtension = "backup";
               home-manager.extraSpecialArgs = { inherit inputs; };
@@ -56,7 +56,7 @@
         };
 
         "nixos-caveman" = nixpkgs.lib.nixosSystem {
-          modules = [ 
+          modules = [
             ./hosts/caveman/nixos-configuration.nix
             ./hosts/caveman/hardware-configuration.nix
 
@@ -68,7 +68,7 @@
                 inputs.hyprdynamicmonitors.homeManagerModules.default
                 inputs.gazelle.homeModules.gazelle
                 inputs.neovim-dotfiles.homeFiles.nvimConfig
-              ];
+              ] ++ import ./home-manager/modules;
 
               home-manager.users.everdro1d = import ./home-manager/home.nix;
               home-manager.backupFileExtension = "backup";
