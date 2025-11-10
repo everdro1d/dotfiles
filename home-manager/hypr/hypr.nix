@@ -23,6 +23,7 @@
 
       layerrule = [
         "ignorezero,waybar"
+
         "blur,wlogout"
         "blur,wlogout-wrapper"
         "blur,logout_dialog"
