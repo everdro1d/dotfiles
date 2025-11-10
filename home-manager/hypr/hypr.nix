@@ -73,6 +73,9 @@
         "float,class:(bandwhich)"
         "size ${winSize.large},class:(bandwhich)"
 
+        "float,class:(btop)"
+        "size ${winSize.large},class:(btop)"
+
         "opaque,class:^(firefox)$"
         "opaque,class:^(vpv)$"
       ];
