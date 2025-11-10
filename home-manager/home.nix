@@ -22,6 +22,7 @@
   ];
 
   home.file.".config/hypr/hyprpaper.conf".source = ./raw/hypr/hyprpaper.conf;
+  home.file.".vpvrc".source = ./raw/apps/vpv-config;
 
   gtk = {
     enable = true;

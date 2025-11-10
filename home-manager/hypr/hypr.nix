@@ -42,6 +42,7 @@
         "size 1125 685,class:(bandwhich)"
 
         "opaque,class:^(firefox)$"
+        "opaque,class:^(vpv)$"
       ];
 
       "$mod" = "SUPER";

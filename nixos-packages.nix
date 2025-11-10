@@ -10,6 +10,8 @@ with pkgs; [
   zip
   unzip
 
+  # gui tools ---
+  vpv
 
   # tui tools ---
   clipse
