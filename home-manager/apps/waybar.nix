@@ -109,6 +109,7 @@
         format-ethernet = "󰈀";
         format-linked = "󱚵";
         format-disconnected = "󰖪";
+        format-disabled = "󰖪";
 
         tooltip = true;
         tooltip-format = ''
