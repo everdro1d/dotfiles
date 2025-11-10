@@ -12,6 +12,8 @@
 
     settings = {
       exec-once = [
+        "hyprlock"
+
         "clipse -listen"
         "hyprdynamicmonitors run"
         "pgrep -x 'waybar' || waybar"
@@ -134,6 +136,9 @@
           enabled = true;
           size = 3;
           passes = 1;
+          ignore_opacity = true;
+          popups = true;
+          popups_ignorealpha = 0.6;
         };
 
         shadow = {

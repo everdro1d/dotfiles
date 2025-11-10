@@ -38,6 +38,7 @@ with pkgs; [
   hyprpicker
   hyprpaper
   hyprpolkitagent
+  hyprlock
 
   # background tools ---
   libnotify
