@@ -14,7 +14,7 @@
 
     ./hypr.nix
     ./waybar.nix
-    ./hyprdynamicmonitors.nix
+    ./hypr/hyprdynamicmonitors.nix
 
     ./utils/git.nix
     ./utils/btop.nix

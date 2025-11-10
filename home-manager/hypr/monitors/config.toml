@@ -18,7 +18,7 @@ object_path = "/org/freedesktop/UPower/devices/line_power_ADP0"
 
 
 [profiles.laptop_only]
-config_file = "/home/everdro1d/.nix-dotfiles/home-manager/monitors/hyprconfigs/laptop_only.go.tmpl"
+config_file = "./hyprconfigs/laptop_only.go.tmpl"
 config_file_type = "template"
 [profiles.laptop_only.conditions]
 
