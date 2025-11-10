@@ -3,7 +3,7 @@
 {
   programs.waybar = {
     enable = true;
-    style = builtins.readFile ./raw/waybar-style.css;
+    style = builtins.readFile ./../raw/apps/waybar-style.css;
 
     settings = [{
       layer = "top";

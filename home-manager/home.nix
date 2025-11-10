@@ -19,6 +19,7 @@
     ./hypr/hyprlock.nix
     ./hypr/hypridle.nix
 
+    ./apps/waybar.nix
     ./apps/anyrun.nix
 
     ./utils/git.nix
