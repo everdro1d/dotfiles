@@ -16,6 +16,7 @@ with pkgs; [
   # tui tools ---
   clipse
   btop
+  lazygit
   bluetui
   bandwhich
 
