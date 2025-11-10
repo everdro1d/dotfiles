@@ -14,7 +14,7 @@
       exec-once = [
         "clipse -listen"
         "hyprdynamicmonitors run"
-        "waybar"
+        "pgrep -x 'waybar' || waybar"
         "hyprpaper"
         "systemctl --user start hyprpolkitagent"
       ];
