@@ -1,15 +1,17 @@
 { pkgs, ... }:
 with pkgs; [
+  # basic util programs ---
   git
   gh
   vim
   wget
   jq
+  fzf
+  zip
+  unzip
 
   wl-clipboard
   clipse
-
-  htop
 
   brightnessctl
   pamixer
