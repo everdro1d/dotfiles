@@ -56,12 +56,14 @@
         "$mod, Q, exec, kitty"
         "$mod, C, killactive"
         "$mod, M, exit"
+
         "$mod, V, togglefloating"
         "$mod SHIFT, V, exec, kitty --class clipse -e 'clipse'"
+        "$mod SHIFT, P, exec, hyprpicker -a"
+
         "$mod, R, exec, anyrun"
         "$mod, P, exec, wlogout-wrapper"
         "$mod, J, togglesplit"
-        "$mod SHIFT, P, exec, hyprpicker -a"
         "$mod, F, exec, firefox"
 
         "$mod, left, movefocus, l"
