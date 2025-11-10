@@ -153,6 +153,15 @@
         format-icons = [
           "󱊡" "󱊢" "󱊣"
         ];
+
+        states = {
+          "warning" = 30;
+          "critical" = 15;
+        };
+
+        tooltip-format = "Battery at: {capacity}%\nEmpty in {time}";
+        tooltip-format-plugged = "Battery at: {capacity}%\nEmpty in (estimating...)";
+        tooltip-format-charging = "Battery at: {capacity}%\nFully charged in {time}";
       };
 
       tray = {
