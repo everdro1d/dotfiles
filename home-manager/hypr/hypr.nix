@@ -118,7 +118,7 @@
         border_size = 1;
 
         "col.active_border" = "rgba(DDD8BBFF) rgba(DDD8BBEE) 45deg";
-        "col.inactive_border" = "rgba(DDD8BB59)";
+        "col.inactive_border" = "rgba(614A82EE)";
 
         resize_on_border = true;
 
