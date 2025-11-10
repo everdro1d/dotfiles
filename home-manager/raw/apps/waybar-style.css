@@ -47,6 +47,10 @@
   background-color: @base05;
 }
 
+#workspaces button:hover {
+  background-color: @base07;
+}
+
 #workspaces button.active {
   background-color: @base03;
 }
