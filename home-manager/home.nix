@@ -16,7 +16,7 @@
     ./waybar.nix
     ./hyprdynamicmonitors.nix
 
-    ./git.nix
+    ./utils/git.nix
   ];
 
   gtk = {
