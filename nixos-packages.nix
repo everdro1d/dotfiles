@@ -10,41 +10,47 @@ with pkgs; [
   zip
   unzip
 
-  wl-clipboard
-  clipse
 
-  brightnessctl
-  pamixer
+  # tui tools ---
+  clipse
   btop
   bluetui
   bandwhich
 
+  # kitty terminal ---
   kitty
   kitty-themes
 
+  # theme stuff ---
   kanagawa-gtk-theme
   kanagawa-icon-theme
 
-  mako
-  libnotify
-
-  pipewire
-  wireplumber
-
+  # system utities ---
   home-manager
+  mako
+  wlogout
+  anyrun
+  waybar
 
+  # hyprland additions ---
   hyprpicker
   hyprpaper
   hyprpolkitagent
-  waybar
-  wlogout
 
-  anyrun
-
+  # background tools ---
+  libnotify
+  pipewire
+  wireplumber
+  brightnessctl
+  pamixer
+  wl-clipboard
   imagemagick
+
+  # not so background tools ---
   nwg-look
   cifs-utils
 
+  # code libs ---
   libgcc
   clang
   cargo
