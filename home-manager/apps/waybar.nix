@@ -188,10 +188,29 @@
       };
 
       clock = {
-        format = "{:%d - %I:%M}";
+        interval = 1;
         tooltip-format = ''
-          <big>{:%Y %B}</big>
+          <big>|D {:%Y-%m-%d  |
+          |T %H:%M:%S}    |</big>
           <tt><small>{calendar}</small></tt>'';
+
+        calendar = {
+          mode = "year";
+          mode-mon-col = 3;
+          weeks-pos = "right";
+
+          format = {
+            months = "<span color='#DDD8BB'><b>{}</b></span>";
+            days = "<span color='#827F7A'><b>{}</b></span>";
+            weeks = "<span color='#614A82'><b>W{}</b></span>";
+            weekdays = "<span color='#CC6D00'><b>{}</b></span>";
+            today = "<span color='#DDD8BB' background='#C84053'><b><u>{}</u></b></span>";
+          };
+        };
+
+        actions = {
+          on-click-right = "mode";
+        };
       };
 
       "custom/powermenu" = {
