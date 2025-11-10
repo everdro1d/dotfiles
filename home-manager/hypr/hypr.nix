@@ -34,18 +34,44 @@
         "nofocus,class:^$,title:^$,xwayland:1,floating:1,fullscreen:0,pinned:0"
       ];
 
-      windowrulev2 = [
+      windowrulev2 = let
+        winSize = {
+          # Calculate floating window size based on terminal cell sizing
+          # in reference to another window.
+          # 1. Pick a window size and launch
+          # 2. Note window size and current cell size
+          # 3. Resize window and note down new cell size
+          # 4. Scale each input x, y based on original and target values
+          #
+          # X = x * (A1 / B1) | 50 * (622 / 66) ~= 472
+          # Y = y * (A2 / B2) | 25 * (652 / 30) ~= 542
+          #
+          # Where:
+          #   A1, A2 = reference window size
+          #   B1, B2 = reference cell size
+          #   x, y   = new cell size
+          #   X, Y   = new window size
+          extraSmall = "472 542";
+          small = "622 652";
+          medium = "922 652";
+          large = "1125 685";
+          downscaleFullscreen = "1280 800";
+          fullscreen = "1920 1200";
+          upscaleFullscreen = "3840 2400";
+        };
+      in [
+        # --- utility tools ---
         "float,class:(clipse)"
-        "size 622 652,class:(clipse)"
+        "size ${winSize.small},class:(clipse)"
 
         "float,class:(bluetui)"
-        "size 622 652,class:(bluetui)"
+        "size ${winSize.small},class:(bluetui)"
 
         "float,class:(gazelle)"
-        "size 922 652,class:(gazelle)"
+        "size ${winSize.medium},class:(gazelle)"
 
         "float,class:(bandwhich)"
-        "size 1125 685,class:(bandwhich)"
+        "size ${winSize.large},class:(bandwhich)"
 
         "opaque,class:^(firefox)$"
         "opaque,class:^(vpv)$"
