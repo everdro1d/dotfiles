@@ -13,7 +13,6 @@
     ./home-programs.nix
     ./home-directory/home-setup.nix
 
-    ./waybar.nix
     ./hypr/hypr.nix
     ./hypr/hyprdynamicmonitors.nix
     ./hypr/hyprlock.nix
