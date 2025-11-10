@@ -84,8 +84,8 @@
   min-width: 10px;
 }
 
-#custom-powermenu {
-  min-width: 20px;
+#keyboard-state {
+  padding-right: 4px;
 }
 
 #keyboard-state label {
@@ -118,10 +118,11 @@
   background-color: transparent;
 }
 
-#language {
-  font-size: 0.9em;
-  font-weight: 500;
-  letter-spacing: -1px;
+#custom-powermenu {
+  min-width: 12px;
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
 
 #custom-divider {
   font-size: 12;
