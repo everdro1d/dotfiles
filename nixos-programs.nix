@@ -1,7 +1,9 @@
 { config, lib, pkgs, ... }:
 {
   hyprland.enable = true;
+
   git.enable = true;
+
   neovim = {
     enable = true;
     viAlias = true;
