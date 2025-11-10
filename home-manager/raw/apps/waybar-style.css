@@ -29,11 +29,11 @@
 }
 
 #workspaces {
-  margin: 0 2px;
+  margin: 2px 2px;
 }
 
 #workspaces button {
-  margin: 2px 0;
+  margin: 2px 1px;
   padding: 0;
   padding-left: 3px;
   padding-right: 2px;
