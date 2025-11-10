@@ -37,6 +37,7 @@
         "tray"
         "custom/divider"
         "clock"
+        "custom/divider"
         "custom/powermenu"
       ];
 
