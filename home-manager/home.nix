@@ -17,6 +17,7 @@
     ./hyprdynamicmonitors.nix
 
     ./utils/git.nix
+    ./utils/btop.nix
   ];
 
   gtk = {
