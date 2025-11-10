@@ -19,6 +19,9 @@ with pkgs; [
   bluetui
   bandwhich
 
+  # tui games ---
+  vitetris
+
   # kitty terminal ---
   kitty
   kitty-themes

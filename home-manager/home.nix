@@ -28,6 +28,7 @@
 
   home.file.".config/hypr/hyprpaper.conf".source = ./raw/hypr/hyprpaper.conf;
   home.file.".vpvrc".source = ./raw/apps/vpv-config;
+  home.file.".vitetris".source = ./raw/apps/.vitetris;
 
   gtk = {
     enable = true;

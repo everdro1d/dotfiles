@@ -76,6 +76,10 @@
         "float,class:(btop)"
         "size ${winSize.large},class:(btop)"
 
+        # --- tui games ---
+        "float,class:(tetris)"
+        "size ${winSize.extraSmall},class:(tetris)"
+
         "opaque,class:^(firefox)$"
         "opaque,class:^(vpv)$"
       ];
