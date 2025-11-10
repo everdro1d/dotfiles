@@ -19,6 +19,7 @@ with pkgs; [
   lazygit
   bluetui
   bandwhich
+  tplay
 
   # tui games ---
   vitetris

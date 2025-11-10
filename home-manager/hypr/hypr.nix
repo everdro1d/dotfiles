@@ -76,12 +76,17 @@
         "float,class:(btop)"
         "size ${winSize.large},class:(btop)"
 
+        "float,class:(tplay)"
+        "size ${winSize.upscaleFullscreen },class:(tplay)"
+
         # --- tui games ---
         "float,class:(tetris)"
         "size ${winSize.extraSmall},class:(tetris)"
 
+        # --- apps ---
         "opaque,class:^(firefox)$"
         "opaque,class:^(vpv)$"
+        "opaque,class:(tplay)"
       ];
 
       "$mod" = "SUPER";
