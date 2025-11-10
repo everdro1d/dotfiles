@@ -198,6 +198,7 @@
         format = "⏻";
         tooltip = false;
         on-click = "wlogout-wrapper";
+        on-click-right = "kitty --class btop -e 'btop'";
       };
     }];
   };
