@@ -54,6 +54,7 @@
 
       "ncd" = "nvim_cd .";
       ":q" = "exit";
+      "lg" = "lazygit";
     };
   };
 
