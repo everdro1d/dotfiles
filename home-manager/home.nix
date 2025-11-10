@@ -17,6 +17,7 @@
     ./hypr/hypr.nix
     ./hypr/hyprdynamicmonitors.nix
     ./hypr/hyprlock.nix
+    ./hypr/hypridle.nix
 
     ./utils/git.nix
     ./utils/btop.nix
