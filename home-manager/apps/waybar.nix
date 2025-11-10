@@ -197,7 +197,7 @@
       "custom/powermenu" = {
         format = "⏻";
         tooltip = false;
-        on-click = "wlogout";
+        on-click = "wlogout-wrapper";
       };
     }];
   };
