@@ -19,6 +19,8 @@
     ./hypr/hyprlock.nix
     ./hypr/hypridle.nix
 
+    ./apps/anyrun.nix
+
     ./utils/git.nix
     ./utils/btop.nix
     ./utils/wlogout.nix
