@@ -162,7 +162,7 @@
       };
 
       "custom/divider" = {
-        format = " | ";
+        format = "|";
         interval = "once";
         tooltip = false;
       };
