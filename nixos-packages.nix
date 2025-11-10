@@ -13,6 +13,7 @@ with pkgs; [
 
   brightnessctl
   pamixer
+  btop
   bluetui
   bandwhich
 
