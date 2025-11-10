@@ -189,6 +189,7 @@
 
       clock = {
         interval = 1;
+        format = "{:%d - %H:%M}";
         tooltip-format = ''
           <big>|D {:%Y-%m-%d  |
           |T %H:%M:%S}    |</big>
