@@ -178,7 +178,7 @@
       };
 
       tray = {
-        icon-size = 13;
+        icon-size = 11;
         tooltip = false;
         spacing = 10;
       };

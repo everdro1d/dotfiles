@@ -56,7 +56,7 @@
 }
 
 #workspaces button.urgent {
-  color: @base06;
+  background-color: @base06;
 }
 
 #mode, #battery, #cpu, #memory, #network, #pulseaudio, #idle_inhibitor, #backlight, #custom-storage, #custom-updates, #custom-weather, #custom-mail, #clock, #temperature, #language, #keyboard-state, #custom-powermenu, #bluetooth {
