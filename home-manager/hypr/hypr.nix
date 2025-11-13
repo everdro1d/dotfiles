@@ -77,7 +77,10 @@
         "size ${winSize.large},class:(btop)"
 
         "float,class:(tplay)"
-        "size ${winSize.upscaleFullscreen },class:(tplay)"
+        "size ${winSize.upscaleFullscreen},class:(tplay)"
+
+        "float,class:(bashmount)"
+        "size ${winSize.medium},class:(bashmount)"
 
         # --- tui games ---
         "float,class:(tetris)"
