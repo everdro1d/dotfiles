@@ -10,6 +10,8 @@ with pkgs; [
   zip
   unzip
 
+  # advanced utils & tools ---
+
   # gui tools ---
   vpv
 
@@ -20,6 +22,7 @@ with pkgs; [
   bluetui
   bandwhich
   tplay
+  bashmount
 
   # tui games ---
   vitetris
@@ -45,6 +48,8 @@ with pkgs; [
   hyprpolkitagent
   hypridle
   hyprlock
+
+  # server type utils
 
   # background tools ---
   libnotify
