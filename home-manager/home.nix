@@ -1,9 +1,24 @@
 { pkgs, inputs, ... }:
+let
+  # create wrappers for tuis that should be floating windows
+  # but are should not be bound to keybinds or automated
+  # games = play- | tools = run-
+  play-tetris = pkgs.writeShellScriptBin "play-tetris" ''
+    pgrep -x "tetris" > /dev/null || kitty --class tetris tetris -hiscores $HOME/.tetris-highscores
+  '';
+
+  run-bashmount = pkgs.writeShellScriptBin "run-bashmount" ''
+    pgrep -x "bashmount" > /dev/null || kitty --class bashmount bashmount
+  '';
+in
 {
   home = {
     stateVersion = "25.05";
 
     packages =  [
+      play-tetris
+      run-bashmount
+
       inputs.hyprdynamicmonitors.packages.${pkgs.system}.default
       inputs.gazelle.packages.${pkgs.system}.default
     ];
