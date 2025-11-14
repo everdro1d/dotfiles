@@ -93,6 +93,7 @@
         "opaque,class:^(firefox)$"
         "opaque,class:^(qimgv)$"
         "opaque,class:^(tplay)$"
+        "opaque,class:^(spotify)$"
       ];
 
       "$mod" = "SUPER";

@@ -15,6 +15,7 @@ with pkgs; [
 
   # gui tools ---
   qimgv
+  spotify
 
   # tui tools ---
   clipse
