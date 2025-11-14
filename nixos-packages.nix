@@ -11,6 +11,7 @@ with pkgs; [
   unzip
 
   # advanced utils & tools ---
+  yt-dlp
 
   # gui tools ---
   qimgv
