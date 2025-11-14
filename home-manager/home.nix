@@ -10,6 +10,10 @@ let
   run-bashmount = pkgs.writeShellScriptBin "run-bashmount" ''
     pgrep -x "bashmount" > /dev/null || kitty --class bashmount bashmount
   '';
+
+  run-tplay = pkgs.writeShellScriptBin "run-tplay" ''
+    builtins.readFile ./raw/utils/tplay-special.sh
+  '';
 in
 {
   home = {
@@ -18,6 +22,7 @@ in
     packages =  [
       play-tetris
       run-bashmount
+      run-tplay
 
       inputs.hyprdynamicmonitors.packages.${pkgs.system}.default
       inputs.gazelle.packages.${pkgs.system}.default

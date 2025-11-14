@@ -26,10 +26,6 @@
     };
   };
 
-  # define custom pkgs
-  home.packages = with pkgs; [
-    (writeShellScriptBin "run-tplay" (builtins.readFile ./raw/utils/tplay-special.sh))
-  ];
   xdg = {
     configFile."uwsm/env".source = "${config.home.sessionVariablesPackage}/etc/profile.d/hm-session-vars.sh";
   };
