@@ -91,8 +91,8 @@
 
         # --- apps ---
         "opaque,class:^(firefox)$"
-        "opaque,class:(tplay)"
         "opaque,class:^(qimgv)$"
+        "opaque,class:^(tplay)$"
       ];
 
       "$mod" = "SUPER";
