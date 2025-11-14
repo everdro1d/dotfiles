@@ -50,6 +50,12 @@ in
 
     colorScheme = "dark";
 
+    cursorTheme = {
+      package = pkgs.vimix-cursors;
+      name = "Vimix-cursors";
+      size = 20;
+    };
+
     theme = {
       package = pkgs.kanagawa-gtk-theme;
       name = "Kanagawa-B";

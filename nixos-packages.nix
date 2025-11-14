@@ -34,6 +34,7 @@ with pkgs; [
   # theme stuff ---
   kanagawa-gtk-theme
   kanagawa-icon-theme
+  vimix-cursors
 
   # system utities ---
   home-manager

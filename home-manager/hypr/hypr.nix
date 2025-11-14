@@ -13,6 +13,7 @@
     settings = {
       exec-once = [
         "hyprlock"
+        "sleep 0.2 && hyprctl setcursor Vimix-cursors 20"
 
         "clipse -listen"
         "hyprdynamicmonitors run"
