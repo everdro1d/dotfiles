@@ -34,6 +34,7 @@
           #"cpu"
           #"temperature"
           #"memory"
+        "mpris"
         "tray"
         "custom/divider"
         "clock"
@@ -175,6 +176,24 @@
         tooltip-format = "Battery at: {capacity}%\nEmpty in {time}";
         tooltip-format-plugged = "Battery at: {capacity}%\nEmpty in (estimating...)";
         tooltip-format-charging = "Battery at: {capacity}%\nFully charged in {time}";
+      };
+
+      mpris = {
+        player = "spotify";
+        interval = 0;
+
+        format = "{player_icon}";
+        format-playing = "{player_icon}";
+        format-paused = "{player_icon}";
+        format-stopped = "{player_icon}";
+
+        tooltip = true;
+        tooltip-format = "{player_icon} {artist} - {title}\n{album}\n{position}/{length}";
+
+        player-icons.spotify = "";
+
+        on-click = "hyprctl dispatch togglespecialworkspace spotify";
+        on-click-right = "playerctl --player=spotify play-pause";
       };
 
       tray = {

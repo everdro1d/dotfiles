@@ -20,6 +20,8 @@
         "pgrep -x 'waybar' || waybar"
         "hyprpaper"
         "systemctl --user start hyprpolkitagent"
+
+        "spotify"
       ];
 
       layerrule = [
@@ -93,7 +95,9 @@
         "opaque,class:^(firefox)$"
         "opaque,class:^(qimgv)$"
         "opaque,class:^(tplay)$"
+
         "opaque,class:^(spotify)$"
+        "workspace special:spotify silent,class:^(spotify)$"
       ];
 
       "$mod" = "SUPER";

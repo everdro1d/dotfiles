@@ -59,7 +59,7 @@
   background-color: @base06;
 }
 
-#mode, #battery, #cpu, #memory, #network, #pulseaudio, #idle_inhibitor, #backlight, #custom-storage, #custom-updates, #custom-weather, #custom-mail, #clock, #temperature, #language, #keyboard-state, #custom-powermenu, #bluetooth {
+#mode, #battery, #cpu, #memory, #network, #pulseaudio, #idle_inhibitor, #backlight, #custom-storage, #custom-updates, #custom-weather, #custom-mail, #clock, #temperature, #language, #keyboard-state, #custom-powermenu, #bluetooth, #mpris {
   margin: 2px 2px;
   padding: 0;
   padding-left: 6px;

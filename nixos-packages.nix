@@ -59,6 +59,7 @@ with pkgs; [
   pipewire
   wireplumber
   brightnessctl
+  playerctl
   pamixer
   wl-clipboard
   imagemagick
