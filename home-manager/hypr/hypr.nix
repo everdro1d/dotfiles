@@ -77,6 +77,8 @@
         "float,class:(btop)"
         "size ${winSize.large},class:(btop)"
 
+        "float,class:(qimgv)"
+
         "float,class:(tplay)"
         "size ${winSize.upscaleFullscreen},class:(tplay)"
 
@@ -89,8 +91,8 @@
 
         # --- apps ---
         "opaque,class:^(firefox)$"
-        "opaque,class:^(vpv)$"
         "opaque,class:(tplay)"
+        "opaque,class:^(qimgv)$"
       ];
 
       "$mod" = "SUPER";

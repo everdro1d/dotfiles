@@ -13,7 +13,7 @@ with pkgs; [
   # advanced utils & tools ---
 
   # gui tools ---
-  vpv
+  qimgv
 
   # tui tools ---
   clipse
