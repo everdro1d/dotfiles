@@ -161,6 +161,10 @@
         ", XF86AudioPrev, exec, playerctl previous"
       ];
 
+      input = {
+        numlock_by_default = true;
+      };
+
       general = {
         gaps_in = 0; #2
         gaps_out = 0; #5
