@@ -93,6 +93,7 @@
 
         # --- apps ---
         "opaque,class:^(firefox)$"
+        "opaque,class:^(vivaldi-stable)$"
         "opaque,class:^(qimgv)$"
         "opaque,class:^(tplay)$"
 
