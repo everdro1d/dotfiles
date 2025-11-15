@@ -41,6 +41,7 @@ in
     ./apps/waybar.nix
     ./apps/anyrun.nix
 
+    ./utils/mako.nix
     ./utils/git.nix
     ./utils/btop.nix
     ./utils/wlogout.nix

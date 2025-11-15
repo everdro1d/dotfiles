@@ -1,0 +1,31 @@
+{ ... }:
+{
+  services.mako = {
+    enable = true;
+    settings = {
+      "actionable=true" = {
+        anchor = "top-left";
+      };
+      actions = true;
+      anchor = "top-right";
+      layer = "top";
+
+      background-color = "#1F1F28";
+      text-color = "#DDD8BB";
+
+      border-color = "#614A82";
+      border-radius = 2;
+
+      default-timeout = 6500;
+      ignore-timeout = false;
+
+      icons = true;
+      markup = true;
+
+      margin = 10;
+
+      width = 250;
+      height = 100;
+    };
+  };
+}
