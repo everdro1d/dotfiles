@@ -16,6 +16,7 @@ with pkgs; [
   # gui tools ---
   qimgv
   spotify
+  protonvpn-gui
 
   # tui tools ---
   clipse

@@ -20,6 +20,8 @@
         "pgrep -x 'waybar' || waybar"
         "hyprpaper"
         "systemctl --user start hyprpolkitagent"
+
+        "protonvpn-app"
       ];
 
       layerrule = [
