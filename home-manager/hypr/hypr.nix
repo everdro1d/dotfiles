@@ -20,8 +20,6 @@
         "pgrep -x 'waybar' || waybar"
         "hyprpaper"
         "systemctl --user start hyprpolkitagent"
-
-        "spotify"
       ];
 
       layerrule = [
