@@ -12,7 +12,7 @@
     };
 
     hyprdynamicmonitors.url = "github:fiffeek/hyprdynamicmonitors";
-    gazelle.url = "github:everdro1d/gazelle-tui";
+    gazelle.url = "github:Zeus-Deus/gazelle-tui";
     neovim-dotfiles.url = "github:everdro1d/neovim-dotfiles";
   };
 
