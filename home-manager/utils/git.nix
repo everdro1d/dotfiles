@@ -42,7 +42,6 @@
 
 
     ignores = [
-      "!flake.lock"
       ".classpath"
       ".env"
       ".flattened-pom.xml"
@@ -50,11 +49,13 @@
       ".idea/"
       "*.iml"
       "*.lock"
+      "!flake.lock"
       "*.settings"
       "*.tgz"
       "bin/"
       "build/"
       "out/"
+      "result/"
       "**/.DS_Store"
     ];
   };
