@@ -22,6 +22,7 @@
         "systemctl --user start hyprpolkitagent"
 
         "protonvpn-app"
+        "QT_STYLE_OVERRIDE=Fusion QT_QPA_PLATFORM=xcb synology-drive autostart"
       ];
 
       layerrule = [

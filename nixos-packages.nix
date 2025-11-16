@@ -18,6 +18,7 @@ with pkgs; [
   spotify
   protonvpn-gui
   vivaldi
+  synology-drive-client
 
   # tui tools ---
   clipse
