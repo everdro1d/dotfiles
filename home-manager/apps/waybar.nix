@@ -199,7 +199,7 @@
       tray = {
         icon-size = 11;
         tooltip = false;
-        spacing = 10;
+        spacing = 3;
       };
 
       "custom/divider" = {
