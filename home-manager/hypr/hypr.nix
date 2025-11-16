@@ -190,7 +190,7 @@
         rounding = 2;
         rounding_power = 4;
 
-        active_opacity = "0.8";
+        active_opacity = "0.85";
         inactive_opacity = "0.5";
 
         blur = {
