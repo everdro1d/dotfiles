@@ -41,6 +41,7 @@ in
     ./apps/waybar.nix
     ./apps/anyrun.nix
 
+    ./utils/systemd.nix
     ./utils/mako.nix
     ./utils/git.nix
     ./utils/btop.nix
@@ -48,6 +49,7 @@ in
   ];
 
   home.file.".config/hypr/hyprpaper.conf".source = ./raw/hypr/hyprpaper.conf;
+  home.file.".config/hypr/scripts/change-wallpaper.sh".source = ./raw/hypr/change-wallpaper.sh;
   home.file.".vitetris".source = ./raw/apps/.vitetris;
 
   gtk = {
