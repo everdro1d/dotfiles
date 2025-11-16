@@ -12,13 +12,13 @@
 
     settings = {
       exec-once = [
+        "hyprpaper"
         "hyprlock"
         "sleep 0.2 && hyprctl setcursor Vimix-cursors 20"
 
         "clipse -listen"
         "hyprdynamicmonitors run"
         "pgrep -x 'waybar' || waybar"
-        "hyprpaper"
         "systemctl --user start hyprpolkitagent"
 
         "protonvpn-app"
@@ -117,6 +117,9 @@
         "$mod, P, exec, wlogout-wrapper"
         "$mod, J, togglesplit"
         "$mod, F, exec, firefox"
+
+        "$mod SHIFT, period, exec, hyprpaper-randomizer --back"
+        "$mod, period, exec, hyprpaper-randomizer"
 
         "$mod, left, movefocus, l"
         "$mod, right, movefocus, r"

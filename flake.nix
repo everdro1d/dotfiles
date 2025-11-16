@@ -14,6 +14,7 @@
     hyprdynamicmonitors.url = "github:fiffeek/hyprdynamicmonitors";
     gazelle.url = "github:Zeus-Deus/gazelle-tui";
     neovim-dotfiles.url = "github:everdro1d/neovim-dotfiles";
+    hyprpaper-randomizer.url = "github:everdro1d/tiny-projects?ref=hyprpaper-randomizer";
   };
 
   outputs = {
@@ -24,7 +25,8 @@
     home-manager,
     hyprdynamicmonitors,
     gazelle,
-    neovim-dotfiles
+    neovim-dotfiles,
+    hyprpaper-randomizer
   }
   @inputs:
     flake-utils.lib.eachDefaultSystem (system:

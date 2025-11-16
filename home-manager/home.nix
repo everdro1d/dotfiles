@@ -26,6 +26,7 @@ in
 
       inputs.hyprdynamicmonitors.packages.${pkgs.system}.default
       inputs.gazelle.packages.${pkgs.system}.default
+      inputs.hyprpaper-randomizer.packages.${pkgs.system}.default
     ];
   };
 
@@ -49,7 +50,6 @@ in
   ];
 
   home.file.".config/hypr/hyprpaper.conf".source = ./raw/hypr/hyprpaper.conf;
-  home.file.".config/hypr/scripts/change-wallpaper.sh".source = ./raw/hypr/change-wallpaper.sh;
   home.file.".vitetris".source = ./raw/apps/.vitetris;
 
   gtk = {

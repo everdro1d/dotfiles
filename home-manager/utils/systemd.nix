@@ -8,7 +8,7 @@
         };
         Service = {
           Type = "oneshot";
-          ExecStart = "${config.home.homeDirectory}/.config/hypr/scripts/change-wallpaper.sh";
+          ExecStart = "hyprpaper-randomizer";
         };
         Install = {
           WantedBy = [ "default.target" ];
