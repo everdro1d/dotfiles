@@ -54,21 +54,39 @@
         "type": "github"
       }
     },
+    "flake-utils_4": {
+      "inputs": {
+        "systems": "systems_4"
+      },
+      "locked": {
+        "lastModified": 1731533236,
+        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "type": "github"
+      }
+    },
     "gazelle": {
       "inputs": {
         "flake-utils": "flake-utils_2",
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1762507597,
-        "narHash": "sha256-JYNr2DqITkKDNoSRAWXdrr7imgdHxGyTghE5erp4NMI=",
-        "owner": "everdro1d",
+        "lastModified": 1763061682,
+        "narHash": "sha256-hSFbhCCepdmAScTfUdiRsvCSbZtLQJI8VEvMx3339GI=",
+        "owner": "Zeus-Deus",
         "repo": "gazelle-tui",
-        "rev": "7f91e867c9f67a872fb5c518c9439c3284765fa1",
+        "rev": "a035361424677891789503caca1ac82b5b0cbe85",
         "type": "github"
       },
       "original": {
-        "owner": "everdro1d",
+        "owner": "Zeus-Deus",
         "repo": "gazelle-tui",
         "type": "github"
       }
@@ -109,6 +127,26 @@
       "original": {
         "owner": "fiffeek",
         "repo": "hyprdynamicmonitors",
+        "type": "github"
+      }
+    },
+    "hyprpaper-randomizer": {
+      "inputs": {
+        "flake-utils": "flake-utils_4",
+        "nixpkgs": "nixpkgs_3"
+      },
+      "locked": {
+        "lastModified": 1763317891,
+        "narHash": "sha256-xQjqQu0WnfDCMgjO3CAHImm20aAAatMncnQpzL6onGc=",
+        "owner": "everdro1d",
+        "repo": "tiny-projects",
+        "rev": "03a5972e91e1c89694f1e8db2d9996798003d66e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "everdro1d",
+        "ref": "hyprpaper-randomizer",
+        "repo": "tiny-projects",
         "type": "github"
       }
     },
@@ -177,6 +215,22 @@
     },
     "nixpkgs_3": {
       "locked": {
+        "lastModified": 1762977756,
+        "narHash": "sha256-4PqRErxfe+2toFJFgcRKZ0UI9NSIOJa+7RXVtBhy4KE=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "c5ae371f1a6a7fd27823bc500d9390b38c05fa55",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_4": {
+      "locked": {
         "lastModified": 1762604901,
         "narHash": "sha256-Pr2jpryIaQr9Yx8p6QssS03wqB6UifnnLr3HJw9veDw=",
         "owner": "nixos",
@@ -197,9 +251,10 @@
         "gazelle": "gazelle",
         "home-manager": "home-manager",
         "hyprdynamicmonitors": "hyprdynamicmonitors",
+        "hyprpaper-randomizer": "hyprpaper-randomizer",
         "neovim-dotfiles": "neovim-dotfiles",
         "nixos": "nixos",
-        "nixpkgs": "nixpkgs_3"
+        "nixpkgs": "nixpkgs_4"
       }
     },
     "systems": {
@@ -233,6 +288,21 @@
       }
     },
     "systems_3": {
+      "locked": {
+        "lastModified": 1681028828,
+        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+        "owner": "nix-systems",
+        "repo": "default",
+        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-systems",
+        "repo": "default",
+        "type": "github"
+      }
+    },
+    "systems_4": {
       "locked": {
         "lastModified": 1681028828,
         "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
