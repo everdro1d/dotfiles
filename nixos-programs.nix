@@ -58,7 +58,7 @@
       "ncd" = "nvim_cd .";
       ":q" = "exit";
       "lg" = "lazygit";
-      "ff" = "fzf";
+      "ff" = "fzf --preview=\"test -f {} && bat {} || ls -lFaG --color=always {} | cut -d':' -f2 | cut -d' ' -f2\"";
     };
   };
 
