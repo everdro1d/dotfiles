@@ -7,6 +7,7 @@ with pkgs; [
   wget
   jq
   fzf
+  bat
   zip
   unzip
 
