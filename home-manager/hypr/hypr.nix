@@ -21,7 +21,7 @@
 
         "sleep 0.35 && hyprlock"
 
-        "pgrep -x 'waybar' || waybar"
+        "pgrep 'waybar' || waybar"
         "systemctl --user start hyprpolkitagent"
 
         "protonvpn-app"
