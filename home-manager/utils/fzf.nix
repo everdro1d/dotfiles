@@ -5,9 +5,11 @@
     enable = true;
 
     defaultOptions = [
-      "--height=50%"
-      "--border=\"rounded\""
+      "--height=70%"
+      "--layout=reverse"
+      "--border"
       "--info inline"
+      "--preview=\"test -f {} && bat {} || ls -lFaG --color=always {} | cut -d':' -f2 | cut -d' ' -f2\""
     ];
 
     colors = {
