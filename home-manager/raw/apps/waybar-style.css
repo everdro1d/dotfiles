@@ -1,19 +1,12 @@
-@define-color base00 #181818;
-@define-color base01 rgba(54,54,68,0.8); /* bar background - bak:rgba(43, 46, 55, 0.6) */
-@define-color base02 rgba(31,31,40,0.8); /* module background - bak:rgba(59,62,71,0.8) */
-@define-color base03 #614a82; /* active workspace background */
-@define-color base04 #ddd8bb; /* foreground - bak:b8b8b8*/
-@define-color base05 #363644; /* inactive workspace background */
-@define-color base06 #c84053; /* urgent red */
-@define-color base07 rgba(221,216,187,0.4); /* foreground secondary */
-@define-color base08 #ab4642;
-@define-color base09 #dc9656;
-@define-color base0A #f7ca88;
-@define-color base0B #a1b56c;
-@define-color base0C #4d699b; /* bluetooth blue */
-@define-color base0D #7cafc2;
-@define-color base0E #ba8baf;
-@define-color base0F #cc6d00; /* warning orange - bak:a16946 */
+@define-color bar-background rgba(54,54,68,0.8); /* bar background - bak:rgba(43, 46, 55, 0.6) */
+@define-color module-background rgba(31,31,40,0.8); /* module background - bak:rgba(59,62,71,0.8) */
+@define-color active-workspace-background #614a82; /* active workspace background */
+@define-color inactive-workspace-background #363644; /* inactive workspace background */
+@define-color foreground #ddd8bb; /* foreground - bak:b8b8b8*/
+@define-color foreground-dull rgba(221,216,187,0.4); /* foreground secondary */
+@define-color urgent-red-workspace-background #c84053; /* urgent red */
+@define-color bluetooth-blue-active #4d699b; /* bluetooth blue */
+@define-color warning-orange-foreground #cc6d00; /* warning orange - bak:a16946 */
 
 * {
   transition: none;
@@ -24,8 +17,8 @@
   font-family: 'JetBrains Mono Nerd Font',monospace;
   font-size: 11;
   font-weight: 400;
-  color: @base04;
-  background: @base01;
+  color: @foreground;
+  background: @bar-background;
 }
 
 #workspaces {
@@ -43,20 +36,20 @@
 
   border-radius: 999px;
 
-  color: @base04;
-  background-color: @base05;
+  color: @foreground;
+  background-color: @inactive-workspace-background;
 }
 
 #workspaces button:hover {
-  background-color: @base07;
+  background-color: @foreground-dull;
 }
 
 #workspaces button.active {
-  background-color: @base03;
+  background-color: @active-workspace-background;
 }
 
 #workspaces button.urgent {
-  background-color: @base06;
+  background-color: @urgent-red-workspace-background;
 }
 
 #mode, #battery, #cpu, #memory, #network, #pulseaudio, #idle_inhibitor, #backlight, #custom-storage, #custom-updates, #custom-weather, #custom-mail, #clock, #temperature, #language, #keyboard-state, #custom-powermenu, #bluetooth, #mpris, #tray {
@@ -64,17 +57,17 @@
   padding: 0;
   padding-left: 6px;
   padding-right: 8px;
-  background-color: @base02;
+  background-color: @module-background;
   border-radius: 4px;
   min-width: 10px;
 }
 
 #idle_inhibitor {
-  color: @base04;
+  color: @foreground;
 }
 
 #idle_inhibitor.deactivated {
-  color: @base07;
+  color: @foreground-dull;
 }
 
 #keyboard-state {
@@ -82,27 +75,27 @@
 }
 
 #keyboard-state label {
-  color: @base07;
+  color: @foreground-dull;
 }
 
 #keyboard-state label.locked {
-  color: @base04;
+  color: @foreground;
 }
 
 #pulseaudio.muted, #bluetooth.disabled, #temperature.critical {
-  color: @base0F;
+  color: @warning-orange-foreground;
 }
 
 #pulseaudio.bluetooth {
-  color: @base0C;
+  color: @bluetooth-blue-active;
 }
 
 #network.disabled {
-  color: @base0F;
+  color: @warning-orange-foreground;
 }
 
 #network.disconnected {
-  color: @base07;
+  color: @foreground-dull;
 }
 
 #bluetooth {
@@ -110,19 +103,19 @@
 }
 
 #bluetooth.off {
-  color: @base07;
+  color: @foreground-dull;
 }
 
 #battery {
-  color: @base04;
+  color: @foreground;
 }
 
 #battery.warning {
-  color: @base0F;
+  color: @warning-orange-foreground;
 }
 
 #battery.critical {
-  color: @base06;
+  color: @urgent-red-workspace-background;
 }
 
 #tray {
