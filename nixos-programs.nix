@@ -51,6 +51,7 @@
 
     shellAliases = {
       rebuild-flake-caveman = "~/.nix-dotfiles/utils/rebuild-caveman.sh";
+      update-nvim = "nix flake update neovim-dotfiles --flake ~/.nix-dotfiles";
 
       "ncd" = "nvim_cd .";
       ":q" = "exit";
