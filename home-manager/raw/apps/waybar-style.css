@@ -90,6 +90,10 @@
   color: @bluetooth-blue-active;
 }
 
+#network.linked {
+  padding-right: 7px;
+}
+
 #network.disabled {
   color: @warning-orange-foreground;
 }

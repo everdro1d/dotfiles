@@ -12,12 +12,15 @@
 
     settings = {
       exec-once = [
-        "hyprpaper"
-        "hyprlock"
         "sleep 0.2 && hyprctl setcursor Vimix-cursors 20"
 
         "clipse -listen"
         "hyprdynamicmonitors run"
+        "hyprpaper"
+        "sleep 0.15 && hyprpaper-randomizer"
+
+        "sleep 0.25 && hyprlock"
+
         "pgrep -x 'waybar' || waybar"
         "systemctl --user start hyprpolkitagent"
 

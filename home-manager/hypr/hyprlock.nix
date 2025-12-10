@@ -26,11 +26,11 @@
 
       background = [
         {
-          path = "~/wallpapers/Girl056-H2.png";
+          path = "screenshot";
           color = "rgb(31,31,40)"; # fallback
           blur_passes = 3;
           blur_size = 4;
-          brightness = 0.45;
+          brightness = 0.75;
           vibrancy_darkness = 0.0;
         }
       ];
