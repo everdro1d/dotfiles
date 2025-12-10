@@ -46,6 +46,7 @@ in
     ./utils/mako.nix
     ./utils/git.nix
     ./utils/fzf.nix
+    ./utils/bat.nix
     ./utils/btop.nix
     ./utils/wlogout.nix
   ];
