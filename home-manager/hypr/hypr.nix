@@ -117,6 +117,7 @@
         "$mod SHIFT, P, exec, hyprpicker -a"
 
         "$mod, R, exec, anyrun"
+        "$mod, W, exec, pgrep 'waybar' && pkill 'waybar' || waybar"
         "$mod, P, exec, wlogout-wrapper"
         "$mod, J, togglesplit"
         "$mod, F, exec, firefox"
