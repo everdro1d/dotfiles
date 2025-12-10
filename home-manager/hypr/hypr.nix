@@ -17,9 +17,9 @@
         "clipse -listen"
         "hyprdynamicmonitors run"
         "hyprpaper"
-        "sleep 0.15 && hyprpaper-randomizer"
+        "sleep 0.1 && hyprpaper-randomizer"
 
-        "sleep 0.25 && hyprlock"
+        "sleep 0.35 && hyprlock"
 
         "pgrep -x 'waybar' || waybar"
         "systemctl --user start hyprpolkitagent"
