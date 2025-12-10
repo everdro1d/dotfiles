@@ -8,7 +8,7 @@
         };
         Service = {
           Type = "oneshot";
-          ExecStart = "hyprpaper-randomizer";
+          ExecStart = "/etc/profiles/per-user/everdro1d/bin/hyprpaper-randomizer";
         };
         Install = {
           WantedBy = [ "default.target" ];
