@@ -47,6 +47,8 @@
         fi
         rm -f ~/.nvim_cwd
       }
+
+      eval "$(fzf --bash)"
     '';
 
     shellAliases = {
