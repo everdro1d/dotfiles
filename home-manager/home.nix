@@ -45,6 +45,7 @@ in
     ./utils/systemd.nix
     ./utils/mako.nix
     ./utils/git.nix
+    ./utils/fzf.nix
     ./utils/btop.nix
     ./utils/wlogout.nix
   ];
