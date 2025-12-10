@@ -108,7 +108,7 @@
         interval = 1;
         format = "󰖩";
         format-ethernet = "󰈀";
-        format-linked = "󱚵";
+        format-linked = "󰴳";
         format-disconnected = "󰖪";
         format-disabled = "󰖪";
 

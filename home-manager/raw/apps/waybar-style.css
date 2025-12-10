@@ -97,6 +97,10 @@
   color: @base0C;
 }
 
+#network.linked {
+  padding-right: 7px;
+}
+
 #network.disabled {
   color: @base0F;
 }
