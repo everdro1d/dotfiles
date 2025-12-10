@@ -48,8 +48,6 @@
       ".gradle/"
       ".idea/"
       "*.iml"
-      "*.lock"
-      "!flake.lock"
       "*.settings"
       "*.tgz"
       "bin/"
