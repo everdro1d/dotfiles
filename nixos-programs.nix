@@ -32,8 +32,8 @@
 
   bash = {
     shellInit = ''
-      if uwsm check may-start && uwsm select; then
-        exec uwsm start default
+      if uwsm check may-start; then
+        exec uwsm start hyprland-uwsm.desktop
       fi
     '';
 
