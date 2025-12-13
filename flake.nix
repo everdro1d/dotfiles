@@ -35,6 +35,14 @@
       };
     };
 
+    dro1d-anyrun-plugins = {
+      url = "github:everdro1d/anyrun-plugins";
+      inputs = {
+        flake-utils.follows = "flake-utils";
+        nixpkgs.follows = "nixpkgs";
+      };
+    };
+
     neovim-dotfiles.url = "github:everdro1d/neovim-dotfiles";
   };
 
@@ -47,7 +55,8 @@
     hyprdynamicmonitors,
     gazelle,
     neovim-dotfiles,
-    hyprpaper-randomizer
+    hyprpaper-randomizer,
+    dro1d-anyrun-plugins
   }
   @inputs:
     flake-utils.lib.eachDefaultSystem (system:

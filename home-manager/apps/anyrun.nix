@@ -1,16 +1,16 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
 
 {
   programs.anyrun = {
     enable = true;
     config = {
       x = { fraction = 0.5; };
-      y = { fraction = 0.3; };
-      width = { fraction = 0.7; };
-      height = { fraction = 0.1; };
+      y = { fraction = 0.25; };
+      width = { fraction = 0.6; };
+      height = { fraction = 0.06; };
 
       hideIcons = false;
-      hidePluginInfo = true;
+      hidePluginInfo = false;
 
       ignoreExclusiveZones = false;
       layer = "overlay";
@@ -25,6 +25,8 @@
         #"${pkgs.anyrun}/lib/libsymbols.so"
         "${pkgs.anyrun}/lib/libshell.so"
         "${pkgs.anyrun}/lib/libnix_run.so"
+
+        "${inputs.dro1d-anyrun-plugins.packages.${pkgs.system}.bookmarks-launcher}/lib/libbookmarks_launcher.so"
       ];
     };
 
@@ -32,7 +34,7 @@
 
     extraConfigFiles."applications.ron".text = ''
       Config(
-        desktop_actions: true,
+        desktop_actions: false,
 
         max_entries: 5,
 
@@ -71,12 +73,18 @@
 
     extraConfigFiles."nix-run.ron".text = ''
       Config(
-        prefix: ":nr ",
+        prefix: ":nr",
         allow_unfree: true,
         channel: "nixpkgs-unstable",
         max_entries: 3,
       )
     '';
 
+    extraConfigFiles."bookmarks-launcher.ron".text = ''
+      Config(
+        prefix: ":b",
+        bookmarks_file: "~/bookmarks.txt"
+      )
+    '';
   };
 }
