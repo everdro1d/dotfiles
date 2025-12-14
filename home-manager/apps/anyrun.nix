@@ -10,14 +10,14 @@
       height = { fraction = 0.06; };
 
       hideIcons = false;
-      hidePluginInfo = false;
+      hidePluginInfo = true;
 
       ignoreExclusiveZones = false;
       layer = "overlay";
       closeOnClick = true;
 
       showResultsImmediately = false;
-      maxEntries = null;
+      maxEntries = 10;
 
       plugins = [
         "${pkgs.anyrun}/lib/libapplications.so"
