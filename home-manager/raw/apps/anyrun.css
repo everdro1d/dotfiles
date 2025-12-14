@@ -16,7 +16,6 @@ box.main {
   box-shadow: 0 0 5px black;
 }
 
-
 text {
   min-height: 30px;
   padding: 5px;
@@ -31,6 +30,10 @@ text {
 
 box.plugin:first-child {
   margin-top: 5px;
+}
+
+box.plugin:last-child {
+  margin-bottom: 5px;
 }
 
 box.plugin.info {
