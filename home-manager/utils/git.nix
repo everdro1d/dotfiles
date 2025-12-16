@@ -50,6 +50,7 @@
       "*.iml"
       "*.settings"
       "*.tgz"
+      "tmux-*.log"
       "bin/"
       "build/"
       "out/"

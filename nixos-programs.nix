@@ -4,6 +4,8 @@
 
   git.enable = true;
 
+  tmux.enable = true;
+
   neovim = {
     enable = true;
     viAlias = true;
@@ -32,12 +34,15 @@
 
   bash = {
     shellInit = ''
-      if uwsm check may-start; then
+      # add tmux check to stop attempting opening compositor on tmux launch
+      if [ -z "$TMUX" ] && uwsm check may-start; then
         exec uwsm start hyprland-uwsm.desktop
       fi
     '';
 
     interactiveShellInit = ''
+      eval "$(fzf --bash)"
+
       function nvim_cd() {
         local nvim_cwd=""
         nvim "$@"
@@ -47,8 +52,6 @@
         fi
         rm -f ~/.nvim_cwd
       }
-
-      eval "$(fzf --bash)"
     '';
 
     shellAliases = {
@@ -59,6 +62,11 @@
       ":q" = "exit";
       "lg" = "lazygit";
       "ff" = "fzf --preview=\"test -f {} && bat {} || ls -lFaG --color=always {} | cut -d':' -f2 | cut -d' ' -f2\"";
+      "t" = "tmux";
+      "ta" = "tmux attach -t";
+      "tk" = "tmux kill-session -t";
+      "tls" = "tmux list-sessions";
+      "mux" = "tmuxinator";
     };
   };
 

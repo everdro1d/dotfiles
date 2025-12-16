@@ -11,6 +11,10 @@
       "--info inline"
     ];
 
+    tmux = {
+      enableShellIntegration = true;
+    };
+
     fileWidgetOptions = [
       "--preview=\"test -f {} && bat {} || ls -lFaG --color=always {} | cut -d':' -f2 | cut -d' ' -f2\""
     ];

@@ -1,0 +1,11 @@
+# ./.tmuxinator.yml
+
+name: nix-dotfiles
+root: ~/.nix-dotfiles/
+
+startup_window: editor
+
+windows:
+  - editor: nvim .
+  - term:
+  - git-lg: lazygit

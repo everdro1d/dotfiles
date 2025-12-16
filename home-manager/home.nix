@@ -42,6 +42,7 @@ in
     ./apps/waybar.nix
     ./apps/anyrun.nix
 
+    ./utils/tmux.nix
     ./utils/systemd.nix
     ./utils/mako.nix
     ./utils/git.nix

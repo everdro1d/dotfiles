@@ -13,6 +13,7 @@ with pkgs; [
 
   # advanced utils & tools ---
   yt-dlp
+  tmuxinator
 
   # gui tools ---
   qimgv
