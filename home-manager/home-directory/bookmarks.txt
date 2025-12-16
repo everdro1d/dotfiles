@@ -1,0 +1,2 @@
+[dev] Home-Manager Options, https://nix-community.github.io/home-manager/options.xhtml
+[dev] GH Repos, https://github.com/everdro1d?tab=repositories
