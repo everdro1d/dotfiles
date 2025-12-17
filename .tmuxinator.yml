@@ -8,4 +8,6 @@ startup_window: editor
 windows:
   - editor: nvim .
   - term:
+      - bash
+      - clear
   - git-lg: lazygit
