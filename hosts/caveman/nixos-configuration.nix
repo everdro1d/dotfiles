@@ -1,5 +1,8 @@
 { config, lib, pkgs, home-manager, ... }:
 
+let
+  common-session-variables = import ../../nixos-common-session-variables.nix;
+in
 {
   boot.loader = {
     timeout = 10;
@@ -78,11 +81,12 @@
 
   environment = {
     systemPackages = import ../../nixos-packages.nix { inherit pkgs; };
-    sessionVariables = {
+    sessionVariables = common-session-variables // {
       NIXOS_OZONE_WL = "1";
+      # machine specific session vars here
     };
     variables = {
-      EDITOR = "nvim";
+      # machine specific vars here
     };
   };
 
