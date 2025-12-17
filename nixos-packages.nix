@@ -10,6 +10,7 @@ with pkgs; [
   bat
   zip
   unzip
+  ripgrep
 
   # advanced utils & tools ---
   yt-dlp
