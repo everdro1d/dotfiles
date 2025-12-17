@@ -60,8 +60,11 @@
 
       "ncd" = "nvim_cd .";
       ":q" = "exit";
+      "v" = "nvim";
+
       "lg" = "lazygit";
       "ff" = "fzf --preview=\"test -f {} && bat {} || ls -lFaG --color=always {} | cut -d':' -f2 | cut -d' ' -f2\"";
+
       "t" = "tmux";
       "ta" = "tmux attach -t";
       "tk" = "tmux kill-session -t";
