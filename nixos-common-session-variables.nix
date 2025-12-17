@@ -1,5 +1,5 @@
 {
   EDITOR = "nvim";
   PROJECTS = "$HOME/project";
-  NIX-DOTFILES = "$HOME/.nix-dotfiles";
+  NIX_DOTFILES = "$HOME/.nix-dotfiles";
 }
