@@ -1,13 +1,11 @@
 # ./.tmuxinator.yml
 
 name: nix-dotfiles
-root: ~/.nix-dotfiles/
+root: <%= ENV["NIX_DOTFILES"] %>
 
 startup_window: editor
 
 windows:
   - editor: nvim .
   - term:
-      - bash
-      - clear
   - git-lg: lazygit
