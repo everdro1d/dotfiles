@@ -15,6 +15,7 @@
         "sleep 0.2 && hyprctl setcursor Vimix-cursors 20"
 
         "clipse -listen"
+        "anyrun daemon"
         "hyprdynamicmonitors run"
         "hyprpaper"
         "sleep 0.1 && hyprpaper-randomizer"
