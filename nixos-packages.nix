@@ -57,6 +57,7 @@ with pkgs; [
   hyprpolkitagent
   hypridle
   hyprlock
+  hyprsunset
 
   # server type utils
 

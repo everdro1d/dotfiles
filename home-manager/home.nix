@@ -38,6 +38,7 @@ in
     ./hypr/hyprdynamicmonitors.nix
     ./hypr/hyprlock.nix
     ./hypr/hypridle.nix
+    ./hypr/hyprsunset.nix
 
     ./apps/waybar.nix
     ./apps/anyrun.nix
