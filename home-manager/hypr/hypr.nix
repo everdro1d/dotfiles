@@ -260,6 +260,12 @@
 
     extraConfig = ''
       source = ./monitors.conf
+
+      # Fixes pixelation issues related to fractional scaling for xwayland apps
+      xwayland {
+         force_zero_scaling = true
+      }
+
     '';
 
   };
