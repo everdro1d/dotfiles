@@ -95,11 +95,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1762906835,
-        "narHash": "sha256-5C5oUpUQvyQRnDSomcDFjI5QJCE15yPpVAfCEvU0lDQ=",
+        "lastModified": 1770063063,
+        "narHash": "sha256-/wTzLGt91bstSqhi8MMcRTVx4L0YEHkhnVBZarQo4BA=",
         "owner": "fiffeek",
         "repo": "hyprdynamicmonitors",
-        "rev": "10a993e2e13fc5be4d3057f9331f91c335d24d30",
+        "rev": "ce4292c0b136c7933eaf3b79ac72e659d81323cb",
         "type": "github"
       },
       "original": {
