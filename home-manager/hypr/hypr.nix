@@ -78,7 +78,17 @@
         "match:class (tplay), float on, size ${winSize.upscaleFullscreen}, opaque on"
         "match:class (bashmount), float on, size ${winSize.medium}"
 
+        # --- tui games ---
+        "match:class (tetris), float on, size ${winSize.extraSmall}"
+
         # --- apps ---
+        "match:class ^(firefox)$, opaque on"
+        "match:class ^(org.qutebrowser.qutebrowser)$, opaque on"
+        "match:class ^(vivaldi-stable)$, opaque on"
+        "match:class ^(qimgv)$, float on, opaque on"
+        "match:class ^(vlc)$, opaque on"
+        "match:class ^(tplay)$, opaque on"
+
         "match:class ^(spotify)$, opaque on, workspace special:spotify silent"
       ];
 
