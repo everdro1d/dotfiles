@@ -30,19 +30,14 @@
       ];
 
       layerrule = [
-        "ignorezero,waybar"
+        "ignore_alpha 0,match:namespace waybar"
 
-        "blur,wlogout"
-        "blur,wlogout-wrapper"
-        "blur,logout_dialog"
+        "blur on,match:namespace wlogout"
+        "blur on,match:namespace wlogout-wrapper"
+        "blur on,match:namespace logout_dialog"
       ];
 
-      windowrule = [
-        "suppressevent maximize, class:.*"
-        "nofocus,class:^$,title:^$,xwayland:1,floating:1,fullscreen:0,pinned:0"
-      ];
-
-      windowrulev2 = let
+      windowrule = let
         winSize = {
           # Calculate floating window size based on terminal cell sizing
           # in reference to another window.
@@ -68,44 +63,23 @@
           upscaleFullscreen = "3840 2400";
         };
       in [
+        # disallow maximize requests from applications
+        "match:class .*, suppress_event maximize"
+
+        # ghost window fix (no class, no title, no focus.)
+        "match:class ^$ match:title ^$ match:xwayland 1 match:floating 1 match:fullscreen 0 match:pinned 0, no_focus on"
+
         # --- utility tools ---
-        "float,class:(clipse)"
-        "size ${winSize.small},class:(clipse)"
-
-        "float,class:(bluetui)"
-        "size ${winSize.small},class:(bluetui)"
-
-        "float,class:(gazelle)"
-        "size ${winSize.medium},class:(gazelle)"
-
-        "float,class:(bandwhich)"
-        "size ${winSize.large},class:(bandwhich)"
-
-        "float,class:(btop)"
-        "size ${winSize.large},class:(btop)"
-
-        "float,class:(qimgv)"
-
-        "float,class:(tplay)"
-        "size ${winSize.upscaleFullscreen},class:(tplay)"
-
-        "float,class:(bashmount)"
-        "size ${winSize.medium},class:(bashmount)"
-
-        # --- tui games ---
-        "float,class:(tetris)"
-        "size ${winSize.extraSmall},class:(tetris)"
+        "match:class (clipse), float on, size ${winSize.small}"
+        "match:class (bluetui), float on, size ${winSize.small}"
+        "match:class (gazelle), float on, size ${winSize.medium}"
+        "match:class (bandwhich), float on, size ${winSize.large}"
+        "match:class (btop), float on, size ${winSize.large}"
+        "match:class (tplay), float on, size ${winSize.upscaleFullscreen}, opaque on"
+        "match:class (bashmount), float on, size ${winSize.medium}"
 
         # --- apps ---
-        "opaque,class:^(firefox)$"
-        "opaque,class:^(org.qutebrowser.qutebrowser)$"
-        "opaque,class:^(vivaldi-stable)$"
-        "opaque,class:^(qimgv)$"
-        "opaque,class:^(vlc)$"
-        "opaque,class:^(tplay)$"
-
-        "opaque,class:^(spotify)$"
-        "workspace special:spotify silent,class:^(spotify)$"
+        "match:class ^(spotify)$, opaque on, workspace special:spotify silent"
       ];
 
       "$mod" = "SUPER";
