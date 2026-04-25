@@ -42,6 +42,7 @@ in
 
     ./apps/waybar.nix
     ./apps/anyrun.nix
+    ./apps/qutebrowser.nix
 
     ./utils/tmux.nix
     ./utils/systemd.nix

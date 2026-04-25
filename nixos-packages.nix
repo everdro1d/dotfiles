@@ -20,6 +20,7 @@ with pkgs; [
   qimgv
   spotify
   protonvpn-gui
+  qutebrowser
   vivaldi
   synology-drive-client
 

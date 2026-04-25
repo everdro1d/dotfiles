@@ -98,6 +98,7 @@
 
         # --- apps ---
         "opaque,class:^(firefox)$"
+        "opaque,class:^(org.qutebrowser.qutebrowser)$"
         "opaque,class:^(vivaldi-stable)$"
         "opaque,class:^(qimgv)$"
         "opaque,class:^(tplay)$"
@@ -121,7 +122,7 @@
         "$mod, W, exec, pgrep 'waybar' && pkill 'waybar' || waybar"
         "$mod, P, exec, wlogout-wrapper"
         "$mod, J, togglesplit"
-        "$mod, F, exec, firefox"
+        "$mod, B, exec, qutebrowser"
 
         "$mod SHIFT, period, exec, hyprpaper-randomizer --back"
         "$mod, period, exec, hyprpaper-randomizer"
