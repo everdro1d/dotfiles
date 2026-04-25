@@ -118,11 +118,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1763317891,
-        "narHash": "sha256-xQjqQu0WnfDCMgjO3CAHImm20aAAatMncnQpzL6onGc=",
+        "lastModified": 1777151353,
+        "narHash": "sha256-LJvVdNDoMkRqGYlCgWM9ic8PAVcvSRe0tpvojVbPPWA=",
         "owner": "everdro1d",
         "repo": "tiny-projects",
-        "rev": "03a5972e91e1c89694f1e8db2d9996798003d66e",
+        "rev": "e2a366138bdf61a68a6fbbabcd4b1334984afeed",
         "type": "github"
       },
       "original": {
