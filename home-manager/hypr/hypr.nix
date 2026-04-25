@@ -18,7 +18,7 @@
         "anyrun daemon"
         "hyprdynamicmonitors run"
         "hyprpaper"
-        "sleep 0.1 && hyprpaper-randomizer"
+        "sleep 0.125 && hyprpaper-randomizer"
 
         "sleep 0.35 && hyprlock"
 
