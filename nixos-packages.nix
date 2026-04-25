@@ -20,7 +20,7 @@ with pkgs; [
   qimgv # img
   vlc # video
   spotify
-  protonvpn-gui
+  proton-vpn
   qutebrowser
   vivaldi
   synology-drive-client
