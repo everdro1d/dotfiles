@@ -17,7 +17,8 @@ with pkgs; [
   tmuxinator
 
   # gui tools ---
-  qimgv
+  qimgv # img
+  vlc # video
   spotify
   protonvpn-gui
   qutebrowser

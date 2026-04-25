@@ -101,6 +101,7 @@
         "opaque,class:^(org.qutebrowser.qutebrowser)$"
         "opaque,class:^(vivaldi-stable)$"
         "opaque,class:^(qimgv)$"
+        "opaque,class:^(vlc)$"
         "opaque,class:^(tplay)$"
 
         "opaque,class:^(spotify)$"
