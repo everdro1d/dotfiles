@@ -136,8 +136,10 @@
         "$mod, S, togglespecialworkspace, magic"
         "$mod SHIFT, S, movetoworkspace, special:magic"
 
-        "$mod SHIFT, left, workspace, e-1"
-        "$mod SHIFT, right, workspace, e+1"
+        "$mod SHIFT, left, swapwindow, l"
+        "$mod SHIFT, right, swapwindow, r"
+        "$mod SHIFT, up, swapwindow, u"
+        "$mod SHIFT, down, swapwindow, d"
 
       ]
       ++ (
