@@ -32,7 +32,7 @@ in
     keyBindings = {
       normal = {
         "<F1>" = lib.mkMerge [
-          "config-cycle tabs.show never always"
+          "config-cycle tabs.show never multiple"
           "config-cycle statusbar.show in-mode always"
           "config-cycle scrolling.bar never always"
         ];
