@@ -6,7 +6,6 @@
 
   imports = [
     ./utils/tmux.nix
-    ./utils/systemd.nix
     ./utils/git.nix
     ./utils/fzf.nix
     ./utils/bat.nix

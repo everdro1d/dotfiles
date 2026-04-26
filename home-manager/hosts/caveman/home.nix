@@ -39,6 +39,7 @@ in
     ../../apps/anyrun.nix
     ../../apps/qutebrowser.nix
 
+    ./systemd.nix
     ../../utils/mako.nix
     ../../utils/wlogout.nix
   ];
