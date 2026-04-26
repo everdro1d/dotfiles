@@ -83,6 +83,7 @@ in
     sessionVariables = common-session-variables // {
       # machine specific session vars here
       NIXOS_OZONE_WL = "1";
+      PROTON_PASS_LINUX_KEYRING = "dbus";
     };
     variables = {
       # machine specific vars here

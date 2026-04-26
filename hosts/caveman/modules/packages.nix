@@ -3,6 +3,7 @@
   environment.systemPackages = with pkgs; [
     # advanced utils & tools ---
     yt-dlp
+    proton-pass-cli
 
     # gui tools ---
     qimgv # img
