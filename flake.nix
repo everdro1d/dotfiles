@@ -106,7 +106,7 @@
                 inputs.hyprdynamicmonitors.homeManagerModules.default
                 inputs.gazelle.homeModules.gazelle
                 inputs.neovim-dotfiles.homeFiles.nvimConfig
-              ] ++ import ./home-manager/modules;
+              ];
 
               home-manager.users.everdro1d = import ./home-manager/home.nix;
               home-manager.backupFileExtension = "backup";
