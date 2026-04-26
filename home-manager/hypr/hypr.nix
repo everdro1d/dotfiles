@@ -26,8 +26,10 @@
         "systemctl --user start hyprpolkitagent"
 
         "protonvpn-app"
-        "proton-pass"
         "QT_STYLE_OVERRIDE=Fusion QT_QPA_PLATFORM=xcb synology-drive autostart"
+
+        "proton-pass"
+        "gnome-keyring-daemon --start --components=secrets"
       ];
 
       layerrule = [

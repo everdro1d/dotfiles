@@ -1,4 +1,4 @@
-{ config, lib, pkgs, home-manager, ... }:
+{ lib, pkgs, ... }:
 
 let
   common-session-variables = import ../../nixos-common-session-variables.nix;
@@ -96,10 +96,6 @@ in
     dates = "weekly";
     options = "--delete-older-than +3";
   };
-
-  security = import ../../nixos-security.nix { inherit pkgs; };
-
-  services = import ../../nixos-services.nix { inherit config pkgs; };
 
   system.stateVersion = "25.05";
 }

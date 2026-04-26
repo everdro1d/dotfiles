@@ -1,15 +1,19 @@
-{ config, pkgs, ... }:
+{ ... }:
 {
-  getty.autologinUser = "everdro1d";
+  services = {
+    getty.autologinUser = "everdro1d";
 
-  upower.enable = true;
+    upower.enable = true;
 
-  xserver.xkb = {
-    layout = "us";
-    variant = "";
+    xserver.xkb = {
+      layout = "us";
+      variant = "";
+    };
+
+    # usb
+    devmon.enable = true;
+    udisks2.enable = true;
+
+    gnome.gnome-keyring.enable = true;
   };
-
-  # usb
-  devmon.enable = true;
-  udisks2.enable = true;
 }

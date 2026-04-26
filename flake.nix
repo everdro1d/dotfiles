@@ -105,6 +105,12 @@
             ./nixos-programs.nix
             ./hosts/caveman/modules/programs.nix
 
+            ./nixos-security.nix
+            ./hosts/caveman/modules/security.nix
+
+            ./nixos-services.nix
+            ./hosts/caveman/modules/services.nix
+
             home-manager.nixosModules.home-manager {
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
