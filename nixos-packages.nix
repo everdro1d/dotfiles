@@ -31,7 +31,6 @@ with pkgs; [
   lazygit
   bluetui
   bandwhich
-  tplay
   bashmount
 
   # tui games ---
