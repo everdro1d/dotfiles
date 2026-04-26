@@ -18,7 +18,7 @@
       shellInit = ''
         # add tmux check to stop attempting opening compositor on tmux launch
         if [ -z "$TMUX" ] && uwsm check may-start; then
-          exec uwsm start hyprland-uwsm.desktop
+          exec uwsm start hyprland.desktop
         fi
       '';
 
