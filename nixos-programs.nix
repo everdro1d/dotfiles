@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ lib, ... }:
 {
   programs = {
     git.enable = true;
@@ -46,7 +46,7 @@
     };
 
     ssh = {
-      startAgent = true;
+      startAgent = lib.mkDefault true;
     };
   };
 }
