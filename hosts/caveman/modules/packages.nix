@@ -1,0 +1,50 @@
+{ pkgs, ... }:
+{
+  environment.systemPackages = with pkgs; [
+    # advanced utils & tools ---
+    yt-dlp
+
+    # gui tools ---
+    qimgv # img
+    vlc # video
+    spotify
+    proton-vpn
+    qutebrowser
+    synology-drive-client
+
+    # tui games ---
+    vitetris
+
+    # theme stuff ---
+    kanagawa-gtk-theme
+    kanagawa-icon-theme
+    vimix-cursors
+
+    # system utities ---
+    mako
+    wlogout
+    anyrun
+    waybar
+
+    # hyprland additions ---
+    hyprpicker
+    hyprpaper
+    hyprpolkitagent
+    hypridle
+    hyprlock
+    hyprsunset
+
+    # background tools ---
+    pipewire
+    wireplumber
+    brightnessctl
+    playerctl
+    pamixer
+    wl-clipboard
+    imagemagick
+
+    # not so background tools ---
+    nwg-look
+    cifs-utils
+  ];
+}

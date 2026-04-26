@@ -80,7 +80,6 @@ in
   };
 
   environment = {
-    systemPackages = import ../../nixos-packages.nix { inherit pkgs; };
     sessionVariables = common-session-variables // {
       NIXOS_OZONE_WL = "1";
       # machine specific session vars here
@@ -100,7 +99,6 @@ in
 
   security = import ../../nixos-security.nix { inherit pkgs; };
 
-  programs = import ../../nixos-programs.nix { inherit config lib pkgs; };
   services = import ../../nixos-services.nix { inherit config pkgs; };
 
   system.stateVersion = "25.05";
