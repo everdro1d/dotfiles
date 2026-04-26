@@ -31,6 +31,8 @@ in
 
     keyBindings = {
       normal = {
+        "?" = "open -t /home/everdro1d/.nix-dotfiles/home-manager/apps/qutebrowser.nix";
+
         "<F1>" = lib.mkMerge [
           "config-cycle tabs.show never multiple"
           "config-cycle statusbar.show in-mode always"
