@@ -19,12 +19,12 @@
     # gui tools ---
 
     # tui tools ---
-    clipse
-    btop
+    clipse #clipboard manager
+    btop #fancy top
     lazygit
-    bluetui
-    bandwhich
-    bashmount
+    bluetui #bluetooth
+    bandwhich #network monitoring
+    bashmount #mount ui
 
     # tui games ---
 
