@@ -25,6 +25,7 @@
     bluetui #bluetooth
     bandwhich #network monitoring
     bashmount #mount ui
+    xplr #file explorer
 
     # tui games ---
 

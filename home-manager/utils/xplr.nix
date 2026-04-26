@@ -1,0 +1,70 @@
+{ pkgs, ... }:
+
+{
+  programs.xplr = {
+    enable = true;
+
+    plugins = {
+      wl-clipboard = pkgs.fetchFromGitHub {
+        owner = "sayanarijit";
+        repo = "wl-clipboard.xplr";
+        rev = "a3ffc87460c5c7f560bffea689487ae14b36d9c3";
+        hash = "sha256-I4rh5Zks9hiXozBiPDuRdHwW5I7ppzEpQNtirY0Lcks=";
+      };
+
+      fzf = pkgs.fetchFromGitHub {
+        owner = "sayanarijit";
+        repo = "fzf.xplr";
+        rev = "c8991f92946a7c8177d7f82ed939d845746ebaf5";
+        hash = "sha256-dpnta67p3fYEO3/GdvFlqzdyiMaJ9WbsnNmoIRHweMI=";
+      };
+
+      regex-search = pkgs.fetchFromGitHub {
+        owner = "sayanarijit";
+        repo = "regex-search.xplr";
+        rev = "a0273d384deb8c774104dd0f636927cd35b45f30";
+        hash = "sha256-HwW9q6bt4+YmmIaqFKy9PGqePv5MepThmqWzZW2FpI4=";
+      };
+
+      map = pkgs.fetchFromGitHub {
+        owner = "sayanarijit";
+        repo = "map.xplr";
+        rev = "ed774d21195246060ae2d9cae83f82c698e9d8e7";
+        hash = "sha256-ZOxkl0ipAQe/kZlgymTRGTd9rtLBHasL3lp97bypsig=";
+      };
+
+      context-switch = pkgs.fetchFromGitHub {
+        owner = "igorepst";
+        repo = "context-switch.xplr";
+        rev = "85ac284b33144540741f48a5a42d3366d00acae9";
+        hash = "sha256-ryVvZIMBkG7FpJVpEj0SfibWFDEEsvA8089ptErlqwg=";
+      };
+    };
+
+    extraConfig = ''
+      require("wl-clipboard").setup {
+        copy_command = "wl-copy -t text/uri-list",
+        paste_command = "wl-paste",
+        keep_selection = true,
+      }
+
+      require("fzf").setup {
+        mode = "default",
+        key = "ctrl-f",
+        bin = "fzf",
+        args = "--preview 'pistol {}'",
+        recursive = true,
+        enter_dir = true,
+      }
+
+      require("regex-search").setup {
+        mode = "default",
+        key = "/",
+        prompt = "/",
+        initial_input = "(?i)^",
+      }
+
+      require("context-switch").setup()
+    '';
+  };
+}

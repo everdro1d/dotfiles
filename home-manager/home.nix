@@ -10,5 +10,6 @@
     ./utils/fzf.nix
     ./utils/bat.nix
     ./utils/btop.nix
+    ./utils/xplr.nix
   ];
 }
