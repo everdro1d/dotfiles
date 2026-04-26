@@ -39,6 +39,13 @@
         rev = "85ac284b33144540741f48a5a42d3366d00acae9";
         hash = "sha256-ryVvZIMBkG7FpJVpEj0SfibWFDEEsvA8089ptErlqwg=";
       };
+
+      zentable = pkgs.fetchFromGitHub {
+        owner = "sayanarijit";
+        repo = "zentable.xplr";
+        rev = "6e247bc75fc97a0b80290ae4ce4301241e298c4f";
+        hash = "sha256-iomaBYc3Bj/JIGIGzjcKOyZXUmZedCPvDkC1cyyrhQo=";
+      };
     };
 
     extraConfig = ''
@@ -65,6 +72,8 @@
       }
 
       require("context-switch").setup()
+
+      require("zentable").setup()
     '';
   };
 }
