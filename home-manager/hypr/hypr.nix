@@ -26,6 +26,7 @@
         "systemctl --user start hyprpolkitagent"
 
         "protonvpn-app"
+        "proton-pass"
         "QT_STYLE_OVERRIDE=Fusion QT_QPA_PLATFORM=xcb synology-drive autostart"
       ];
 
@@ -86,6 +87,7 @@
         "match:class ^(vivaldi-stable)$, opaque on"
         "match:class ^(qimgv)$, float on, opaque on"
         "match:class ^(vlc)$, opaque on"
+        "match:title ^(Proton Pass)$, opaque on, float on, size ${winSize.medium}"
 
         "match:class ^(spotify)$, opaque on, workspace special:spotify silent"
       ];

@@ -9,6 +9,7 @@
     vlc # video
     spotify
     proton-vpn
+    proton-pass
     qutebrowser
     synology-drive-client
 
