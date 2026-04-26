@@ -112,9 +112,12 @@
                 inputs.neovim-dotfiles.homeFiles.nvimConfig
               ];
 
-              home-manager.users.everdro1d =
-                (import ./home-manager/home.nix) ++
-                (import ./home-manager/hosts/caveman/home.nix);
+              home-manager.users.everdro1d = {
+                imports = [
+                  ./home-manager/home.nix
+                  ./home-manager/hosts/caveman/home.nix
+                ];
+              };
 
               home-manager.backupFileExtension = "backup";
               home-manager.extraSpecialArgs = { inherit inputs; };
