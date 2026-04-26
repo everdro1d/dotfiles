@@ -18,7 +18,6 @@ in
     packages =  [
       play-tetris
       run-bashmount
-      run-tplay
 
       inputs.hyprdynamicmonitors.packages.${pkgs.system}.default
       inputs.gazelle.packages.${pkgs.system}.default
