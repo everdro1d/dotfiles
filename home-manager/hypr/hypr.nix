@@ -1,4 +1,4 @@
-{ config, pkgs, ...}:
+{ ... }:
 
 {
   wayland.windowManager.hyprland = {
@@ -75,7 +75,6 @@
         "match:class (gazelle), float on, size ${winSize.medium}"
         "match:class (bandwhich), float on, size ${winSize.large}"
         "match:class (btop), float on, size ${winSize.large}"
-        "match:class (tplay), float on, size ${winSize.upscaleFullscreen}, opaque on"
         "match:class (bashmount), float on, size ${winSize.medium}"
 
         # --- tui games ---
@@ -87,7 +86,6 @@
         "match:class ^(vivaldi-stable)$, opaque on"
         "match:class ^(qimgv)$, float on, opaque on"
         "match:class ^(vlc)$, opaque on"
-        "match:class ^(tplay)$, opaque on"
 
         "match:class ^(spotify)$, opaque on, workspace special:spotify silent"
       ];
