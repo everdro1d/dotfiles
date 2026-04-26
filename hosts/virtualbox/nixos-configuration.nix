@@ -1,5 +1,8 @@
 { config, lib, pkgs, home-manager, ... }:
 
+let
+  common-session-variables = import ../../nixos-common-session-variables.nix;
+in
 {
   boot.loader = {
     timeout = 10;
@@ -27,7 +30,10 @@
       enable = true;
       allowPing = false;
       allowedTCPPorts = [];
+      allowedTCPPortRanges = [];
+
       allowedUDPPorts = [];
+      allowedUDPPortRanges = [];
     };
   };
 
@@ -61,12 +67,11 @@
   };
 
   environment = {
-    systemPackages = import ../../nixos-packages.nix { inherit pkgs; };
-    sessionVariables = {
-      NIXOS_OZONE_WL = "1";
+    sessionVariables = common-session-variables // {
+      # machine specific session vars here
     };
     variables = {
-      EDITOR = "nvim";
+      # machine specific vars here
     };
   };
 
@@ -78,7 +83,8 @@
     options = "--delete-older-than +3";
   };
 
-  programs = import ../../nixos-programs.nix { inherit config pkgs; };
+  security = import ../../nixos-security.nix { inherit pkgs; };
+
   services = import ../../nixos-services.nix { inherit config pkgs; };
 
   system.stateVersion = "25.05";
