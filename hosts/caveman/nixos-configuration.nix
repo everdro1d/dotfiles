@@ -81,8 +81,8 @@ in
 
   environment = {
     sessionVariables = common-session-variables // {
-      NIXOS_OZONE_WL = "1";
       # machine specific session vars here
+      NIXOS_OZONE_WL = "1";
     };
     variables = {
       # machine specific vars here

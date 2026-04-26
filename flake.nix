@@ -120,6 +120,7 @@
               home-manager.extraSpecialArgs = { inherit inputs; };
             }
           ];
+
           specialArgs = { inherit inputs; };
         };
       };
