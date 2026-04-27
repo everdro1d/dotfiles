@@ -262,6 +262,8 @@ in
         };
       };
 
+      messages.timeout = 5000;
+
       tabs = {
         show = "multiple";
         indicator.width = 2;
@@ -300,6 +302,7 @@ in
         "-f"
         "{file}"
       ];
+
       input.insert_mode.auto_load = true;
 
       # --- colors ---
