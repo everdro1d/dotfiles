@@ -359,7 +359,7 @@ in
           };
 
           warning = {
-            fg = "${thm_fg}";
+            fg = "${thm_black}";
             bg = "${thm_orange}";
           };
         };
