@@ -1,0 +1,11 @@
+Login to:
+- Proton Pass (gui & cli)
+    - pass-cli settings set default-vault --vault-name VAULT_NAME
+- Proton VPN
+- Synology Drive
+
+Follow-up:
+- Populate hyprpaper-randomizer cache
+
+Misc:
+- create ~/.keyring-pass to unlock the keyring if using autologin
