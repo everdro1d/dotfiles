@@ -12,6 +12,8 @@
 
     settings = {
       exec-once = [
+        "echo -n $(cat ~/.keyring-pass) | gnome-keyring-daemon --replace --unlock --components=secrets"
+
         "sleep 0.2 && hyprctl setcursor Vimix-cursors 20"
 
         "clipse -listen"
@@ -27,9 +29,6 @@
 
         "protonvpn-app"
         "QT_STYLE_OVERRIDE=Fusion QT_QPA_PLATFORM=xcb synology-drive autostart"
-
-        "proton-pass"
-        "gnome-keyring-daemon --start --components=secrets"
       ];
 
       layerrule = [
