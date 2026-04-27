@@ -45,9 +45,11 @@ in
         # h still works
         "t" = "scroll down";
         "T" = "tab-prev";
+        "J" = "tab-prev"; #qwerty
 
         "n" = "scroll up";
         "N" = "tab-next";
+        "K" = "tab-next"; #qwerty
 
         "s" = "scroll right";
         "S" = "forward";
