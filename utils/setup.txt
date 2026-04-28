@@ -5,7 +5,7 @@ Login to:
 - Synology Drive
 
 Follow-up:
-- Populate hyprpaper-randomizer cache
+- Init hyprpaper-randomizer cache(s)
 
 Misc:
 - create ~/.keyring-pass to unlock the keyring if using autologin
