@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ self, ... }:
 {
   programs = {
     firefox = {
@@ -11,7 +11,7 @@
 
     bash = {
       shellAliases = {
-        rebuild-flake-desktop = "$NIX_DOTFILES/utils/rebuild-desktop.sh";
+        rebuild-flake-nixdesk = "sudo nixos-rebuild switch --flake ${self}/#nixdesk";
       };
     };
   };
