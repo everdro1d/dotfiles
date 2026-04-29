@@ -176,6 +176,8 @@
         tooltip-format = "Battery at: {capacity}%\nEmpty in {time}";
         tooltip-format-plugged = "Battery at: {capacity}%\nEmpty in (estimating...)";
         tooltip-format-charging = "Battery at: {capacity}%\nFully charged in {time}";
+
+        on-click = "battery-notifier";
       };
 
       mpris = {
