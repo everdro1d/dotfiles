@@ -164,6 +164,10 @@
         numlock_by_default = true;
       };
 
+      cursor = {
+        inactive_timeout = 3;
+      };
+
       general = {
         gaps_in = 0; #2
         gaps_out = 0; #5
