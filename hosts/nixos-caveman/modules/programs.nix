@@ -1,4 +1,4 @@
-{ self, ... }:
+{ ... }:
 {
   programs = {
     hyprland.enable = true;
@@ -23,7 +23,7 @@
       '';
 
       shellAliases = {
-        rebuild-flake-caveman = "sudo nixos-rebuild switch --flake ${self}/#nixos-caveman";
+        rebuild-flake-caveman = "sudo nixos-rebuild switch --flake $HOME/.nix-dotfiles/#nixos-caveman";
       };
     };
   };

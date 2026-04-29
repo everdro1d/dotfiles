@@ -1,4 +1,4 @@
-{ self, ... }:
+{ ... }:
 {
   programs = {
     firefox = {
@@ -11,7 +11,7 @@
 
     bash = {
       shellAliases = {
-        rebuild-flake-nixdesk = "sudo nixos-rebuild switch --flake ${self}/#nixdesk";
+        rebuild-flake-nixdesk = "sudo nixos-rebuild switch --flake $HOME/.nix-dotfiles/#nixdesk";
       };
     };
   };
