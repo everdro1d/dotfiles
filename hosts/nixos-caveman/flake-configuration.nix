@@ -1,4 +1,4 @@
-{ self, nixpkgs, home-manager, ... } @ inputs:
+{ self, nixpkgs, home-manager, hostName, ... } @ inputs:
 nixpkgs.lib.nixosSystem {
   modules = [
     (self + /nixos-globals)
@@ -24,9 +24,9 @@ nixpkgs.lib.nixosSystem {
       };
 
       home-manager.backupFileExtension = "backup";
-      home-manager.extraSpecialArgs = { inherit inputs self; };
+      home-manager.extraSpecialArgs = { inherit inputs self hostName; };
     }
   ];
 
-  specialArgs = { inherit inputs self; };
+  specialArgs = { inherit inputs self hostName; };
 }

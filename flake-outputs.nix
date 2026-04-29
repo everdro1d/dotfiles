@@ -8,8 +8,8 @@
   lib = nixpkgs.lib;
   hostsDir = ./hosts;
 
-  hostNames = lib.attrNames (lib.filterAttrs (name: type:
-    type == "directory" && builtins.pathExists "${hostsDir}/${name}/flake-configuration.nix"
+  hostNames = lib.attrNames (lib.filterAttrs (hostName: type:
+    type == "directory" && builtins.pathExists "${hostsDir}/${hostName}/flake-configuration.nix"
   ) (builtins.readDir hostsDir));
 in
 (flake-utils.lib.eachDefaultSystem (system:
@@ -21,9 +21,9 @@ in
   }
 ))
 // {
-  nixosConfigurations = lib.genAttrs hostNames (name:
-    import "${hostsDir}/${name}/flake-configuration.nix" (inputs // {
-      inherit name;
+  nixosConfigurations = lib.genAttrs hostNames (hostName:
+    import "${hostsDir}/${hostName}/flake-configuration.nix" (inputs // {
+      inherit hostName;
     })
   );
 }

@@ -1,8 +1,8 @@
-{ self, lib, pkgs, name, ... }:
+{ self, lib, pkgs, hostName, ... }:
 
 {
   networking = {
-    hostName = "${name}";
+    hostName = "${hostName}";
     enableIPv6 = true;
     networkmanager = {
       enable = true;
