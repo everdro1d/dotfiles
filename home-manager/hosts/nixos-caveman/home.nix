@@ -1,4 +1,4 @@
-{ pkgs, inputs, ... }:
+{ self, pkgs, inputs, ... }:
 let
   # create wrappers for tuis that should be floating windows
   # but are should not be bound to keybinds or automated
@@ -11,7 +11,7 @@ let
     pgrep -x "bashmount" > /dev/null || kitty --class bashmount bashmount
   '';
 
-  battery-notifier = pkgs.writeScriptBin "battery-notifier" (builtins.readFile ../../../utils/battery-notifier);
+  battery-notifier = pkgs.writeScriptBin "battery-notifier" (builtins.readFile (self + /utils/battery-notifier));
 
 in
 {
