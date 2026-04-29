@@ -33,12 +33,7 @@ in
     ./home-programs.nix
     ../../home-directory/home-setup.nix
 
-    ../../hypr/hypr.nix
-    ../../hypr/hyprdynamicmonitors.nix
-    ../../hypr/hyprlock.nix
-    ../../hypr/hypridle.nix
-    ../../hypr/hyprsunset.nix
-
+    ../../hypr
     ../../apps/waybar.nix
     ../../apps/anyrun.nix
     ../../apps/qutebrowser.nix
