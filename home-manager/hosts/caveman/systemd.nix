@@ -14,6 +14,21 @@
           WantedBy = [ "default.target" ];
         };
       };
+
+      battery-notifier = {
+        Unit = {
+          Description = "Check battery level and notify.";
+        };
+        Service = {
+          Type = "oneshot";
+          ExecStart = [
+            "/etc/profiles/per-user/everdro1d/bin/battery-notifier 100 80 50 30 20 10 5 3 2 1"
+          ];
+        };
+        Install = {
+          WantedBy = [ "default.target" ];
+        };
+      };
     };
 
     timers = {
@@ -25,6 +40,20 @@
           OnUnitActiveSec = "2min";
           AccuracySec = "5s";
           Unit = "wallpaper-change.service";
+        };
+        Install = {
+          WantedBy = [ "timers.target" ];
+        };
+      };
+
+      battery-notifier = {
+        Unit = {
+          Description = "Run battery-notifier every half minute.";
+        };
+        Timer = {
+          OnUnitActiveSec = "30s";
+          AccuracySec = "5s";
+          Unit = "battery-notifier.service";
         };
         Install = {
           WantedBy = [ "timers.target" ];

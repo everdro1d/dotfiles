@@ -10,6 +10,9 @@ let
   run-bashmount = pkgs.writeShellScriptBin "run-bashmount" ''
     pgrep -x "bashmount" > /dev/null || kitty --class bashmount bashmount
   '';
+
+  battery-notifier = pkgs.writeScriptBin "battery-notifier" (builtins.readFile ../../../utils/battery-notifier);
+
 in
 {
   home = {
@@ -18,6 +21,7 @@ in
     packages =  [
       play-tetris
       run-bashmount
+      battery-notifier
 
       inputs.hyprdynamicmonitors.packages.${pkgs.system}.default
       inputs.gazelle.packages.${pkgs.system}.default

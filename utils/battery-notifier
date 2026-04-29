@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# --- --- --- ---
+# battery-notifier
+# everdro1d 2026-04-28
+#
+# Check the battery percentage against any number of thresholds, denoted
+# through arguments.
+#
+# Calling the script without any arguments will print and notify about the
+# current battery stats.
+#
+# Thresholds are sorted in ascending order and the first match notifies
+# and exits. Notifications are not repeated for the same threshold.
+# --- --- --- ---
+
+UPOWER=$(upower -b)
+PERCENT=$(grep percentage <<< "$UPOWER" | cut -d':' -f2 | tr -d ' %')
+TIME=$(grep "time to empty" <<< "$UPOWER" | cut -d':' -f2 | xargs)
+
+if [[ $# -eq 0 ]]; then
+    echo "battery-notifier called without threshold. Printing current stats."
+    echo "Battery is at $PERCENT%. Estimated: $TIME remaining."
+    notify-send "Battery is at $PERCENT%." "Estimated:\n$TIME remaining."
+    exit 0
+fi
+
+STATE_FILE="/tmp/battery_last_threshold"
+LAST_THRESHOLD=$(cat "$STATE_FILE" 2>/dev/null || echo 101)
+
+
+if [[ ! "$PERCENT" =~ ^[0-9]+$ ]]; then
+    echo "Error: Percent is not a number. Something probably went wrong in parsing."
+    echo "$PERCENT"
+    exit 2
+fi
+
+
+IFS=$'\n' read -d '' -ra sorted < <(printf '%s\n' "$@" | sort -nu)
+
+for THRESHOLD in "${sorted[@]}"; do
+
+    echo "Checking if battery is below $THRESHOLD..."
+
+    if [[ ! "$THRESHOLD" =~ ^[0-9]+$ ]]; then
+        echo "Error: Threshold must be a number. Skipping..."
+        continue
+    fi
+
+    if [ "$PERCENT" -le "$THRESHOLD" ]; then
+        if [ "$THRESHOLD" -lt "$LAST_THRESHOLD" ]; then
+            echo "Battery is at $PERCENT%. Estimated: $TIME remaining."
+            notify-send "Battery is at $PERCENT%." "Estimated:\n$TIME remaining."
+            echo "$THRESHOLD" > "$STATE_FILE"
+            break
+        fi
+    else
+        echo "Battery above minimum threshold. Skipping..."
+        continue
+    fi
+done
