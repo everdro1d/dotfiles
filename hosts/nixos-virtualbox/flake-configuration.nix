@@ -1,15 +1,10 @@
 { self, nixpkgs, home-manager, ...} @ inputs:
 nixpkgs.lib.nixosSystem {
   modules = [
+    (self + /nixos-globals)
+
     ./hardware-configuration.nix
-
-    (self + /nixos-global-configuration.nix)
-    ./nixos-configuration.nix
-
-    (self + /nixos-packages.nix)
-    (self + /nixos-programs.nix)
-    (self + /nixos-security.nix)
-    (self + /nixos-services.nix)
+    ./modules
 
     home-manager.nixosModules.home-manager {
       home-manager.useGlobalPkgs = true;
