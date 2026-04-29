@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ self, lib, ... }:
 let
   # Kanagawa theme colors
   thm_bg="#272a36";
@@ -124,7 +124,7 @@ in
 
     keyBindings = {
       normal = {
-        "?" = "open -t /home/everdro1d/.nix-dotfiles/home-manager/apps/qutebrowser.nix";
+        "?" = "open -t ${self}/home-manager/apps/qutebrowser.nix";
 
         "<F1>" = lib.mkMerge [
           "config-cycle tabs.show never multiple"

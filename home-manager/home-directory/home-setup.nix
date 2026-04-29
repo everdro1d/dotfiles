@@ -1,7 +1,7 @@
-{ lib, ... }:
+{ self, lib, ... }:
 
 let
-  home-directory = "$HOME/.nix-dotfiles/home-manager/home-directory";
+  home-directory = "${self}/home-manager/home-directory";
 in
 {
   home = {

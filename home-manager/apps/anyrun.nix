@@ -1,4 +1,4 @@
-{ inputs, pkgs, ... }:
+{ self, inputs, pkgs, ... }:
 
 {
   programs.anyrun = {
@@ -31,7 +31,7 @@
       ];
     };
 
-    extraCss = builtins.readFile ./../raw/apps/anyrun.css;
+    extraCss = builtins.readFile (self + /home-manager/raw/apps/anyrun.css);
 
     extraConfigFiles."applications.ron".text = ''
       Config(
@@ -97,7 +97,7 @@
             depth: 1,
           ),
           (
-            path: "~/.nix-dotfiles",
+            path: "${self}",
             depth: 0,
           ),
         ],

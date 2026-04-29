@@ -1,8 +1,5 @@
-{ lib, pkgs, ... }:
+{ pkgs, ... }:
 
-let
-  common-session-variables = import ../../nixos-common-session-variables.nix;
-in
 {
   boot.loader = {
     timeout = 10;
@@ -19,30 +16,6 @@ in
     };
   };
 
-  networking = {
-    hostName = "nixos-caveman";
-    enableIPv6 = true;
-    networkmanager = {
-      enable = true;
-      insertNameservers = [
-        "9.9.9.9"
-        "149.112.112.112"
-        "2620:fe::fe"
-        "2620:fe::9"
-      ];
-    };
-
-    firewall = {
-      enable = true;
-      allowPing = false;
-      allowedTCPPorts = [];
-      allowedTCPPortRanges = [];
-
-      allowedUDPPorts = [];
-      allowedUDPPortRanges = [];
-    };
-  };
-
   hardware = {
     bluetooth = {
       enable = true;
@@ -50,37 +23,23 @@ in
     };
   };
 
-  time.timeZone = "America/Edmonton";
-
-  i18n.defaultLocale = "en_CA.UTF-8";
-
-  fonts = {
-    fontconfig.enable = true;
-    packages = with pkgs; [
-      corefonts
-      nerd-fonts.jetbrains-mono
-      nerd-fonts.noto
-    ];
-  };
+  fonts.packages = with pkgs; [
+    nerd-fonts.jetbrains-mono
+    nerd-fonts.noto
+  ];
 
   users.users.everdro1d = {
-    isNormalUser = true;
-    description = "everdro1d";
-    extraGroups = [ "networkmanager" "wheel" "input" "audio" "video" ];
-    packages = with pkgs; [];
+    extraGroups = [ "render" "input" "audio" "video" ]; # merges with base
   };
 
   nixpkgs = {
     config = {
-      allowUnfree = true;
       pulseaudio = true;
-      permittedInsecurePackages = [];
-      allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [];
     };
   };
 
   environment = {
-    sessionVariables = common-session-variables // {
+    sessionVariables = {
       # machine specific session vars here
       NIXOS_OZONE_WL = "1";
       PROTON_PASS_LINUX_KEYRING = "dbus";
@@ -88,14 +47,6 @@ in
     variables = {
       # machine specific vars here
     };
-  };
-
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
-
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    options = "--delete-older-than +3";
   };
 
   system.stateVersion = "25.05";

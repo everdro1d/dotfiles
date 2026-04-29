@@ -1,9 +1,9 @@
-{ config, pkgs, lib, ... }:
+{ self, ... }:
 
 {
   programs.waybar = {
     enable = true;
-    style = builtins.readFile ./../raw/apps/waybar-style.css;
+    style = builtins.readFile (self + /home-manager/raw/apps/waybar-style.css);
 
     settings = [{
       layer = "top";
