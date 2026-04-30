@@ -153,25 +153,37 @@ in
         "<Space>u" = "undo";
         "<Space>U" = "undo -w";
 
-        "<Space>sq" = "bookmark-list";
-        "<Space>sb" = "bookmark-list --jump";
-        "<Space>sh" = "history";
+        "<Space>vq" = "bookmark-list --tab";
+        "<Space>vb" = "bookmark-list --tab --jump";
+        "<Space>vh" = "history --tab";
+        "<Space>vs" = "view-source";
+
         "<Space>sf" = "save";
         "<Space>sl" = "cmd-set-text -s :set -t";
         "<Space>ss" = "cmd-set-text -s :set";
 
-        "<Space><Shift-M>" = "bookmark-add {url} {title}";
-        "<Space>m" = "bookmark-del {url}";
+        "b" = null;
+        "B" = null;
+
+        "baa" = "bookmark-add {url} \"";
+        "baA" = "bookmark-add {url} {title}";
+
+        "bad" = "bookmark-add {url:domain} \"";
+        "baD" = "bookmark-add {url:domain} {title}";
+
+        "bd" = "bookmark-del {url}";
+        "bD" = "bookmark-del {url:domain}";
+
+        "br" = "bookmarks-reload";
+
+        "aa" = "quickmark-save";
 
         "m" = "search-next";
         "M" = "search-prev";
 
-        "aa" = "quickmark-save";
-
         ",po" = "spawn --userscript open-proton-pass";
 
         ",au" = "adblock-update";
-        ",vs" = "view-source --edit";
       };
 
       caret = {
