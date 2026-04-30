@@ -11,7 +11,6 @@ in
     };
 
     # create/link files & directories
-    # note that links created using this are direct links to these files
     activation = {
       createDirectories = lib.hm.dag.entryAfter ["writeBoundary"] ''
         [[ -d "$HOME/download" ]] || run mkdir -p $HOME/download
@@ -25,9 +24,15 @@ in
             ${ home-directory }/backup-wallpapers $HOME/wallpapers
       '';
 
+      # direct link for bookmarks - live update to dotfiles
       linkFiles = lib.hm.dag.entryAfter ["writeBoundary"] ''
         run ln -sf $VERBOSE_ARG \
-            ${ home-directory }/bookmarks.txt $HOME
+            $NIX_DOTFILES/home-manager/home-directory/qute-config/bookmarks/urls \
+            $HOME/.config/qutebrowser/bookmarks/urls
+
+        run ln -sf $VERBOSE_ARG \
+            $NIX_DOTFILES/home-manager/home-directory/qute-config/quickmarks \
+            $HOME/.config/qutebrowser/quickmarks
       '';
     };
   };
