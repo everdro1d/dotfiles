@@ -84,7 +84,7 @@
     extraConfigFiles."bookmarks-launcher.ron".text = ''
       Config(
         prefix: ":b",
-        bookmarks_file: "~/bookmarks.txt"
+        bookmarks_file: "~/.config/qutebrowser/bookmarks/urls"
       )
     '';
 
