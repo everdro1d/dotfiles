@@ -71,6 +71,10 @@
         # ghost window fix (no class, no title, no focus.)
         "match:class ^$ match:title ^$ match:xwayland 1 match:floating 1 match:fullscreen 0 match:pinned 0, no_focus on"
 
+        # --- any float classes ---
+        "match:class (floatingMedium), float on, size ${winSize.medium}"
+
+
         # --- utility tools ---
         "match:class (clipse), float on, size ${winSize.small}"
         "match:class (bluetui), float on, size ${winSize.small}"
