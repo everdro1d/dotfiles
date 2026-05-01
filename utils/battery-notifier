@@ -15,18 +15,31 @@
 
 UPOWER=$(upower -b)
 PERCENT=$(grep percentage <<< "$UPOWER" | cut -d':' -f2 | tr -d ' %')
-TIME=$(grep "time to empty" <<< "$UPOWER" | cut -d':' -f2 | xargs)
+CHARGING_STATE_FILE="/tmp/battery_last_threshold_charging"
+DISCHARGING_STATE_FILE="/tmp/battery_last_threshold_discharging"
+STATE=$(grep "state" <<< "$UPOWER" | cut -d':' -f2 | xargs)
+
+if [[ "$STATE" == "charging" ]]; then
+    TIME=$(grep "time to full" <<< "$UPOWER" | cut -d':' -f2 | xargs)
+    echo "101" > "$DISCHARGING_STATE_FILE"
+    LAST_THRESHOLD=$(cat "$CHARGING_STATE_FILE" 2>/dev/null || echo -1)
+else
+    TIME=$(grep "time to empty" <<< "$UPOWER" | cut -d':' -f2 | xargs)
+    echo "-1" > "$CHARGING_STATE_FILE"
+    LAST_THRESHOLD=$(cat "$DISCHARGING_STATE_FILE" 2>/dev/null || echo 101)
+fi
 
 if [[ $# -eq 0 ]]; then
     echo "battery-notifier called without threshold. Printing current stats."
-    echo "Battery is at $PERCENT%. Estimated: $TIME remaining."
-    notify-send "Battery is at $PERCENT%." "Estimated:\n$TIME remaining."
+    if [[ "$STATE" == "charging" ]]; then
+        echo "Battery is at $PERCENT%. Estimated: $TIME until full."
+        notify-send "Battery is at $PERCENT%." "Estimated:\n$TIME until full."
+    else
+        echo "Battery is at $PERCENT%. Estimated: $TIME until empty."
+        notify-send "Battery is at $PERCENT%." "Estimated:\n$TIME until empty."
+    fi
     exit 0
 fi
-
-STATE_FILE="/tmp/battery_last_threshold"
-LAST_THRESHOLD=$(cat "$STATE_FILE" 2>/dev/null || echo 101)
-
 
 if [[ ! "$PERCENT" =~ ^[0-9]+$ ]]; then
     echo "Error: Percent is not a number. Something probably went wrong in parsing."
@@ -34,27 +47,51 @@ if [[ ! "$PERCENT" =~ ^[0-9]+$ ]]; then
     exit 2
 fi
 
-
-IFS=$'\n' read -d '' -ra sorted < <(printf '%s\n' "$@" | sort -nu)
+# Sort descending for charging (cross thresholds on way up) and ascending for discharging
+if [[ "$STATE" == "charging" ]]; then
+    IFS=$'\n' read -d '' -ra sorted < <(printf '%s\n' "$@" | sort -nur)
+else
+    IFS=$'\n' read -d '' -ra sorted < <(printf '%s\n' "$@" | sort -nu)
+fi
 
 for THRESHOLD in "${sorted[@]}"; do
 
-    echo "Checking if battery is below $THRESHOLD..."
+    echo "Checking charge: battery at $PERCENT%, threshold is $THRESHOLD..."
 
     if [[ ! "$THRESHOLD" =~ ^[0-9]+$ ]]; then
         echo "Error: Threshold must be a number. Skipping..."
         continue
     fi
 
-    if [ "$PERCENT" -le "$THRESHOLD" ]; then
-        if [ "$THRESHOLD" -lt "$LAST_THRESHOLD" ]; then
-            echo "Battery is at $PERCENT%. Estimated: $TIME remaining."
-            notify-send "Battery is at $PERCENT%." "Estimated:\n$TIME remaining."
-            echo "$THRESHOLD" > "$STATE_FILE"
+    if [[ "$STATE" == "charging" ]]; then
+        # --- charging ---
+        if [ "$PERCENT" -le "$THRESHOLD" ]; then
+            echo "Battery charging and below maximum threshold. Skipping..."
+            continue
+        fi
+
+        if [ "$THRESHOLD" -gt "$LAST_THRESHOLD" ]; then
+            echo "Battery is at $PERCENT%. Estimated: $TIME until full."
+            notify-send "Battery is at $PERCENT%." "Estimated:\n$TIME until full."
+            echo "$THRESHOLD" > "$CHARGING_STATE_FILE"
             break
+        else
+            echo "Current threshold <= last threshold. Skipping..."
         fi
     else
-        echo "Battery above minimum threshold. Skipping..."
-        continue
+        # --- discharging ---
+        if [ "$PERCENT" -ge "$THRESHOLD" ]; then
+            echo "Battery discharging and above minimum threshold. Skipping..."
+            continue
+        fi
+
+        if [ "$THRESHOLD" -lt "$LAST_THRESHOLD" ]; then
+            echo "Battery is at $PERCENT%. Estimated: $TIME until empty."
+            notify-send "Battery is at $PERCENT%." "Estimated:\n$TIME until empty."
+            echo "$THRESHOLD" > "$DISCHARGING_STATE_FILE"
+            break
+        else
+            echo "Current threshold >= last threshold. Skipping..."
+        fi
     fi
 done
