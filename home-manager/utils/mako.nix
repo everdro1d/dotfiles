@@ -19,6 +19,8 @@
       default-timeout = 6500;
       ignore-timeout = false;
 
+      max-history = 1000;
+
       icons = false; # broken, icons in kanagawa theme dont match XDG icon spec
       # icon-path = "";
       markup = true;
