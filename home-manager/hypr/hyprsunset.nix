@@ -6,11 +6,11 @@
 
       profile = [
         {
-          time = "08:00";
+          time = "06:00";
           temperature = 6000;
         }
         {
-          time = "16:00";
+          time = "20:00";
           temperature = 3000;
         }
       ];
