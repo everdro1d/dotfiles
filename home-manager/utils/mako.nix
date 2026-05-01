@@ -4,7 +4,7 @@
     enable = true;
     settings = {
       "actionable=true" = {
-        anchor = "top-left";
+        anchor = "bottom-right";
       };
       actions = true;
       anchor = "top-right";
@@ -16,10 +16,13 @@
       border-color = "#614A82";
       border-radius = 2;
 
+      progress-color = "#C84053";
+
       default-timeout = 6500;
       ignore-timeout = false;
 
-      max-history = 1000;
+      history = false;
+      # max-history = 1000;
 
       icons = false; # broken, icons in kanagawa theme dont match XDG icon spec
       # icon-path = "";
