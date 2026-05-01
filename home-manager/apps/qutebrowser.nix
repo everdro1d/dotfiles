@@ -310,9 +310,22 @@ in
 
       downloads.location.directory = "$HOME/download";
       editor.command = [
+        "kitty"
+        "--class"
+        "floatingMedium"
+        "-e"
         "nvim"
         "-f"
         "{file}"
+      ];
+
+      fileselect.folder.command = [
+        "kitty"
+        "--class"
+        "floatingMedium"
+        "-e"
+        "xplr"
+        "--write0"
       ];
 
       input.insert_mode.auto_load = true;
