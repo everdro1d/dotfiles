@@ -13,6 +13,7 @@ in
     # create/link files & directories
     activation = {
       createDirectories = lib.hm.dag.entryAfter ["writeBoundary"] ''
+        [[ -d "$HOME/cloud" ]] || run mkdir -p $HOME/cloud
         [[ -d "$HOME/download" ]] || run mkdir -p $HOME/download
         [[ -d "$HOME/project" ]] || run mkdir -p $HOME/project
         [[ -d "$HOME/music" ]] || run mkdir -p $HOME/music
