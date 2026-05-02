@@ -75,7 +75,7 @@
       bind r source-file $HOME/.config/tmux/tmux.conf \; display-message "Config Reloaded"
 
       unbind Q
-      bind Q confirm-before -p "kill-session #S? (y/n)" kill-session
+      bind Q confirm-before -p "exit session #S? (y/n)" "run-shell \"tmuxinator stop\""
 
       # Kanagawa theme colors
       thm_bg="#272a36"
