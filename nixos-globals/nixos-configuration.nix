@@ -1,6 +1,8 @@
 { self, lib, pkgs, hostName, ... }:
 
 {
+  boot.tmp.cleanOnBoot = true;
+
   networking = {
     hostName = "${hostName}";
     enableIPv6 = true;
