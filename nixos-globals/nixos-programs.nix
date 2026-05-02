@@ -19,11 +19,11 @@
         function nvim_cd() {
           local nvim_cwd=""
           nvim "$@"
-          nvim_cwd=$(cat ~/.nvim_cwd 2>/dev/null)
+          nvim_cwd=$(cat /tmp/nvim_cwd 2>/dev/null)
           if [[ -n "$nvim_cwd" && -d "$nvim_cwd" ]]; then
               cd "$nvim_cwd"
           fi
-          rm -f ~/.nvim_cwd
+          rm -f /tmp/nvim_cwd
         }
       '';
 
