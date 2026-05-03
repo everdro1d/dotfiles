@@ -42,6 +42,7 @@
 
     # background tools ---
     libnotify
+    acpi
 
     # code libs ---
     libgcc
