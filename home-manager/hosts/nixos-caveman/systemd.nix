@@ -2,6 +2,9 @@
 {
   systemd.user = {
     services = {
+
+# --- --- ONESHOT --- ---
+
       wallpaper-change = {
         Unit = {
           Description = "Change wallpaper";
@@ -29,7 +32,28 @@
           WantedBy = [ "default.target" ];
         };
       };
+
+# --- --- SIMPLE --- ---
+
+      ac-adapter-monitor = {
+        Unit = {
+          Description = "Monitor upower events and notify on line adapter change";
+        };
+        Service = {
+          Type = "simple";
+          Restart = "always";
+          RestartSec = "5s";
+          ExecStart = [
+            "/etc/profiles/per-user/everdro1d/bin/ac-adapter-monitor line_power_ADP0"
+          ];
+        };
+        Install = {
+          WantedBy = [ "default.target" ];
+        };
+      };
     };
+
+# --- --- TIMERS --- ---
 
     timers = {
       wallpaper-change = {

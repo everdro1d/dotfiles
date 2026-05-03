@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+#
+# Monitors upower events for the line adapter and sends a notification
+# on connect/disconnect of the adapter.
+#
+# Pass the adapter name as arg 1 (ex: line_power_ADP0)
+
+LAST=""
+
+upower -m | while read -r _time _2 _3 device; do
+  [ "$device" = "/org/freedesktop/UPower/devices/$1" ] || continue
+
+  ACPI="$(acpi -a)"
+
+  case "$ACPI" in
+      *off-line*)
+          SUM="Charging Stopped"
+        ;;
+      *on-line*)
+          SUM="Charging Battery"
+        ;;
+      *)
+          SUM="Unknown State"
+        ;;
+  esac
+
+  if [ "$SUM" != "$LAST" ]; then
+    echo "$SUM - $ACPI"
+    notify-send "$SUM" "$ACPI"
+    LAST="$SUM"
+  fi
+done

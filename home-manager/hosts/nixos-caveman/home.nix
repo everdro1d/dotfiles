@@ -13,6 +13,8 @@ let
 
   battery-notifier = pkgs.writeScriptBin "battery-notifier" (builtins.readFile (self + /utils/battery-notifier));
 
+  ac-adapter-monitor = pkgs.writeScriptBin "ac-adapter-monitor" (builtins.readFile (self + /utils/ac-adapter-monitor));
+
 in
 {
   home = {
@@ -22,6 +24,7 @@ in
       play-tetris
       run-bashmount
       battery-notifier
+      ac-adapter-monitor
 
       inputs.hyprdynamicmonitors.packages.${pkgs.system}.default
       inputs.gazelle.packages.${pkgs.system}.default
