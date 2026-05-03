@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ self, pkgs, ... }:
 
 {
   boot.loader = {
@@ -15,6 +15,13 @@
       default = 2;
     };
   };
+
+  networking.networkmanager.dispatcherScripts = [
+    {
+      source = pkgs.writeShellScript "network-notifier" (builtins.readFile (self + /utils/network-notifier));
+      type = "basic";
+    }
+  ];
 
   powerManagement = {
     enable = true;

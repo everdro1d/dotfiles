@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+
+RUNUSER="/run/current-system/sw/bin/runuser"
+NOTIFY_SEND="/run/current-system/sw/bin/notify-send"
+
+USER_ID="1000"
+USER_NAME="everdro1d"
+INTERFACE="$1"
+ACTION="$2"
+
+# Skip all Proton utility interfaces
+# if [[ "$INTERFACE" =~ ^pvpnk || "$INTERFACE" =~ ^ipv6leak ]]; then
+#     exit 0
+# fi
+
+# Proton transition kill switch
+if [[ "$INTERFACE" =~ ^pvpnk ]]; then
+    # if [[ "$ACTION" == "up" ]]; then ACTION="kill-up"; fi
+    # if [[ "$ACTION" == "down" ]]; then ACTION="kill-down"; fi
+    exit 0
+fi
+
+# Proton IPv6 leak protection
+if [[ "$INTERFACE" =~ ^ipv6leak ]]; then
+    if [[ "$ACTION" == "up" ]]; then ACTION="ip6-up"; fi
+    if [[ "$ACTION" == "down" ]]; then ACTION="ip6-down"; fi
+fi
+
+# proton0 is treated as interface - promote to tunnel
+if [[ "$INTERFACE" =~ ^proton ]]; then
+    if [[ "$ACTION" == "up" ]]; then ACTION="vpn-up"; fi
+    if [[ "$ACTION" == "down" ]]; then ACTION="vpn-down"; fi
+fi
+
+case "$ACTION" in
+  up|down|vpn-up|vpn-down|kill-up|kill-down|ip6-up|ip6-down)
+    case "$ACTION" in
+      up)        TITLE="Network Connected";        MSG="Interface: $INTERFACE"; ;;
+      down)      TITLE="Network Disconnected";     MSG="Interface: $INTERFACE"; ;;
+      vpn-up)    TITLE="VPN Connected";            MSG="Tunnel: $INTERFACE";    ;;
+      vpn-down)  TITLE="VPN Disconnected";         MSG="Tunnel: $INTERFACE";    ;;
+      kill-up)   TITLE="Kill-Switch Enabled";      MSG="Tunnel: $INTERFACE";    ;;
+      kill-down) TITLE="Kill-Switch Disabled";     MSG="Tunnel: $INTERFACE";    ;;
+      ip6-up)    TITLE="IPv6 Protection Enabled";  MSG="Tunnel: $INTERFACE";    ;;
+      ip6-down)  TITLE="IPv6 Protection Disabled"; MSG="Tunnel: $INTERFACE";    ;;
+    esac
+
+    # Drop privileges to user and send the notification
+    $RUNUSER -u "$USER_NAME" -- \
+      env DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$USER_ID/bus" \
+      $NOTIFY_SEND "$TITLE" "$MSG" -i "$ICON"
+    ;;
+esac
