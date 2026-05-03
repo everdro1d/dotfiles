@@ -71,8 +71,20 @@ for THRESHOLD in "${sorted[@]}"; do
         fi
 
         if [ "$THRESHOLD" -gt "$LAST_THRESHOLD" ]; then
+            if [[ -z "$TIME" ]]; then
+                if [ "$PERCENT" -lt 100 ]; then
+                    MSG="Fully charged.\nCharge is less than 100%, is max charge capped?"
+                else
+                    MSG="Fully charged."
+                fi
+                break;
+            else
+                MSG="Estimated:\n$TIME until full."
+            fi
+
+
             echo "Battery is at $PERCENT%. Estimated: $TIME until full."
-            notify-send "Battery is at $PERCENT%." "Estimated:\n$TIME until full."
+            notify-send "Battery is at $PERCENT%." "$MSG"
             echo "$THRESHOLD" > "$CHARGING_STATE_FILE"
             break
         else
