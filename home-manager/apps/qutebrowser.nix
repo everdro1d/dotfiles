@@ -1,4 +1,4 @@
-{ self, lib, ... }:
+{ self, lib, pkgs, ... }:
 let
   # Kanagawa theme colors
   thm_bg="#272a36";
@@ -448,9 +448,12 @@ in
     };
     #---
 
-    greasemonkey = [
-
-    ];
+    greasemonkey = let
+        dir = (self + /home-manager/raw/apps/qute-scripts/greasemonkey);
+        files = builtins.attrNames (builtins.readDir dir);
+        jsFiles = builtins.filter (f: pkgs.lib.hasSuffix ".js" f) files;
+      in
+        map (file: pkgs.writeText file (builtins.readFile (dir + "/${file}"))) jsFiles;
 
     searchEngines = {
       "DEFAULT" = "https://duckduckgo.com/?q={}";
