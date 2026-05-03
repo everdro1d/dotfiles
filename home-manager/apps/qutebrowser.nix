@@ -74,6 +74,9 @@ in
 
         "u" = "hint";
         "U" = "hint all tab";
+
+        "yu" = "hint links yank"; # ;y by default
+
         ",t" = "hint userscript link translate";
         ",T" = "hint userscript all translate --text";
 
