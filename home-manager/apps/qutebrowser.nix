@@ -57,6 +57,7 @@ in
         ];
 
         "pt" = "open -t -- {clipboard}";
+        "E" = "edit-url";
 
         # dvorak remaps
         # h still works
