@@ -6,6 +6,7 @@ with pkgs; rec {
       neovim
       gcc
       clang
+      tree-sitter
     ];
   };
 

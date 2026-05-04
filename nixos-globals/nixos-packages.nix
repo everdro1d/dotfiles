@@ -15,6 +15,7 @@
 
     # advanced utils & tools ---
     tmuxinator
+    tree-sitter
 
     # gui tools ---
 

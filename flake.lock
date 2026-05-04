@@ -134,11 +134,11 @@
     },
     "neovim-dotfiles": {
       "locked": {
-        "lastModified": 1777694253,
-        "narHash": "sha256-DHUQLavAP7TuArx1bYc11/k+8kPwLH/AvcDBn6mBZk0=",
+        "lastModified": 1777874415,
+        "narHash": "sha256-hhgZ3WmwGPdCKcUqdYsI5kOoYfwwd30Z+ZZacx3tvs4=",
         "owner": "everdro1d",
         "repo": "neovim-dotfiles",
-        "rev": "476250cdaa1bd48e17138bd6482c9cf58963f751",
+        "rev": "6119e9f692b72dce531689f353da46f01d70ab13",
         "type": "github"
       },
       "original": {
