@@ -21,6 +21,7 @@
         CPU_ENERGY_PERF_POLICY_ON_BAT = "power";
         CPU_ENERGY_PERF_POLICY_ON_AC = "performance";
 
+        # Causes issues with battery level calibration
         START_CHARGE_THRESH_BAT0 = 30; # 30 and below it starts to charge
         STOP_CHARGE_THRESH_BAT0 = 90;  # 90 and above it stops charging
       };
