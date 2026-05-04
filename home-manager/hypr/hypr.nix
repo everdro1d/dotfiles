@@ -95,6 +95,9 @@
         "match:title ^(Proton Pass)$, opaque on, float on, size ${winSize.medium}"
 
         "match:class ^(spotify)$, opaque on, workspace special:spotify silent"
+
+        # account for waybar height and screen clipping on right and bottom sides
+        "match:class ^(notify-history)$, float on, size (monitor_w*0.30) (monitor_h-27), move ((monitor_w*0.70)-3) (25)"
       ];
 
       "$mod" = "SUPER";
