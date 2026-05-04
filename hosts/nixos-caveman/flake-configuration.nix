@@ -14,6 +14,7 @@ nixpkgs.lib.nixosSystem {
         inputs.hyprdynamicmonitors.homeManagerModules.default
         inputs.gazelle.homeModules.gazelle
         inputs.neovim-dotfiles.homeFiles.nvimConfig
+        inputs.notify-history-tui.homeManagerModules.default
       ];
 
       home-manager.users.everdro1d = {

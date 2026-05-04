@@ -44,6 +44,14 @@
       };
     };
 
+    notify-history-tui = {
+      url = "github:everdro1d/notify-history-tui";
+      inputs = {
+        flake-utils.follows = "flake-utils";
+        nixpkgs.follows = "nixpkgs";
+      };
+    };
+
     neovim-dotfiles.url = "github:everdro1d/neovim-dotfiles";
   };
 

@@ -40,6 +40,7 @@ in
     ../../apps/waybar.nix
     ../../apps/anyrun.nix
     ../../apps/qutebrowser.nix
+    ../../apps/notify-history-tui.nix
 
     ./systemd.nix
     ../../utils/mako.nix

@@ -179,6 +179,30 @@
         "type": "github"
       }
     },
+    "notify-history-tui": {
+      "inputs": {
+        "flake-utils": [
+          "flake-utils"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rust-overlay": "rust-overlay_2"
+      },
+      "locked": {
+        "lastModified": 1777920252,
+        "narHash": "sha256-jJto76Qbh5iqfmXYly34smGjlcroNBs7iVZAklITh18=",
+        "owner": "everdro1d",
+        "repo": "notify-history-tui",
+        "rev": "127236fe41072f66e138c553d7d6c6a86254c7c0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "everdro1d",
+        "repo": "notify-history-tui",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "dro1d-anyrun-plugins": "dro1d-anyrun-plugins",
@@ -189,7 +213,8 @@
         "hyprpaper-randomizer": "hyprpaper-randomizer",
         "neovim-dotfiles": "neovim-dotfiles",
         "nixos": "nixos",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "notify-history-tui": "notify-history-tui"
       }
     },
     "rust-overlay": {
@@ -205,6 +230,27 @@
         "owner": "oxalica",
         "repo": "rust-overlay",
         "rev": "348b94ed9ddffccdf1a65582a2dcff0a4a3eeeb4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "rust-overlay_2": {
+      "inputs": {
+        "nixpkgs": [
+          "notify-history-tui",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1777691680,
+        "narHash": "sha256-sdCAzrPAaKu+yo7L2pWddy5PN6U9bO++WEWc1zcr7aQ=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "4757db4358c77c1cbe878fa5990e6ea88d82f6b5",
         "type": "github"
       },
       "original": {
