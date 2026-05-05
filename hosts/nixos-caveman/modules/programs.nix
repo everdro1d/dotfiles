@@ -3,6 +3,8 @@
   programs = {
     hyprland.enable = true;
 
+    localsend.enable = true;
+
     uwsm = {
       enable = true;
       waylandCompositors = {
