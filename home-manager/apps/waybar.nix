@@ -1,5 +1,7 @@
 { self, ... }:
 
+# https://www.nerdfonts.com/cheat-sheet
+# symbol lookup
 {
   programs.waybar = {
     enable = true;
@@ -36,6 +38,7 @@
           #"memory"
         "mpris"
         "tray"
+        "custom/notifications"
         "custom/divider"
         "clock"
         "custom/divider"
@@ -202,6 +205,12 @@
         icon-size = 11;
         tooltip = false;
         spacing = 3;
+      };
+
+      "custom/notifications" = {
+        format = "󰂚";
+        tooltip = false;
+        on-click = "pgrep 'notify-history' > /dev/null && pkill 'notify-history' || kitty --class 'notify-history' -e notify-history";
       };
 
       "custom/divider" = {
