@@ -1,4 +1,9 @@
+{ inputs, pkgs, ... }:
 {
+  home.packages = [
+    inputs.hyprdynamicmonitors.packages.${pkgs.system}.default
+  ];
+
   home.hyprdynamicmonitors = {
     enable = true;
 

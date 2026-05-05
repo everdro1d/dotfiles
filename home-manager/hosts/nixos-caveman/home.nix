@@ -1,39 +1,11 @@
-{ self, pkgs, inputs, ... }:
-let
-  # create wrappers for tuis that should be floating windows
-  # but are should not be bound to keybinds or automated
-  # games = play- | tools = run-
-  play-tetris = pkgs.writeShellScriptBin "play-tetris" ''
-    pgrep -x "tetris" > /dev/null || kitty --class tetris tetris -hiscores $HOME/.tetris-highscores
-  '';
-
-  run-bashmount = pkgs.writeShellScriptBin "run-bashmount" ''
-    pgrep -x "bashmount" > /dev/null || kitty --class bashmount bashmount
-  '';
-
-  battery-notifier = pkgs.writeScriptBin "battery-notifier" (builtins.readFile (self + /utils/battery-notifier));
-
-  ac-adapter-monitor = pkgs.writeScriptBin "ac-adapter-monitor" (builtins.readFile (self + /utils/ac-adapter-monitor));
-
-in
+{ pkgs, ... }:
 {
-  home = {
-    stateVersion = "25.05";
-
-    packages =  [
-      play-tetris
-      run-bashmount
-      battery-notifier
-      ac-adapter-monitor
-
-      inputs.hyprdynamicmonitors.packages.${pkgs.system}.default
-      inputs.gazelle.packages.${pkgs.system}.default
-      inputs.hyprpaper-randomizer.packages.${pkgs.system}.default
-    ];
-  };
+  home.stateVersion = "25.05";
 
   imports = [
     ./home-programs.nix
+    ./home-packages.nix
+
     ../../home-directory/home-setup.nix
 
     ../../hypr
