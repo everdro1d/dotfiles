@@ -1,7 +1,7 @@
 { inputs, pkgs, ... }:
 {
   home.packages = [
-    inputs.hyprdynamicmonitors.packages.${pkgs.system}.default
+    inputs.hyprdynamicmonitors.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   home.hyprdynamicmonitors = {

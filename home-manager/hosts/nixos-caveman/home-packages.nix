@@ -30,7 +30,7 @@ in
     ac-adapter-monitor
 
     # flake inputs - packages not included in configuration files
-    inputs.gazelle.packages.${pkgs.system}.default
-    inputs.hyprpaper-randomizer.packages.${pkgs.system}.default
+    inputs.gazelle.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inputs.hyprpaper-randomizer.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 }

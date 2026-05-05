@@ -13,7 +13,7 @@
   ) (builtins.readDir hostsDir));
 in
 (flake-utils.lib.eachDefaultSystem (system:
-  let pkgs = nixpkgs.legacyPackages.${system};
+  let pkgs = nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system};
   in {
     apps = import ./flake-utils/apps.nix { inherit pkgs; };
     packages = import ./flake-utils/packages.nix { inherit pkgs; };

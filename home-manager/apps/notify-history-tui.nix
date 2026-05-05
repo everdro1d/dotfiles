@@ -2,8 +2,8 @@
 {
   programs.notify-history = {
     enable = true;
-    tui.package = inputs.notify-history-tui.packages.${pkgs.system}.notify-history;
-    ctl.package = inputs.notify-history-tui.packages.${pkgs.system}.notify-history-ctl;
+    tui.package = inputs.notify-history-tui.packages.${pkgs.stdenv.hostPlatform.system}.notify-history;
+    ctl.package = inputs.notify-history-tui.packages.${pkgs.stdenv.hostPlatform.system}.notify-history-ctl;
 
     daemon.enable = true;
 

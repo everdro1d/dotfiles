@@ -26,8 +26,8 @@
         "${pkgs.anyrun}/lib/libshell.so"
         "${pkgs.anyrun}/lib/libnix_run.so"
 
-        "${inputs.dro1d-anyrun-plugins.packages.${pkgs.system}.bookmarks-launcher}/lib/libbookmarks_launcher.so"
-        "${inputs.dro1d-anyrun-plugins.packages.${pkgs.system}.tmuxinator-launcher}/lib/libtmuxinator_launcher.so"
+        "${inputs.dro1d-anyrun-plugins.packages.${pkgs.stdenv.hostPlatform.system}.bookmarks-launcher}/lib/libbookmarks_launcher.so"
+        "${inputs.dro1d-anyrun-plugins.packages.${pkgs.stdenv.hostPlatform.system}.tmuxinator-launcher}/lib/libtmuxinator_launcher.so"
       ];
     };
 
