@@ -6,6 +6,8 @@
   networking = {
     hostName = "${hostName}";
     enableIPv6 = true;
+    nftables.enable = true;
+
     networkmanager = {
       enable = true;
       insertNameservers = [
@@ -19,6 +21,7 @@
     firewall = {
       enable = true;
       allowPing = false;
+
       allowedTCPPorts = [];
       allowedTCPPortRanges = [];
 

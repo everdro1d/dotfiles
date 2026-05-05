@@ -3,6 +3,7 @@ Login to:
     - pass-cli settings set default-vault --vault-name VAULT_NAME
 - Proton VPN
 - Synology Drive
+- Tailscale
 
 Follow-up:
 - Init hyprpaper-randomizer cache(s)

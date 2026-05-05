@@ -27,6 +27,7 @@
         "pgrep 'waybar' || waybar"
         "systemctl --user start hyprpolkitagent"
 
+        "tailscale systray"
         "protonvpn-app"
         "QT_STYLE_OVERRIDE=Fusion QT_QPA_PLATFORM=xcb synology-drive autostart"
       ];

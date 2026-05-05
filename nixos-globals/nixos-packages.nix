@@ -17,6 +17,7 @@
     tmuxinator
     tree-sitter
     libsecret
+    tailscale
 
     # gui tools ---
 
