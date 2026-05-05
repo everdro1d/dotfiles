@@ -16,6 +16,7 @@
     # advanced utils & tools ---
     tmuxinator
     tree-sitter
+    libsecret
 
     # gui tools ---
 
