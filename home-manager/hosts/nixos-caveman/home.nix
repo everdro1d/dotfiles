@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, config, ... }:
 {
   home.stateVersion = "25.05";
 
@@ -47,5 +47,7 @@
       name = "JetBrains Mono Nerd Font";
       size = 12;
     };
+
+    gtk4.theme = config.gtk.theme;
   };
 }
