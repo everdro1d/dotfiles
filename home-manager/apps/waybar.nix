@@ -210,7 +210,7 @@
       "custom/notifications" = {
         format = "󰂚";
         tooltip = false;
-        on-click = "pgrep 'notify-history' > /dev/null && pkill 'notify-history' || kitty --class 'notify-history' -e notify-history";
+        on-click = "pgrep '^(notify-history)$' && pkill '^(notify-history)$' || kitty --class 'notify-history' -e notify-history";
       };
 
       "custom/divider" = {
