@@ -98,10 +98,10 @@ in
         "b" = null;
         "B" = null;
 
-        "baa" = "bookmark-add {url} \"";
+        "baa" = "cmd-set-text :bookmark-add {url} \"[";
         "baA" = "bookmark-add {url} {title}";
 
-        "bad" = "bookmark-add {url:domain} \"";
+        "bad" = "cmd-set-text :bookmark-add {url:domain} \"[";
         "baD" = "bookmark-add {url:domain} {title}";
 
         "bd" = "bookmark-del {url}";
