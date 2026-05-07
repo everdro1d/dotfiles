@@ -17,6 +17,8 @@ let
   thm_green="#89a861";
   thm_orange="#ff9e3b";
   thm_brown="#ad9363";
+
+  LINKDING_URL="https://linkding.axolotl-beardie.ts.net";
 in
 {
   home.file = {
@@ -32,6 +34,11 @@ in
 
     ".local/share/qutebrowser/userscripts/translate" = {
       text = builtins.readFile (self + /home-manager/raw/apps/qute-scripts/translate.sh);
+      executable = true;
+    };
+
+    ".local/share/qutebrowser/userscripts/linkding" = {
+      text = builtins.readFile (self + /home-manager/raw/apps/qute-scripts/linkding.sh);
       executable = true;
     };
   };
@@ -86,8 +93,9 @@ in
         "<Space>u" = "undo";
         "<Space>U" = "undo -w";
 
-        "<Space>vq" = "bookmark-list --tab";
-        "<Space>vb" = "bookmark-list --tab --jump";
+        "<Space>vq" = "bookmark-list --tab";          # quickmarks
+        "<Space>vb" = "open -t ${LINKDING_URL}";      # view linkding page
+        "<Space>vlb" = "bookmark-list --tab --jump";  # view local bookmarks
         "<Space>vh" = "history --tab";
         "<Space>vs" = "view-source";
 
@@ -98,16 +106,16 @@ in
         "b" = null;
         "B" = null;
 
-        "baa" = "cmd-set-text :bookmark-add {url} \"[";
-        "baA" = "bookmark-add {url} {title}";
+        "baa" = "spawn --userscript linkding ${LINKDING_URL}";  # add a bookmark to linkding
+        "bs" = "cmd-set-text :open -t ${LINKDING_URL}?q=";      # search linkding bookmarks for the given text
 
-        "bad" = "cmd-set-text :bookmark-add {url:domain} \"[";
-        "baD" = "bookmark-add {url:domain} {title}";
+        "bal" = "cmd-set-text :bookmark-add {url} \"[";
+        "baL" = "bookmark-add {url} {title}";
 
-        "bd" = "bookmark-del {url}";
-        "bD" = "bookmark-del {url:domain}";
+        "bdl" = "bookmark-del {url}";
+        "bDl" = "bookmark-del {url:domain}";
 
-        "br" = "bookmarks-reload";
+        "br" = "bookmarks-reload"; # reload local bookmarks
 
         "aa" = "quickmark-save";
 
