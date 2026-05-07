@@ -18,6 +18,7 @@
         "hyprland/workspaces"
         "custom/divider"
         "idle_inhibitor"
+        "custom/hyprpaper-randomizer-cycle"
         "keyboard-state"
         "backlight"
         "pulseaudio"
@@ -59,6 +60,12 @@
         tooltip = false;
       };
 
+      "custom/hyprpaper-randomizer-cycle" = {
+        format = "";
+        tooltip = false;
+        on-click = "hyprpaper-randomizer --cache-cycle";
+        on-click-right = '' notify-send 'Active Cache' $(hyprpaper-randomizer --cache-list | grep "*" | cut -d " " -f2) '';
+      };
 
       keyboard-state = {
         numlock = true;
