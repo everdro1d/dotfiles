@@ -30,6 +30,8 @@
       shellAliases = {
         update-nvim = "nix flake update neovim-dotfiles --flake $NIX_DOTFILES";
 
+        "cl" = "clipse -a";
+
         "ncd" = "nvim_cd .";
         ":q" = "exit";
         "v" = "nvim";
