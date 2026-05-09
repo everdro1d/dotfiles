@@ -36,6 +36,9 @@
 		/* Hide default table cells when preview is active */
 		.ghip-show-previews tr.react-directory-row:not(.ghsc-header):not(.hidden) > td:not(.ghip-preview-cell) { display:none !important; }
 
+        /* Hide injected cells when not active */
+        .ghip-wrapper:not(.ghip-show-previews) .ghip-preview-cell { display: none !important; }
+
 		.ghip-wrapper.ghip-show-previews svg.ghip-non-image,
 		.ghip-wrapper.ghip-show-previews img.ghip-non-image { height:80px; width:80px; margin-top:15px; }
 		.ghip-wrapper.ghip-show-previews .image { width:100%; position:relative; overflow:hidden; text-align:center; }
