@@ -64,6 +64,9 @@
 
 #idle_inhibitor {
   color: @foreground;
+  min-width: 8px;
+  padding-left: 5px;
+  padding-right: 7px;
 }
 
 #idle_inhibitor.deactivated {
