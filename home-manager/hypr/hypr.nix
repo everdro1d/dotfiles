@@ -27,8 +27,9 @@
         "pgrep 'waybar' || waybar"
         "systemctl --user start hyprpolkitagent"
 
-        "protonvpn-app --start-minimized"
-        "tailscale systray && sleep 2 && tailscale down && sleep 0.5 && tailscale up"
+        "tailscale systray" # LAN connection issue solved via allowing LAN in proton
+        "protonvpn-app --start-minimized "
+
         "QT_STYLE_OVERRIDE=Fusion QT_QPA_PLATFORM=xcb synology-drive autostart"
       ];
 
