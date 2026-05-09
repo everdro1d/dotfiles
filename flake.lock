@@ -214,7 +214,8 @@
         "neovim-dotfiles": "neovim-dotfiles",
         "nixos": "nixos",
         "nixpkgs": "nixpkgs",
-        "notify-history-tui": "notify-history-tui"
+        "notify-history-tui": "notify-history-tui",
+        "wuthering-grub2-themes": "wuthering-grub2-themes"
       }
     },
     "rust-overlay": {
@@ -271,6 +272,29 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "wuthering-grub2-themes": {
+      "inputs": {
+        "flake-utils": [
+          "flake-utils"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1778309000,
+        "narHash": "sha256-wkiva1LoRQ8jmTtOxx9bX2ooqhuAkTbeuT5CBg0+cDY=",
+        "owner": "everdro1d",
+        "repo": "wuthering-grub2-themes-nix",
+        "rev": "39000467224a032b8bb2abee30ec8d06eb0ac392",
+        "type": "github"
+      },
+      "original": {
+        "owner": "everdro1d",
+        "repo": "wuthering-grub2-themes-nix",
         "type": "github"
       }
     }

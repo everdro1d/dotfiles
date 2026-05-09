@@ -1,5 +1,7 @@
-{ self, pkgs, ... }:
-
+{ self, inputs, pkgs, ... }:
+let
+  themePkg = inputs.wuthering-grub2-themes.grubThemes.${pkgs.stdenv.hostPlatform.system}.mornye."1920x1200";
+in
 {
   boot.loader = {
     timeout = 10;
@@ -12,7 +14,11 @@
       device = "nodev";
       useOSProber = true;
       efiSupport = true;
+
       default = 2;
+
+      theme = themePkg;
+      splashImage = "${themePkg}/background.jpg";
     };
   };
 

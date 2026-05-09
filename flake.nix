@@ -53,6 +53,15 @@
     };
 
     neovim-dotfiles.url = "github:everdro1d/neovim-dotfiles";
+
+    wuthering-grub2-themes = {
+      url = "github:everdro1d/wuthering-grub2-themes-nix";
+      inputs = {
+        flake-utils.follows = "flake-utils";
+        nixpkgs.follows = "nixpkgs";
+      };
+    };
+
   };
 
   # --- --- --- ---
