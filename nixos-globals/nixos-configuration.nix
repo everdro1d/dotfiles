@@ -1,7 +1,15 @@
 { self, lib, pkgs, hostName, ... }:
 
 {
-  boot.tmp.cleanOnBoot = true;
+  boot = {
+    tmp.cleanOnBoot = true;
+
+    loader = {
+      grub = { # may not use grub but these should be defaults
+        configurationLimit = 30;
+      };
+    };
+  };
 
   networking = {
     hostName = "${hostName}";
