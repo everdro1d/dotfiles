@@ -469,7 +469,7 @@ in
     searchEngines = {
       "DEFAULT" = "https://duckduckgo.com/?q={}";
       "!npkg" = "https://search.nixos.org/packages?channel=unstable&query={}";
-      "!nw" = "https://wiki.nixos.org/index.php?search={}";
+      "!nw" = "https://wiki.nixos.org/w/index.php?search={}";
       "!g" = "https://www.google.com/search?hl=en&q={}";
     };
 
