@@ -60,5 +60,9 @@
     };
   };
 
+  xdg.mime.defaultApplications = {
+    "image/*" = "qimgv.desktop";
+  };
+
   system.stateVersion = "25.05";
 }
