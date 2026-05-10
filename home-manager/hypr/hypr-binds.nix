@@ -12,7 +12,16 @@
       "$mod, V, togglefloating"
       "$mod SHIFT, V, exec, kitty --class clipse -e 'clipse'"
       "$mod SHIFT, N, exec, pgrep '^(notify-history)$' && pkill '^(notify-history)$' || kitty --class 'notify-history' -e notify-history"
+
       "$mod SHIFT, P, exec, hyprpicker -a"
+      # print region
+      ", Print, exec, if area=$(XCURSOR_THEME=Vimix-cursors XCURSOR_SIZE=24 slurp -d -b 00000066); then grim -g \"$area\" - | tee >(wl-copy) > ~/media/images/screenshots/sc-region-$(date +%F_%T).png && notify-send 'Screenshot Taken - Region' 'Saved to clipboard and screenshots directory.'; fi"
+      # print focused window
+      ''SHIFT, Print, exec, grim -g "$(hyprctl activewindow -j | jq -r '"\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])"')" - | wl-copy && wl-paste > ~/media/images/screenshots/sc-window-$(date +%F_%T).png && notify-send 'Screenshot Taken - Focused Window' 'Saved to clipboard and screenshots directory.' ''
+      # print focused display
+      "$mod, Print, exec, grim -o \"$(hyprctl monitors -j | jq -r '.[] | select(.focused) | .name')\" - | wl-copy && wl-paste > ~/media/images/screenshots/sc-display-$(date +%F_%T).png && notify-send 'Screenshot Taken - Focused Display' 'Saved to clipboard and screenshots directory.'"
+      # print all displays
+      "$mod SHIFT, Print, exec, grim - | wl-copy && wl-paste > ~/media/images/screenshots/sc-all-$(date +%F_%T).png && notify-send 'Screenshot Taken - All Displays' 'Saved to clipboard and screenshots directory.'"
 
       "$mod, R, exec, anyrun"
       "$mod, W, exec, pgrep 'waybar' && pkill 'waybar' || waybar"

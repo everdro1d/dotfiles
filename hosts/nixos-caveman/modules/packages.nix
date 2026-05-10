@@ -44,6 +44,8 @@
     pamixer
     wl-clipboard
     imagemagick
+    grim
+    slurp
 
     # not so background tools ---
     nwg-look
