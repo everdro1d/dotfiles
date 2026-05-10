@@ -5,6 +5,7 @@
   imports = [
     ./home-programs.nix
     ./home-packages.nix
+    ./home-files.nix
 
     ../../home-directory/home-setup.nix
 
@@ -18,9 +19,6 @@
     ../../utils/mako.nix
     ../../utils/wlogout.nix
   ];
-
-  home.file.".config/hypr/hyprpaper.conf".source = ../../raw/hypr/hyprpaper.conf;
-  home.file.".vitetris".source = ../../raw/apps/.vitetris;
 
   gtk = {
     enable = true;
