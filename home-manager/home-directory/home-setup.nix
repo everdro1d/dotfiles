@@ -13,19 +13,44 @@ in
     # create/link files & directories
     activation = {
       createDirectories = lib.hm.dag.entryAfter ["writeBoundary"] ''
-        [[ -d "$HOME/cloud" ]] || run mkdir -p $HOME/cloud
-        [[ -d "$HOME/download" ]] || run mkdir -p $HOME/download
-        [[ -d "$HOME/project" ]] || run mkdir -p $HOME/project
-        [[ -d "$HOME/music" ]] || run mkdir -p $HOME/music
-        [[ -d "$HOME/wallpapers" ]] || run mkdir -p $HOME/wallpapers
+        dirs=(
+          "$HOME/cloud"
+          "$HOME/cloud/server"
+          "$HOME/cloud/server/images"
+
+          "$HOME/download"
+          "$HOME/project"
+          "$HOME/games"
+
+          "$HOME/media"
+          "$HOME/media/images"
+          "$HOME/media/images/screenshots"
+          "$HOME/media/images/wallpapers"
+
+          "$HOME/media/music"
+          "$HOME/media/videos"
+        )
+
+        for dir in "''${dirs[@]}"; do
+          [[ -d "$dir" ]] || run mkdir -p "$dir"
+        done
       '';
 
       linkDirectories = lib.hm.dag.entryAfter ["writeBoundary"] ''
-        run ln -sf $VERBOSE_ARG \
-            ${ home-directory }/backup-wallpapers $HOME/wallpapers
+        run ln -sfn $VERBOSE_ARG \
+            ${ home-directory }/backup-wallpapers \
+            $HOME/media/images/wallpapers/backup
+
+        run ln -sfn $VERBOSE_ARG \
+            $HOME/cloud/server/images \
+            $HOME/media/images/cloud
+
+        run ln -sfn $VERBOSE_ARG \
+            $HOME/cloud/server/images/Wallpapers/*/ \
+            $HOME/media/images/wallpapers/
       '';
 
-      # direct link for bookmarks - live update to dotfiles
+      # direct link for local bookmarks - live update to dotfiles
       linkFiles = lib.hm.dag.entryAfter ["writeBoundary"] ''
         run ln -sf $VERBOSE_ARG \
             $NIX_DOTFILES/home-manager/home-directory/qute-config/bookmarks/urls \
