@@ -9,7 +9,7 @@
         size = 12;
       };
 
-      themeFile = "kanagawabones";
+      themeFile = "kanagawa";
 
       settings = {
         confirm_os_window_close = 0;
