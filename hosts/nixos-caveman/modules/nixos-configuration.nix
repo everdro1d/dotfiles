@@ -68,6 +68,7 @@ in
 
   xdg.mime.defaultApplications = {
     "image/*" = "qimgv.desktop";
+    "application/pdf" = "org.qutebrowser.qutebrowser.desktop";
   };
 
   system.stateVersion = "25.05";
