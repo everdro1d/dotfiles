@@ -1,9 +1,12 @@
 { inputs, pkgs, ... }:
+let
+  pkg = inputs.notify-history-tui.packages.${pkgs.stdenv.hostPlatform.system};
+in
 {
   programs.notify-history = {
     enable = true;
-    tui.package = inputs.notify-history-tui.packages.${pkgs.stdenv.hostPlatform.system}.notify-history;
-    ctl.package = inputs.notify-history-tui.packages.${pkgs.stdenv.hostPlatform.system}.notify-history-ctl;
+    tui.package = pkg.notify-history;
+    ctl.package = pkg.notify-history-ctl;
 
     daemon.enable = true;
 
