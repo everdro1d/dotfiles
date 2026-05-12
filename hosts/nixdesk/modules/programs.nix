@@ -11,7 +11,7 @@
 
     bash = {
       shellAliases = {
-        rebuild-flake-nixdesk = "sudo nixos-rebuild switch --flake $HOME/.nix-dotfiles/#nixdesk";
+        rebuild-flake = "sudo nixos-rebuild switch --flake $HOME/.nix-dotfiles/#nixdesk";
       };
     };
   };
