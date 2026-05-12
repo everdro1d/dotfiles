@@ -62,6 +62,8 @@
       };
     };
 
+    nix-styles.url = "github:everdro1d/nix-styles";
+
   };
 
   # --- --- --- ---

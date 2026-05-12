@@ -6,5 +6,6 @@
 
   imports = [
     ./utils
+    ./nix-styles
   ];
 }

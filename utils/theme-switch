@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+
+THEME_FILE="$NIX_DOTFILES/home-manager/nix-styles/is-dark"
+CURRENT=$(cat "$THEME_FILE")
+
+if [ "$CURRENT" == "dark" ]; then
+    NEW="light"
+else
+    NEW="dark"
+fi
+
+echo "$NEW" > "$THEME_FILE"
+
+notify-send "Theme Switching" "'$CURRENT' > '$NEW'\nReady for rebuild."
+
+sudo nixos-rebuild switch --flake "$HOME/.nix-dotfiles"
+
+STATUS=$?
+
+if [ $STATUS -eq 0 ]; then
+else
+    echo "$CURRENT" > "$THEME_FILE"
+    notify-send "Theme Switch Cancelled" "'$NEW' > '$CURRENT'\nRebuild failed."
+fi

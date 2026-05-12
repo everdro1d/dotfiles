@@ -9,7 +9,8 @@
         size = 12;
       };
 
-      themeFile = "kanagawa";
+      themeFile = if (config.nix-styles.activeTheme == "dark") then
+                    "kanagawa" else "kanagawa_light";
 
       settings = {
         confirm_os_window_close = 0;

@@ -147,6 +147,21 @@
         "type": "github"
       }
     },
+    "nix-styles": {
+      "locked": {
+        "lastModified": 1778707644,
+        "narHash": "sha256-OzbJhd29qk2TCXX68PeSG3T/eC3ZrZFWGRG6LJE/OJE=",
+        "owner": "everdro1d",
+        "repo": "nix-styles",
+        "rev": "34aab9bc0eaf26c44553a81b2d891b38ca800e2d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "everdro1d",
+        "repo": "nix-styles",
+        "type": "github"
+      }
+    },
     "nixos": {
       "locked": {
         "lastModified": 1762844143,
@@ -212,6 +227,7 @@
         "hyprdynamicmonitors": "hyprdynamicmonitors",
         "hyprpaper-randomizer": "hyprpaper-randomizer",
         "neovim-dotfiles": "neovim-dotfiles",
+        "nix-styles": "nix-styles",
         "nixos": "nixos",
         "nixpkgs": "nixpkgs",
         "notify-history-tui": "notify-history-tui",
