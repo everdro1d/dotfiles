@@ -43,6 +43,7 @@
       "match:class ^$ match:title ^$ match:xwayland 1 match:floating 1 match:fullscreen 0 match:pinned 0, no_focus on"
 
       # --- any float classes ---
+      "match:class (floatingSmall), float on, size ${winSize.small}"
       "match:class (floatingMedium), float on, size ${winSize.medium}"
 
 
