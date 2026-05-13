@@ -1,5 +1,7 @@
-{ config, lib, pkgs, ...  }:
-
+{ config, pkgs, ...  }:
+let
+  inherit (config.nix-styles) colors;
+in
 {
   programs.tmux = {
     enable = true;
@@ -24,7 +26,9 @@
       continuum
     ];
 
-    extraConfig = ''
+    extraConfig = let
+      active-fg = if (config.nix-styles.isDark) then colors.hex.active-tab-foreground else colors.hex.color4;
+    in ''
       # Allow all colors for terminal
       set -ga terminal-overrides ",*:RGB"
 
@@ -77,54 +81,42 @@
       unbind Q
       bind Q confirm-before -p "exit session #S? (y/n)" "run-shell \"tmuxinator stop\""
 
-      # Kanagawa theme colors
-      thm_bg="#272a36"
-      thm_fg="#ddd8bb"
-      thm_black="#16161d"
-      thm_dark_gray="#2a2a37"
-      thm_gray="#363644"
-      thm_blue="#7c91c6"
-      thm_purple="#9d7dbd"
-      thm_red="#c84053"
-      thm_green="#89a861"
-      thm_orange="#ff9e3b"
-      thm_brown="#ad9363"
-
       # Status bar settings
       set -g status "on"
-      set -g status-bg "''${thm_bg}"
+      set -g status-bg "${colors.hex.background}"
       set -g status-justify "left"
       set -g status-left-length "100"
       set -g status-right-length "100"
 
       # Messages
-      set -g message-style "fg=''${thm_blue},bg=''${thm_gray},align=centre"
-      set -g message-command-style "fg=''${thm_blue},bg=''${thm_gray},align=centre"
+      set -g message-style "fg=${colors.hex.color4},bg=${colors.hex.background},align=centre"
+      set -g message-command-style "fg=${colors.hex.color4},bg=${colors.hex.background},align=centre"
 
       # Panes
-      set -g pane-border-style "fg=''${thm_gray}"
-      set -g pane-active-border-style "fg=''${thm_blue}"
+      set -g pane-border-style "fg=${colors.hex.inactive-tab-background}"
+      set -g pane-active-border-style "fg=${colors.hex.active-tab-background}"
 
       # Windows
-      set -g window-status-activity-style "fg=''${thm_fg},bg=''${thm_bg},none"
+      set -g window-status-activity-style "fg=${colors.hex.foreground},bg=${colors.hex.background},none"
       set -g window-status-separator ""
-      set -g window-status-style "fg=''${thm_fg},bg=''${thm_bg},none"
+      set -g window-status-style "fg=${colors.hex.foreground},bg=${colors.hex.background},none"
 
       # Statusline - current window
-      set -g window-status-current-format "#[fg=''${thm_blue},bg=''${thm_bg}] #I: #[fg=''${thm_purple},bg=''${thm_bg}](✓) #[fg=''${thm_blue},bg=''${thm_bg}]#(echo '#{pane_current_path}' | rev | cut -d'/' -f-2 | rev) #[fg=''${thm_purple},bg=''${thm_bg}]"
+      set -g window-status-current-format "#[fg=${colors.hex.color4},bg=${colors.hex.active-tab-background}]#I: #[fg=${colors.hex.color1},bg=${colors.hex.active-tab-background}](✓) #[fg=${active-fg},bg=${colors.hex.active-tab-background}]#(echo '#{pane_current_path}' | rev | cut -d'/' -f-2 | rev) "
 
       # Statusline - other windows
-      set -g window-status-format "#[fg=''${thm_blue},bg=''${thm_bg}] #I: #[fg=''${thm_fg},bg=''${thm_bg}]#W"
+      set -g window-status-format "#[fg=${colors.hex.color4},bg=${colors.hex.inactive-tab-background}]#I: #[fg=${colors.hex.inactive-tab-foreground},bg=${colors.hex.inactive-tab-background}]#W "
 
       # Statusline - right side
-      set -g status-right "#[fg=''${thm_blue},bg=''${thm_bg},nobold,nounderscore,noitalics]#[fg=''${thm_bg},bg=''${thm_blue},nobold,nounderscore,noitalics] #[fg=''${thm_fg},bg=''${thm_gray}] #W #{?client_prefix,#[fg=''${thm_purple}],#[fg=''${thm_blue}]}#[bg=''${thm_gray}]#{?client_prefix,#[bg=''${thm_purple}],#[bg=''${thm_blue}]}#[fg=''${thm_bg}] #[fg=''${thm_fg},bg=''${thm_gray}] #S "
+      # --- BLOCKS ---     # prefix active space (color block one)     # active window text block                                                                                         # space (color block 2)                                                               # active session text block
+      set -g status-right "#{?client_prefix,#[bg=${colors.hex.color4}],#[bg=${colors.hex.selection-background}]} #[fg=${colors.hex.foreground},bg=${colors.hex.active-tab-background}] #W #{?client_prefix,#[bg=${colors.hex.color4}],#[bg=${colors.hex.selection-background}]} #[fg=${colors.hex.foreground},bg=${colors.hex.active-tab-background}] #S "
 
       # Statusline - left side (empty)
       set -g status-left ""
 
       # Modes
-      set -g clock-mode-colour "''${thm_blue}"
-      set -g mode-style "fg=''${thm_blue} bg=''${thm_dark_gray} bold"
+      set -g clock-mode-colour "${colors.hex.color4}"
+      set -g mode-style "fg=${colors.hex.selection-foreground} bg=${colors.hex.selection-background} bold"
 
       # Plugin Config
       set -g @resurrect-strategy-nvim 'session'
