@@ -1,6 +1,7 @@
-{ inputs, pkgs, ... }:
+{ config, inputs, pkgs, ... }:
 let
   pkg = inputs.notify-history-tui.packages.${pkgs.stdenv.hostPlatform.system};
+  inherit (config.nix-styles) colors;
 in
 {
   programs.notify-history = {
@@ -19,11 +20,11 @@ in
     escapeBody = false;
 
     colors = {
-      foreground = "#ddd8bb";
-      background = "#272a36";
-      accent = "#7c91c6";
-      highlight = "#363644";
-      matching = "#ff9e3b";
+      foreground = colors.hex.foreground;
+      background = colors.hex.background;
+      accent = colors.hex.color4;
+      highlight = colors.hex.selection-background;
+      matching = colors.hex.color16;
     };
   };
 }
