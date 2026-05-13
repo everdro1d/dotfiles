@@ -24,6 +24,7 @@ in
       @define-color urgent-red-workspace-background ${colors.hex.color1}; /* urgent red */
       @define-color bluetooth-blue-active ${colors.hex.color12}; /* bluetooth blue */
       @define-color warning-orange-foreground ${colors.hex.color16}; /* warning orange - bak:a16946 */
+      @define-color charging-green-foreground ${colors.hex.color2};
 
       ${builtins.readFile (self + /home-manager/raw/apps/waybar-style.css)}
     '';

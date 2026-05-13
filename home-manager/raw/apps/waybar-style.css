@@ -113,6 +113,10 @@
   padding-right: 6px;
 }
 
+#battery.charging {
+  color: @charging-green-foreground;
+}
+
 #battery.warning {
   color: @warning-orange-foreground;
 }
