@@ -18,6 +18,7 @@
     ./systemd.nix
     ../../utils/mako.nix
     ../../utils/wlogout.nix
+    ../../utils/kitty.nix
   ];
 
   gtk = {
