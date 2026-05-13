@@ -1,12 +1,4 @@
-@define-color bar-background rgba(42,42,55,0.8); /* bar background - bak:rgba(43, 46, 55, 0.6) */
-@define-color module-background rgba(31,31,40,0.8); /* module background - bak:rgba(59,62,71,0.8) */
-@define-color active-workspace-background #614a82; /* active workspace background */
-@define-color inactive-workspace-background #363644; /* inactive workspace background */
-@define-color foreground #ddd8bb; /* foreground - bak:b8b8b8*/
-@define-color foreground-dull rgba(221,216,187,0.4); /* foreground secondary */
-@define-color urgent-red-workspace-background #c84053; /* urgent red */
-@define-color bluetooth-blue-active #4d699b; /* bluetooth blue */
-@define-color warning-orange-foreground #cc6d00; /* warning orange - bak:a16946 */
+/* NOTE: color defs are in .nix */
 
 * {
   transition: none;
@@ -41,14 +33,17 @@
 }
 
 #workspaces button:hover {
+  color: @active-workspace-foreground;
   background-color: @foreground-dull;
 }
 
 #workspaces button.active {
+  color: @active-workspace-foreground;
   background-color: @active-workspace-background;
 }
 
 #workspaces button.urgent {
+  color: @active-workspace-foreground;
   background-color: @urgent-red-workspace-background;
 }
 
