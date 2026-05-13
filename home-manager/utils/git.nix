@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }: 
+{ ... }:
 
 {
   programs.diff-so-fancy = {
@@ -9,7 +9,7 @@
   programs.git = {
     enable = true;
     lfs.enable = true;
-    
+
     settings = {
       user = {
         name = "everdro1d";
@@ -19,9 +19,9 @@
       init.defaultBranch = "master";
       push.autoSetupRemote = true;
       pull.rebase = true;
-      
-      core.sshCommand = "ssh -i ~/.ssh/id_ed25519"; 
-      
+
+      core.sshCommand = "ssh -i ~/.ssh/id_ed25519";
+
       alias = {
         br = "branch";
         co = "checkout";
@@ -33,7 +33,7 @@
         ca = "commit -am";
         dc = "diff --cached";
         amend = "commit --amend -m";
-      
+
         # aliases for submodule
         update = "submodule update --init --recursive";
         foreach = "submodule foreach";
