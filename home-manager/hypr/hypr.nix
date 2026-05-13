@@ -136,4 +136,6 @@
 
   };
 
+  home.file.".config/hypr/hyprpaper.conf".source = ./../raw/hypr/hyprpaper.conf;
+
 }
