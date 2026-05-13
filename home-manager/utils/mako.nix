@@ -1,4 +1,7 @@
-{ ... }:
+{ config, ... }:
+let
+  inherit (config.nix-styles) colors;
+in
 {
   services.mako = {
     enable = true;
@@ -10,13 +13,13 @@
       anchor = "top-right";
       layer = "top";
 
-      background-color = "#1F1F28";
-      text-color = "#DDD8BB";
+      background-color = colors.hex.background;
+      text-color = colors.hex.foreground;
 
-      border-color = "#614A82";
+      border-color = colors.hex.color5;
       border-radius = 2;
 
-      progress-color = "#C84053";
+      progress-color = colors.hex.color1;
 
       default-timeout = 6500;
       ignore-timeout = false;
