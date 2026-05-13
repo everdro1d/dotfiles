@@ -1,22 +1,6 @@
-{ self, lib, pkgs, ... }:
+{ self, lib, config, pkgs, ... }:
 let
-  # Kanagawa theme colors
-  thm_bg="#272a36";
-  # qutebrowser takes opacity at the start
-  thm_bg_80="#CC272a36";
-
-  thm_fg="#ddd8bb";
-  thm_fg_dimmed="#6b6964";
-  thm_black="#16161d";
-  thm_dark_gray="#2a2a37";
-  thm_gray="#363644";
-  thm_blue="#7c91c6";
-  thm_purple="#9d7dbd";
-  thm_purple_lighter="#b178eb";
-  thm_red="#c84053";
-  thm_green="#89a861";
-  thm_orange="#ff9e3b";
-  thm_brown="#ad9363";
+  inherit (config.nix-styles) colors;
 
   LINKDING_URL="https://linkding.axolotl-beardie.ts.net";
 in
@@ -224,7 +208,7 @@ in
       };
 
       hints = {
-        border = "1px solid ${thm_fg}";
+        border = "1px solid ${colors.hex.foreground}";
         # dvorak
         chars = "aoeuidhtns";
       };
@@ -275,56 +259,56 @@ in
       colors = {
         statusbar = {
           normal = {
-            fg = "${thm_fg}";
-            bg = "${thm_bg}";
+            fg = colors.hex.foreground;
+            bg = colors.hex.background;
           };
 
           insert = {
-            fg = "${thm_black}";
-            bg = "${thm_green}";
+            fg = colors.hex.background;
+            bg = colors.hex.color10;
           };
 
           command = {
-            fg = "${thm_black}";
-            bg = "${thm_brown}";
+            fg = colors.hex.background;
+            bg = colors.hex.color3;
           };
 
           caret = {
-            fg = "${thm_black}";
-            bg = "${thm_blue}";
+            fg = colors.hex.background;
+            bg = colors.hex.color4;
 
             selection = {
-              fg = "${thm_black}";
-              bg = "${thm_purple}";
+              fg = colors.hex.selection-foreground;
+              bg = colors.hex.selection-background;
             };
           };
 
           passthrough = {
-            fg = "${thm_black}";
-            bg = "${thm_red}";
+            fg = if (config.nix-styles.isDark) then colors.hex.foreground else colors.hex.background;
+            bg = colors.hex.color1;
           };
 
           url = {
-            fg = "${thm_fg}";
+            fg = colors.hex.url-color;
 
-            error.fg = "${thm_red}";
-            warn.fg = "${thm_orange}";
-            success.http.fg = "${thm_orange}";
-            success.https.fg = "${thm_green}";
-            hover.fg = "${thm_blue}";
+            error.fg = colors.hex.color1;
+            warn.fg = colors.hex.color16;
+            success.http.fg = colors.hex.color16;
+            success.https.fg = colors.hex.color10;
+            hover.fg = colors.hex.color4;
           };
         };
 
         tooltip = {
-          fg = "${thm_fg}";
-          bg = "${thm_bg}";
+          fg = colors.hex.foreground;
+          bg = colors.hex.background;
         };
 
         webpage = {
-          bg = "${thm_bg}";
+          bg = colors.hex.background;
 
           darkmode = {
-            enabled = true;
+            enabled = config.nix-styles.isDark;
 
             algorithm = "lightness-cielab";
             policy = {
@@ -332,127 +316,131 @@ in
             };
           };
 
-          preferred_color_scheme = "dark";
+          preferred_color_scheme = if (config.nix-styles.isDark) then "dark" else "light";
         };
 
         tabs = {
-          bar.bg = "${thm_dark_gray}";
+          bar.bg = colors.hex.background;
           even = {
-            fg = "${thm_fg_dimmed}";
-            bg = "${thm_black}";
+            fg = if (config.nix-styles.isDark) then colors.hex.inactive-tab-foreground else colors.hex.active-tab-foreground;
+            bg = colors.hex.inactive-tab-background;
           };
           odd = {
-            fg = "${thm_fg_dimmed}";
-            bg = "${thm_black}";
+            fg = if (config.nix-styles.isDark) then colors.hex.inactive-tab-foreground else colors.hex.active-tab-foreground;
+            bg = colors.hex.inactive-tab-background;
           };
 
           selected = {
             even = {
-              fg = "${thm_fg}";
-              bg = "${thm_bg}";
+              fg = if (config.nix-styles.isDark) then colors.hex.active-tab-foreground else colors.hex.color4;
+              bg = colors.hex.active-tab-background;
             };
             odd = {
-              fg = "${thm_fg}";
-              bg = "${thm_bg}";
+              fg = if (config.nix-styles.isDark) then colors.hex.active-tab-foreground else colors.hex.color4;
+              bg = colors.hex.active-tab-background;
             };
           };
 
           indicator = {
-            error = "${thm_red}";
-            start = "${thm_fg_dimmed}";
-            stop = "${thm_purple}";
+            error = colors.hex.color1;
+            start = colors.hex.color8;
+            stop = colors.hex.color5;
           };
         };
 
         hints = {
-          fg = "${thm_fg}";
-          bg = "${thm_bg}";
+          fg = colors.hex.foreground;
+          bg = colors.hex.background;
 
-          match.fg = "${thm_orange}";
+          match.fg = colors.hex.color16;
         };
 
         keyhint = {
-          fg = "${thm_fg}";
-          bg = "${thm_bg_80}";
+          fg = colors.hex.foreground;
+          bg = "#CC${colors.inner.hex.background}";
 
-          suffix.fg = "${thm_purple_lighter}";
+          suffix.fg = colors.hex.color13;
         };
 
         completion = {
-          fg = "${thm_fg}";
-          match.fg = "${thm_red}";
+          fg = colors.hex.foreground;
+          match.fg = colors.hex.color1;
 
           category = {
-            fg = "${thm_fg}";
-            bg = "${thm_gray}";
+            fg = colors.hex.foreground;
+            bg = colors.hex.background;
 
             border = {
-              top = "${thm_fg_dimmed}";
-              bottom = "${thm_fg_dimmed}";
+              top = colors.hex.color8;
+              bottom = colors.hex.color8;
             };
           };
 
           odd = {
-            bg = "${thm_bg}";
+            bg = colors.hex.background;
           };
 
           even = {
-            bg = "${thm_bg}";
+            bg = colors.hex.background;
           };
 
           item = {
             selected = {
-              fg = "${thm_black}";
-              bg = "${thm_orange}";
+              fg = colors.hex.foreground;
+              bg = colors.hex.color16;
 
-              match.fg = "${thm_red}";
+              match.fg = colors.hex.color1;
 
               border = {
-                top = "${thm_orange}";
-                bottom = "${thm_orange}";
+                top = colors.hex.color16;
+                bottom = colors.hex.color16;
               };
             };
           };
 
           scrollbar = {
-            fg = "${thm_fg}";
-            bg = "${thm_bg}";
+            fg = colors.hex.foreground;
+            bg = colors.hex.background;
           };
         };
 
         messages = {
           info = {
-            fg = "${thm_black}";
-            bg = "${thm_blue}";
+            fg = colors.hex.background;
+            bg = colors.hex.color4;
           };
 
           error = {
-            fg = "${thm_fg}";
-            bg = "${thm_red}";
+            fg = if (config.nix-styles.isDark) then colors.hex.foreground else colors.hex.background;
+            bg = colors.hex.color1;
           };
 
           warning = {
-            fg = "${thm_black}";
-            bg = "${thm_orange}";
+            fg = colors.hex.background;
+            bg = colors.hex.color16;
           };
         };
 
         downloads = {
-          bar.bg = "${thm_bg}";
+          bar.bg = colors.hex.background;
 
           error = {
-            fg = "${thm_fg}";
-            bg = "${thm_red}";
+            fg = colors.hex.foreground;
+            bg = colors.hex.color1;
           };
 
           start = {
-            fg = "${thm_fg}";
-            bg = "${thm_fg_dimmed}";
+            # fg = colors.hex.color0;
+            # bg = colors.hex.color8;
+            fg = colors.hex.selection-foreground;
+            bg = colors.hex.selection-background;
           };
 
           stop = {
-            fg = "${thm_fg}";
-            bg = "${thm_purple}";
+            # fg = if (config.nix-styles.isDark) then colors.hex.foreground else colors.hex.background;
+            # bg = colors.hex.color5;
+            fg = colors.hex.inactive-tab-foreground;
+            bg = colors.hex.inactive-tab-background;
           };
         };
       };
