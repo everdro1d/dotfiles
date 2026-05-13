@@ -1,5 +1,7 @@
-{ self, inputs, pkgs, ... }:
-
+{ self, config, inputs, pkgs, ... }:
+let
+  inherit (config.nix-styles) colors;
+in
 {
   programs.anyrun = {
     enable = true;
@@ -31,7 +33,14 @@
       ];
     };
 
-    extraCss = builtins.readFile (self + /home-manager/raw/apps/anyrun.css);
+    extraCss = ''
+      @define-color accent ${colors.hex.color5};
+      @define-color bg-color rgba(${colors.inner.rgb.background},0.95);
+      @define-color fg-color ${colors.hex.foreground};
+      @define-color desc-color rgba(${colors.inner.rgb.foreground},0.8);
+
+      ${builtins.readFile (self + /home-manager/raw/apps/anyrun.css)}
+    '';
 
     extraConfigFiles."applications.ron".text = ''
       Config(
