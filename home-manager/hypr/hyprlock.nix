@@ -1,4 +1,7 @@
-{ ... }:
+{ config, ... }:
+let
+  inherit (config.nix-styles) colors;
+in
 {
   programs.hyprlock = {
     enable = true;
@@ -27,7 +30,7 @@
       background = [
         {
           path = "screenshot";
-          color = "rgb(31,31,40)"; # fallback
+          color = colors.rgb.background; # fallback
           blur_passes = 3;
           blur_size = 4;
           brightness = 0.75;
@@ -44,7 +47,7 @@
           font_family = "JetBrains Mono Nerd Font";
 
           shadow_passes = 3;
-          color = "rgba(221,216,187,0.8)";
+          color = "rgba(${colors.inner.rgb.foreground},0.8)";
 
           position = "0, -10%";
           halign = "center";
@@ -58,7 +61,7 @@
           font_family = "JetBrains Mono Nerd Font";
 
           shadow_passes = 3;
-          color = "rgba(221,216,187,0.8)";
+          color = "rgba(${colors.inner.rgb.foreground},0.8)";
 
           position = "0, -27.5%";
           halign = "center";
@@ -71,7 +74,7 @@
           font_size = 16;
           font_family = "JetBrains Mono Nerd Font";
 
-          color = "rgba(221,216,187,0.8)";
+          color = "rgba(${colors.inner.rgb.foreground},0.8)";
 
           position = "0, -12.5%";
           halign = "center";
@@ -92,11 +95,11 @@
 
           font_family = "JetBrains Mono Nerd Font";
 
-          font_color = "rgb(221,216,187)";
-          outer_color = "rgba(97,74,130,0.8) rgba(97,74,130,0.4) 45deg";
-          inner_color = "rgba(31,31,40,0.8)";
-          check_color = "rgba(204,109,0,0.8)";
-          fail_color = "rgba(200,64,82,0.8)";
+          font_color = colors.rgb.foreground;
+          outer_color = "rgba(${colors.inner.rgb.color5},0.8) rgba(${colors.inner.rgb.color5},0.4) 45deg";
+          inner_color = "rgba(${colors.inner.rgb.background},0.8)";
+          check_color = "rgba(${colors.inner.rgb.color16},0.8)";
+          fail_color = "rgba(${colors.inner.rgb.color1},0.8)";
 
           placeholder_text = "Enter Password";
           fail_text = "Incorrect Password";
