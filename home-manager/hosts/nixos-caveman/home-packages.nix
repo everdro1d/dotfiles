@@ -1,4 +1,4 @@
-{ self, inputs, pkgs, ... }:
+{ self, pkgs, ... }:
 let
   # --- wrappers for tuis that should be floating windows ---
   # but should not be bound to keybinds or automated
@@ -28,8 +28,5 @@ in
     # util scripts
     battery-notifier
     ac-adapter-monitor
-
-    # flake inputs - packages not included in configuration files
-    inputs.hyprpaper-randomizer.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 }

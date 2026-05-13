@@ -8,5 +8,6 @@
     ./hyprlock.nix
     ./hypridle.nix
     ./hyprsunset.nix
+    ./hyprpaper-randomizer.nix
   ];
 }
