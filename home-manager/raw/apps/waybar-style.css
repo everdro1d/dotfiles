@@ -47,7 +47,7 @@
   background-color: @urgent-red-workspace-background;
 }
 
-#mode, #battery, #cpu, #memory, #network, #pulseaudio, #idle_inhibitor, #backlight, #custom-storage, #custom-updates, #custom-weather, #custom-mail, #clock, #temperature, #language, #keyboard-state, #custom-powermenu, #bluetooth, #mpris, #tray, #custom-notifications, #custom-hyprpaper-randomizer-cycle {
+#mode, #battery, #cpu, #memory, #network, #pulseaudio, #idle_inhibitor, #backlight, #custom-storage, #custom-updates, #custom-weather, #custom-mail, #clock, #temperature, #language, #keyboard-state, #custom-powermenu, #bluetooth, #mpris, #tray, #custom-notifications, #custom-hyprpaper-randomizer-cycle, #custom-theme-switch {
   margin: 2px 2px;
   padding: 0;
   padding-left: 6px;
@@ -158,4 +158,10 @@
 #custom-hyprpaper-randomizer-cycle {
   min-width: 8px;
   padding-left: 4px;
+}
+
+#custom-theme-switch {
+  min-width: 8px;
+  padding-left: 4px;
+  padding-right: 6px;
 }

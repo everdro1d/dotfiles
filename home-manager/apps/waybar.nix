@@ -1,4 +1,4 @@
-{ self, config, ... }:
+{ self, config, pkgs, ... }:
 
 # https://www.nerdfonts.com/cheat-sheet
 # symbol lookup
@@ -41,6 +41,7 @@ in
         "custom/divider"
         "idle_inhibitor"
         "custom/hyprpaper-randomizer-cycle"
+        "custom/theme-switch"
         "keyboard-state"
         "backlight"
         "pulseaudio"
@@ -87,6 +88,30 @@ in
         tooltip = false;
         on-click = "hyprpaper-randomizer --cache-cycle";
         on-click-right = '' notify-send 'Active Cache' $(hyprpaper-randomizer --cache-list | grep "*" | cut -d " " -f2) '';
+      };
+
+      "custom/theme-switch" = {
+        format = "{icon}";
+        tooltip = false;
+        return-type = "json";
+        exec = let
+          script = pkgs.writeShellScript "theme-status" ''
+            STATE=$(cat $NIX_DOTFILES/home-manager/nix-styles/is-dark)
+            if [ "$STATE" = "dark" ]; then
+              echo '{"alt": "dark", "class": "dark-mode"}'
+            else
+              echo '{"alt": "light", "class": "light-mode"}'
+            fi
+          '';
+        in "${script}";
+
+        on-click = "setsid kitty --class floatingSmall -e theme-switch";
+        on-click-right = "notify-send 'Active Theme:' $(cat $NIX_DOTFILES/home-manager/nix-styles/is-dark)";
+
+        format-icons = {
+          dark = "";  # Icon for dark mode bak:󰖔
+          light = ""; # Icon for light mode
+        };
       };
 
       keyboard-state = {
