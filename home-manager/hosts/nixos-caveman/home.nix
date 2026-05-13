@@ -14,6 +14,7 @@
     ../../apps/anyrun.nix
     ../../apps/qutebrowser.nix
     ../../apps/notify-history-tui.nix
+    ../../apps/gazelle.nix
 
     ./systemd.nix
     ../../utils/mako.nix
