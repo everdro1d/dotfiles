@@ -2,6 +2,8 @@
 {
   home.stateVersion = "25.05";
 
+  home.shell.enableBashIntegration = true;
+
   imports = [
     ./home-programs.nix
     ./home-packages.nix
