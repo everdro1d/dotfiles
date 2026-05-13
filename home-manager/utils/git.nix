@@ -1,5 +1,7 @@
-{ ... }:
-
+{ config, ... }:
+let
+  inherit (config.nix-styles) colors;
+in
 {
   programs.diff-so-fancy = {
     enable = true;
@@ -57,5 +59,54 @@
       "result/"
       "**/.DS_Store"
     ];
+  };
+
+  programs.lazygit = {
+    enable = true;
+
+    settings = {
+      git = {
+
+        branchLogCmd = "git log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit {{branchName}} --";
+      };
+
+      gui = {
+        paging.pager = "diff-so-fancy";
+
+        expandFocusedSidePanel = true;
+        expandedSidePanelWeight = 3;
+
+        nerdFontsVersion = "3";
+        showFileIcons = true;
+
+        theme = {
+          lightTheme = !config.nix-styles.isDark;
+
+          activeBorderColor = [ "'${colors.hex.color10}'" "bold" ];
+
+          inactiveBorderColor = [ "'${colors.hex.inactive-tab-background}'" ];
+
+          searchingActiveBorderColor = [ "${colors.hex.color6}" "bold" ];
+
+          optionsTextColor = [ "${colors.hex.color4}" ];
+
+          selectedLineBgColor = [ "${colors.hex.selection-background}" ];
+
+          inactiveViewSelectedLineBgColor = [ "bold" ];
+
+          cherryPickedCommitFgColor = [ "${colors.hex.background}" ];
+
+          cherryPickedCommitBgColor = [ "${colors.hex.color6}" ];
+
+          markedBaseCommitFgColor = [ "${colors.hex.background}" ];
+
+          markedBaseCommitBgColor = [ "${colors.hex.color3}" ];
+
+          unstagedChangesColor = [ "${colors.hex.color1}" ];
+
+          defaultFgColor = [ "${colors.hex.foreground}" ];
+        };
+      };
+    };
   };
 }
