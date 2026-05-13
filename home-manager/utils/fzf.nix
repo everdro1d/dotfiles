@@ -1,5 +1,7 @@
-{ ... }:
-
+{ config, ... }:
+let
+  inherit (config.nix-styles) colors;
+in
 {
   programs.fzf = {
     enable = true;
@@ -23,22 +25,26 @@
       "--preview=\"test -d {} && ls -lFaG --color=always {} | cut -d':' -f2 | cut -d' ' -f2\" || bat {}"
     ];
 
+    # requires restarting hyprland session to take effect.
+    # - hyprland(uwsm) sources all vars on session launch
+    #   and doesnt update them on rebuild. idk how to fix
+    #   this yet.
     colors = {
-      fg = "#ddd8bb";
-      bg = "#1f1f28";
-      hl = "#7fb4c9";
+      fg = colors.hex.foreground;
+      bg = colors.hex.background;
+      hl = colors.hex.color4;
 
-      "fg+" = "#e6c284";
-      "bg+" = "#2a2a37";
-      "hl+" = "#97d6ef";
+      "fg+" = colors.hex.selection-foreground;
+      "bg+" = colors.hex.selection-background;
+      "hl+" = colors.hex.color12;
 
-      info = "#54546d";
-      prompt = "#ff9d3c";
-      pointer = "#ff9d3c";
+      info = colors.hex.color8;
+      prompt = colors.hex.color16;
+      pointer = colors.hex.color16;
 
-      marker = "#8fa7cc";
-      spinner = "#ff9d3c";
-      header = "#957fb8";
+      marker = colors.hex.color4;
+      spinner = colors.hex.color16;
+      header = colors.hex.color5;
     };
   };
 }
