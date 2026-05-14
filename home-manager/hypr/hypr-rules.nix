@@ -46,7 +46,6 @@
       "match:class (floatingSmall), float on, size ${winSize.small}"
       "match:class (floatingMedium), float on, size ${winSize.medium}"
 
-
       # --- utility tools ---
       "match:class (clipse), float on, size ${winSize.small}"
       "match:class (bluetui), float on, size ${winSize.small}"
@@ -57,6 +56,9 @@
 
       # --- tui games ---
       "match:class (tetris), float on, size ${winSize.extraSmall}"
+
+      # --- gui games ---
+      "match:title .*[Mm]inecraft.*, opaque on, immediate on" # v26.1 fullscreen has 'm', window has 'M'
 
       # --- apps ---
       "match:class ^(firefox)$, opaque on"
