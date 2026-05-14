@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 let
   inherit (config.nix-styles) colors;
 in
@@ -22,10 +22,7 @@ in
         "anyrun daemon"
         "hyprdynamicmonitors run"
 
-        "pgrep 'hyprpaper' || hyprpaper"
-        "sleep 0.125 && hyprpaper-randomizer"
-        "sleep 0.35 && hyprlock"
-
+        "until systemctl --user is-active --quiet hyprpaper; do sleep 0.1; done && ${pkgs.hyprlock}/bin/hyprlock"
         "pgrep 'waybar' || waybar"
         "systemctl --user start hyprpolkitagent"
 

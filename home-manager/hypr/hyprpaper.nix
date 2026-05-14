@@ -13,9 +13,20 @@
 
   systemd.user = {
     services = {
+
+      hyprpaper = {
+        Unit = {
+          After = [ "graphical-session.target" ];
+        };
+        Service = {
+          ExecStartPost = "/etc/profiles/per-user/everdro1d/bin/hyprpaper-randomizer";
+        };
+      };
+
       hyprpaper-randomizer = {
         Unit = {
           Description = "Change wallpaper";
+          After = [ "graphical-session.target" ];
         };
         Service = {
           Type = "oneshot";
