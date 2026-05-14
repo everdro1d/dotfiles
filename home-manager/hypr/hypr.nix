@@ -21,9 +21,9 @@ in
         "clipse -listen"
         "anyrun daemon"
         "hyprdynamicmonitors run"
-        "hyprpaper"
-        "sleep 0.125 && hyprpaper-randomizer"
 
+        "pgrep 'hyprpaper' || hyprpaper"
+        "sleep 0.125 && hyprpaper-randomizer"
         "sleep 0.35 && hyprlock"
 
         "pgrep 'waybar' || waybar"
@@ -137,7 +137,4 @@ in
     '';
 
   };
-
-  home.file.".config/hypr/hyprpaper.conf".source = ./../raw/hypr/hyprpaper.conf;
-
 }
