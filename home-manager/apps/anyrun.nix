@@ -93,6 +93,8 @@ in
     extraConfigFiles."bookmarks-launcher.ron".text = ''
       Config(
         prefix: ":b",
+        max_entries: 10,
+
         bookmarks_file: "~/.config/qutebrowser/bookmarks/urls"
       )
     '';
@@ -100,13 +102,15 @@ in
     extraConfigFiles."tmuxinator-launcher.ron".text = ''
       Config(
         prefix: ":t",
+        max_entries: 10,
+
         directories: [
           (
             path: "$PROJECTS",
             depth: 1,
           ),
           (
-            path: "${self}",
+            path: "$NIX_DOTFILES",
             depth: 0,
           ),
         ],

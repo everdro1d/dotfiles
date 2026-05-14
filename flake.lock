@@ -11,11 +11,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1777612989,
-        "narHash": "sha256-bqxgMT3oAG8mm1+jAvvBzvkmZNKUEOqQsYQZHXkMPq0=",
+        "lastModified": 1778750664,
+        "narHash": "sha256-XdrMBcU5kEDthLCR0IA1Otd0V65KMssBesTrZDI20N4=",
         "owner": "everdro1d",
         "repo": "anyrun-plugins",
-        "rev": "64bfddb4b5863acf3608e912195fb8614b0c0f9c",
+        "rev": "fb8c043afa9be21d0d1b4f2eea00a7712178d0e1",
         "type": "github"
       },
       "original": {
