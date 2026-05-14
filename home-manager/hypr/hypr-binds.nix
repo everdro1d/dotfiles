@@ -10,6 +10,8 @@
       "$mod, M, exit"
 
       "$mod, V, togglefloating"
+      "$mod, F, fullscreen"
+
       "$mod SHIFT, V, exec, kitty --class clipse -e 'clipse'"
       "$mod SHIFT, N, exec, pgrep '^(notify-history)$' && pkill '^(notify-history)$' || kitty --class 'notify-history' -e notify-history"
 
