@@ -13,7 +13,7 @@
 
   systemd.user = {
     services = {
-      wallpaper-change = {
+      hyprpaper-randomizer = {
         Unit = {
           Description = "Change wallpaper";
         };
@@ -28,14 +28,14 @@
     };
 
     timers = {
-      wallpaper-change = {
+      hyprpaper-randomizer = {
         Unit = {
           Description = "Run wallpaper changer every 2 minutes";
         };
         Timer = {
           OnUnitActiveSec = "2min";
           AccuracySec = "5s";
-          Unit = "wallpaper-change.service";
+          Unit = "hyprpaper-randomizer.service";
         };
         Install = {
           WantedBy = [ "timers.target" ];
