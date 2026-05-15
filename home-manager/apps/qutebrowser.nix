@@ -434,18 +434,18 @@ in
             bg = colors.hex.color1;
           };
 
-          start = {
+          start = { # queue download
             # fg = colors.hex.color0;
             # bg = colors.hex.color8;
-            fg = colors.hex.selection-foreground;
-            bg = colors.hex.selection-background;
-          };
-
-          stop = {
-            # fg = if (config.nix-styles.isDark) then colors.hex.foreground else colors.hex.background;
-            # bg = colors.hex.color5;
             fg = colors.hex.inactive-tab-foreground;
             bg = colors.hex.inactive-tab-background;
+          };
+
+          stop = { #finish download
+            # fg = if (config.nix-styles.isDark) then colors.hex.foreground else colors.hex.background;
+            # bg = colors.hex.color5;
+            fg = colors.hex.selection-foreground;
+            bg = colors.hex.selection-background;
           };
         };
       };
