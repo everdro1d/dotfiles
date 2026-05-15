@@ -244,14 +244,19 @@ in
         "{file}"
       ];
 
-      fileselect.folder.command = [
-        "kitty"
-        "--class"
-        "floatingMedium"
-        "-e"
-        "xplr"
-        "--write0"
-      ];
+      fileselect = let cmd = [
+        "xplr-picker"
+      ]; end = [
+        "1"
+        "/home/${config.home.username}/download"
+        "{}"
+      ]; in {
+        handler = "external";
+
+        folder.command = cmd ++ [ "0" "1" ] ++ end;
+        multiple_files.command = cmd ++ [ "1" "0" ] ++ end;
+        single_file.command = cmd ++ [ "0" "0" ] ++ end;
+      };
 
       input.insert_mode.auto_load = true;
 
