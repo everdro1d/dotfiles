@@ -10,7 +10,6 @@ in
     systemd.variables = [ "--all" ];
 
     package = null;
-    portalPackage = null;
 
     settings = {
       exec-once = [
