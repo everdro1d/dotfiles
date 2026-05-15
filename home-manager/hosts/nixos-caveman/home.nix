@@ -17,6 +17,7 @@
     ../../apps/qutebrowser.nix
     ../../apps/notify-history-tui.nix
     ../../apps/gazelle.nix
+    ../../apps/xplr/xplr-picker.nix # use as default file picker application
 
     ./systemd.nix
     ../../utils/mako.nix

@@ -49,6 +49,7 @@
     imagemagick
     grim
     slurp
+    xdg-desktop-portal-termfilechooser
 
     # not so background tools ---
     nwg-look

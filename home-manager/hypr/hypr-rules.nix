@@ -53,6 +53,7 @@
       "match:class (bandwhich), float on, size ${winSize.large}"
       "match:class (btop), float on, size ${winSize.large}"
       "match:class (bashmount), float on, size ${winSize.medium}"
+      "match:class (xplr-picker), float on, center on, size ${winSize.medium}"
 
       # --- tui games ---
       "match:class (tetris), float on, size ${winSize.extraSmall}"

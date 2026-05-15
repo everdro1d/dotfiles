@@ -6,6 +6,5 @@
     ./fzf.nix
     ./bat.nix
     ./btop.nix
-    ./xplr.nix
   ];
 }
