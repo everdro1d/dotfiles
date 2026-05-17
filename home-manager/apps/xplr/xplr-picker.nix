@@ -55,6 +55,7 @@ in {
   };
 
   home.file.".config/xdg-desktop-portal-termfilechooser/config".text = ''
+    [filechooser]
     cmd=${xplr-picker}/bin/xplr-picker
   '';
 }
