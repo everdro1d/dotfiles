@@ -1,6 +1,8 @@
 { config, ... }:
 let
   inherit (config.nix-styles) colors;
+  shadow_passes = if config.nix-styles.isDark then 3 else 0;
+  shadow_color = colors.rgb.foreground; #if config.nix-styles.isDark then colors.rgb.foreground else colors.rgb.background;
 in
 {
   programs.hyprlock = {
@@ -46,7 +48,9 @@ in
           font_size = 115;
           font_family = "JetBrains Mono Nerd Font";
 
-          shadow_passes = 3;
+          shadow_passes = shadow_passes;
+          shadow_color = shadow_color;
+
           color = "rgba(${colors.inner.rgb.foreground},0.8)";
 
           position = "0, -10%";
@@ -60,7 +64,9 @@ in
           font_size = 18;
           font_family = "JetBrains Mono Nerd Font";
 
-          shadow_passes = 3;
+          shadow_passes = shadow_passes;
+          shadow_color = shadow_color;
+
           color = "rgba(${colors.inner.rgb.foreground},0.8)";
 
           position = "0, -27.5%";
@@ -105,7 +111,6 @@ in
           fail_text = "Incorrect Password";
 
           outline_thickness = 5;
-          shadow_passes = 2;
 
           position = "0, -20%";
           halign = "center";
