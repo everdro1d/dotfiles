@@ -52,6 +52,10 @@ in
   nixpkgs = {
     config = {
       pulseaudio = true;
+      allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
+        "steam"
+        "steam-unwrapped"
+      ];
     };
   };
 

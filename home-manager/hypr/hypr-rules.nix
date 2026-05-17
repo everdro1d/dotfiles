@@ -60,6 +60,7 @@
 
       # --- gui games ---
       "match:title .*[Mm]inecraft.*, opaque on, immediate on" # v26.1 fullscreen has 'm', window has 'M'
+      "match:class ^(steam_app).*, opaque on, immediate on"
 
       # --- apps ---
       "match:class ^(firefox)$, opaque on"
@@ -68,6 +69,11 @@
       "match:class ^(qimgv)$, float on, opaque on"
       "match:class ^(vlc)$, opaque on"
       "match:title ^(Proton Pass)$, opaque on, float on, size ${winSize.medium}"
+
+      "match:class ^(steam)$, opaque on"
+      "match:class ^(steam)$, match:title ^(Steam Settings)$, float on"
+      "match:class ^(steam)$, match:title ^(Friends List)$, float on"
+      "match:class ^(steam)$, match:title ^(Recordings & Screenshots)$, float on"
 
       "match:class ^(spotify)$, opaque on, workspace special:spotify silent"
 

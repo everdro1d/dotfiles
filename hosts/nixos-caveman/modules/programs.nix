@@ -3,6 +3,13 @@
   programs = {
     hyprland.enable = true;
 
+    steam = {
+      enable = true;
+      remotePlay.openFirewall = true; # allow remoteplay through firewall
+      localNetworkGameTransfers.openFirewall = true; # allow quick downloading of games over LAN
+      extest.enable = true; # wayland steam input
+    };
+
     localsend.enable = true;
 
     uwsm = {
