@@ -1,4 +1,8 @@
-{ inputs, pkgs, ... }:
+{ self, inputs, lib, pkgs, ... }:
+let
+  darkFileContent = lib.strings.trim (builtins.readFile (self + /home-manager/nix-styles/is-dark));
+  light-arg = if (darkFileContent == "light") then "--light" else "";
+in
 {
   services.hyprpaper = {
     enable = true;
@@ -19,18 +23,19 @@
           After = [ "graphical-session.target" ];
         };
         Service = {
-          ExecStartPost = "/etc/profiles/per-user/everdro1d/bin/hyprpaper-randomizer";
+          ExecStartPost = "/etc/profiles/per-user/everdro1d/bin/hyprpaper-randomizer ${light-arg}";
         };
       };
 
       hyprpaper-randomizer = {
         Unit = {
           Description = "Change wallpaper";
+          X-SwitchMethod = "restart";
           After = [ "graphical-session.target" ];
         };
         Service = {
           Type = "oneshot";
-          ExecStart = "/etc/profiles/per-user/everdro1d/bin/hyprpaper-randomizer";
+          ExecStart = "/etc/profiles/per-user/everdro1d/bin/hyprpaper-randomizer ${light-arg}";
         };
         Install = {
           WantedBy = [ "default.target" ];

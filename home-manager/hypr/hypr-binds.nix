@@ -1,5 +1,8 @@
-{ ... }:
-
+{ self, lib, ... }:
+let
+  darkFileContent = lib.strings.trim (builtins.readFile (self + /home-manager/nix-styles/is-dark));
+  light-arg = if (darkFileContent == "light") then "--light" else "";
+in
 {
   wayland.windowManager.hyprland.settings = {
     "$mod" = "SUPER";
@@ -32,7 +35,7 @@
       "$mod, B, exec, qutebrowser"
 
       "$mod SHIFT, period, exec, hyprpaper-randomizer --back"
-      "$mod, period, exec, hyprpaper-randomizer"
+      "$mod, period, exec, hyprpaper-randomizer ${light-arg}"
 
       "$mod, left, movefocus, l"
       "$mod, right, movefocus, r"
