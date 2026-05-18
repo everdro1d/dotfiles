@@ -113,16 +113,16 @@
   padding-right: 6px;
 }
 
-#battery.charging {
-  color: @charging-green-foreground;
-}
-
 #battery.warning {
   color: @warning-orange-foreground;
 }
 
 #battery.critical {
   color: @urgent-red-workspace-background;
+}
+
+#battery.charging { /* charging state should override others */
+  color: @charging-green-foreground;
 }
 
 #tray {
