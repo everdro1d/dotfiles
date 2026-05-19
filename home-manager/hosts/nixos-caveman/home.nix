@@ -25,6 +25,13 @@
     ../../utils/kitty.nix
   ];
 
+  # sets a default for those that dont follow gtk theme
+  home.pointerCursor = {
+    name = "Vimix-cursors";
+    size = 20;
+    package = pkgs.vimix-cursors;
+  };
+
   gtk = {
     enable = true;
 
