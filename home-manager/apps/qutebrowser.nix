@@ -7,23 +7,27 @@ in
 {
   home.file = {
     ".config/qutebrowser/userscripts/qute-proton-pass" = {
-      text = builtins.readFile (self + /home-manager/raw/apps/qute-scripts/qute-proton-pass.sh);
+      text = builtins.readFile (self + /home-manager/raw/apps/qute/scripts/qute-proton-pass.sh);
       executable = true;
     };
 
     ".config/qutebrowser/userscripts/open-proton-pass" = {
-      text = builtins.readFile (self + /home-manager/raw/apps/qute-scripts/open-proton-pass.sh);
+      text = builtins.readFile (self + /home-manager/raw/apps/qute/scripts/open-proton-pass.sh);
       executable = true;
     };
 
     ".config/qutebrowser/userscripts/translate" = {
-      text = builtins.readFile (self + /home-manager/raw/apps/qute-scripts/translate.sh);
+      text = builtins.readFile (self + /home-manager/raw/apps/qute/scripts/translate.sh);
       executable = true;
     };
 
     ".config/qutebrowser/userscripts/linkding" = {
-      text = builtins.readFile (self + /home-manager/raw/apps/qute-scripts/linkding.sh);
+      text = builtins.readFile (self + /home-manager/raw/apps/qute/scripts/linkding.sh);
       executable = true;
+    };
+
+    ".config/qutebrowser/help.html" = {
+      text = builtins.readFile (self + /home-manager/raw/apps/qute/help.html);
     };
   };
 
@@ -39,8 +43,6 @@ in
 
     keyBindings = {
       normal = {
-        "?" = "open -t ${self}/home-manager/apps/qutebrowser.nix";
-
         "<F1>" = lib.mkMerge [
           "config-cycle tabs.show never multiple"
           "config-cycle statusbar.show in-mode always"
@@ -453,7 +455,7 @@ in
     #---
 
     greasemonkey = let
-        dir = (self + /home-manager/raw/apps/qute-scripts/greasemonkey);
+        dir = (self + /home-manager/raw/apps/qute/scripts/greasemonkey);
         files = builtins.attrNames (builtins.readDir dir);
         jsFiles = builtins.filter (f: pkgs.lib.hasSuffix ".js" f) files;
       in
@@ -468,6 +470,25 @@ in
 
     extraConfig = ''
 
+    # bind with replacement
+    config.bind("?", f"open -t {(config.configdir / 'help.html').as_uri()}")
+
+    # check windows specific options
+    import platform
+
+    is_windows = platform.system() == "Windows"
+
+    if is_windows:
+        config.set("downloads.location.directory", "~\Downloads")
+        config.set("editor.command", [ "nvim-qt", "{file}" ])
+    else:
+        config.set("downloads.location.directory", "$HOME/download")
+        config.set("editor.command", [ "kitty", "--class", "floatingMedium", "-e", "nvim", "-f", "{file}" ])
+
+        config.set("fileselect.handler", "external")
+        config.set("fileselect.folder.command", [ "xplr-picker", "0", "1", "1", "/home/${config.home.username}/download", "{}" ])
+        config.set("fileselect.multiple_files.command", [ "xplr-picker", "1", "0", "1", "/home/${config.home.username}/download", "{}" ])
+        config.set("fileselect.single_file.command", [ "xplr-picker", "0", "0", "1", "/home/${config.home.username}/download", "{}" ])
     '';
   };
 }
