@@ -235,30 +235,7 @@ in
         "downloads"
       ];
 
-      downloads.location.directory = "$HOME/download";
-      editor.command = [
-        "kitty"
-        "--class"
-        "floatingMedium"
-        "-e"
-        "nvim"
-        "-f"
-        "{file}"
-      ];
-
-      fileselect = let cmd = [
-        "xplr-picker"
-      ]; end = [
-        "1"
-        "/home/${config.home.username}/download"
-        "{}"
-      ]; in {
-        handler = "external";
-
-        folder.command = cmd ++ [ "0" "1" ] ++ end;
-        multiple_files.command = cmd ++ [ "1" "0" ] ++ end;
-        single_file.command = cmd ++ [ "0" "0" ] ++ end;
-      };
+      # download dir, editor cmd, and file explorer moved to extraConfig
 
       input.insert_mode.auto_load = true;
 
