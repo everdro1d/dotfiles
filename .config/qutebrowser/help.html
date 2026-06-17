@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Key Bindings Quick Reference</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.5;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f8f9fa;
+            color: #212529;
+        }
+        h1 {
+            border-bottom: 2px solid #dee2e6;
+            padding-bottom: 10px;
+        }
+        h2 {
+            margin-top: 30px;
+            color: #495057;
+            text-transform: capitalize;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            font-size: 16px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #fff;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 10px 15px;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+        }
+        th {
+            background-color: #e9ecef;
+            font-weight: 600;
+        }
+        tr:hover {
+            background-color: #f1f3f5;
+        }
+        kbd {
+            background-color: #e9ecef;
+            border: 1px solid #adb5bd;
+            border-radius: 3px;
+            padding: 2px 6px;
+            font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            font-size: 0.9em;
+            font-weight: bold;
+            color: #000;
+        }
+        code {
+            font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            font-size: 0.9em;
+            color: #d63384;
+        }
+        tr.hidden {
+            display: none;
+        }
+        .section.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Key Bindings Reference</h1>
+
+    <input type="text" id="search" placeholder="Type to search keys or actions..." autofocus>
+
+    <div class="section">
+        <h2>Normal Mode</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 20%;">Key</th>
+                    <th>Action / Command</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><kbd>?</kbd></td><td><code>open -t file://{config.configDir / 'help.html'}</code></td></tr>
+                <tr><td><kbd>&lt;F1&gt;</kbd></td><td><code>config-cycle tabs.show never multiple</code><br><code>config-cycle statusbar.show in-mode always</code><br><code>config-cycle scrolling.bar never always</code></td></tr>
+                <tr><td><kbd>pt</kbd></td><td><code>open -t -- {clipboard}</code></td></tr>
+                <tr><td><kbd>E</kbd></td><td><code>edit-url</code></td></tr>
+                <tr><td><kbd>t</kbd></td><td><code>scroll down</code> <small style="color:gray">(dvorak)</small></td></tr>
+                <tr><td><kbd>T</kbd></td><td><code>tab-prev</code> <small style="color:gray">(dvorak)</small></td></tr>
+                <tr><td><kbd>J</kbd></td><td><code>tab-prev</code> <small style="color:gray">(qwerty)</small></td></tr>
+                <tr><td><kbd>n</kbd></td><td><code>scroll up</code> <small style="color:gray">(dvorak)</small></td></tr>
+                <tr><td><kbd>N</kbd></td><td><code>tab-next</code> <small style="color:gray">(dvorak)</small></td></tr>
+                <tr><td><kbd>K</kbd></td><td><code>tab-next</code> <small style="color:gray">(qwerty)</small></td></tr>
+                <tr><td><kbd>s</kbd></td><td><code>scroll right</code></td></tr>
+                <tr><td><kbd>S</kbd></td><td><code>forward</code></td></tr>
+                <tr><td><kbd>u</kbd></td><td><code>hint</code></td></tr>
+                <tr><td><kbd>U</kbd></td><td><code>hint all tab</code></td></tr>
+                <tr><td><kbd>yu</kbd></td><td><code>hint links yank</code></td></tr>
+                <tr><td><kbd>,t</kbd></td><td><code>hint userscript link translate</code></td></tr>
+                <tr><td><kbd>,T</kbd></td><td><code>hint userscript all translate --text</code></td></tr>
+                <tr><td><kbd>&lt;Ctrl+t&gt;</kbd></td><td><code>spawn --userscript translate</code></td></tr>
+                <tr><td><kbd>&lt;Ctrl+Shift+T&gt;</kbd></td><td><code>spawn --userscript translate --tab</code></td></tr>
+                <tr><td><kbd>&lt;Space&gt;u</kbd></td><td><code>undo</code></td></tr>
+                <tr><td><kbd>&lt;Space&gt;U</kbd></td><td><code>undo -w</code></td></tr>
+                <tr><td><kbd>&lt;Space&gt;vq</kbd></td><td><code>bookmark-list --tab</code> <small style="color:gray">(quickmarks)</small></td></tr>
+                <tr><td><kbd>&lt;Space&gt;vb</kbd></td><td><code>open -t ${LINKDING_URL}</code> <small style="color:gray">(view linkding page)</small></td></tr>
+                <tr><td><kbd>&lt;Space&gt;vlb</kbd></td><td><code>bookmark-list --tab --jump</code> <small style="color:gray">(view local bookmarks)</small></td></tr>
+                <tr><td><kbd>&lt;Space&gt;vh</kbd></td><td><code>history --tab</code></td></tr>
+                <tr><td><kbd>&lt;Space&gt;vs</kbd></td><td><code>view-source</code></td></tr>
+                <tr><td><kbd>&lt;Space&gt;sf</kbd></td><td><code>save</code></td></tr>
+                <tr><td><kbd>&lt;Space&gt;sl</kbd></td><td><code>cmd-set-text -s :set -t</code></td></tr>
+                <tr><td><kbd>&lt;Space&gt;ss</kbd></td><td><code>cmd-set-text -s :set</code></td></tr>
+                <tr><td><kbd>b</kbd></td><td><code>null</code></td></tr>
+                <tr><td><kbd>B</kbd></td><td><code>null</code></td></tr>
+                <tr><td><kbd>baa</kbd></td><td><code>spawn --userscript linkding ${LINKDING_URL}</code> <small style="color:gray">(add a bookmark to linkding)</small></td></tr>
+                <tr><td><kbd>bs</kbd></td><td><code>cmd-set-text :open -t ${LINKDING_URL}?q=</code> <small style="color:gray">(search linkding bookmarks)</small></td></tr>
+                <tr><td><kbd>bal</kbd></td><td><code>cmd-set-text :bookmark-add {url} "[</code></td></tr>
+                <tr><td><kbd>baL</kbd></td><td><code>bookmark-add {url} {title}</code></td></tr>
+                <tr><td><kbd>bdl</kbd></td><td><code>bookmark-del {url}</code></td></tr>
+                <tr><td><kbd>bDl</kbd></td><td><code>bookmark-del {url:domain}</code></td></tr>
+                <tr><td><kbd>br</kbd></td><td><code>bookmarks-reload</code> <small style="color:gray">(reload local bookmarks)</small></td></tr>
+                <tr><td><kbd>aa</kbd></td><td><code>quickmark-save</code></td></tr>
+                <tr><td><kbd>m</kbd></td><td><code>search-next</code></td></tr>
+                <tr><td><kbd>M</kbd></td><td><code>search-prev</code></td></tr>
+                <tr><td><kbd>,po</kbd></td><td><code>spawn --userscript open-proton-pass</code></td></tr>
+                <tr><td><kbd>,au</kbd></td><td><code>adblock-update</code></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>Caret Mode</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 20%;">Key</th>
+                    <th>Action / Command</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><kbd>t</kbd></td><td><code>move-to-next-line</code> <small style="color:gray">(dvorak)</small></td></tr>
+                <tr><td><kbd>T</kbd></td><td><code>scroll down</code></td></tr>
+                <tr><td><kbd>n</kbd></td><td><code>move-to-prev-line</code> <small style="color:gray">(dvorak)</small></td></tr>
+                <tr><td><kbd>N</kbd></td><td><code>scroll up</code></td></tr>
+                <tr><td><kbd>s</kbd></td><td><code>move-to-next-char</code></td></tr>
+                <tr><td><kbd>S</kbd></td><td><code>scroll right</code></td></tr>
+                <tr><td><kbd>^</kbd></td><td><code>move-to-start-of-line</code></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>Insert Mode</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 20%;">Key</th>
+                    <th>Action / Command</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><kbd>&lt;Ctrl-b&gt;</kbd></td><td><code>spawn --userscript qute-proton-pass</code></td></tr>
+                <tr><td><kbd>&lt;Ctrl-p&gt;</kbd></td><td><code>spawn --userscript qute-proton-pass -p</code></td></tr>
+                <tr><td><kbd>&lt;Ctrl-u&gt;</kbd></td><td><code>spawn --userscript qute-proton-pass -u</code></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        const searchInput = document.getElementById('search');
+        const sections = document.querySelectorAll('.section');
+
+        searchInput.addEventListener('input', function() {
+            const query = this.value.toLowerCase();
+
+            sections.forEach(section => {
+                const rows = section.querySelectorAll('tbody tr');
+                let visibleRowsInSection = 0;
+
+                rows.forEach(row => {
+                    const text = row.textContent.toLowerCase();
+                    if (text.includes(query)) {
+                        row.classList.remove('hidden');
+                        visibleRowsInSection++;
+                    } else {
+                        row.classList.add('hidden');
+                    }
+                });
+
+                if (visibleRowsInSection === 0 && query !== '') {
+                    section.classList.add('hidden');
+                } else {
+                    section.classList.remove('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

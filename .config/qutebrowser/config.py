@@ -94,12 +94,6 @@ config.set("content.notifications.presenter", "auto")
 config.set("content.notifications.show_origin", True)
 config.set("content.pdfjs", True)
 config.set("content.persistent_storage", "ask")
-config.set("downloads.location.directory", "$HOME/download")
-config.set("editor.command", ["kitty", "--class", "floatingMedium", "-e", "nvim", "-f", "{file}"])
-config.set("fileselect.folder.command", ["xplr-picker", "0", "1", "1", "/home/everdro1d/download", "{}"])
-config.set("fileselect.handler", "external")
-config.set("fileselect.multiple_files.command", ["xplr-picker", "1", "0", "1", "/home/everdro1d/download", "{}"])
-config.set("fileselect.single_file.command", ["xplr-picker", "0", "0", "1", "/home/everdro1d/download", "{}"])
 config.set("hints.border", "1px solid #DCD7BA")
 config.set("hints.chars", "aoeuidhtns")
 config.set("input.insert_mode.auto_load", True)
@@ -143,7 +137,6 @@ config.bind("<Space>vh", "history --tab", mode="normal")
 config.bind("<Space>vlb", "bookmark-list --tab --jump", mode="normal")
 config.bind("<Space>vq", "bookmark-list --tab", mode="normal")
 config.bind("<Space>vs", "view-source", mode="normal")
-config.bind("?", "open -t /nix/store/xnynng13lfqy28wwrwg1zhwb277wj8xa-source/home-manager/apps/qutebrowser.nix", mode="normal")
 config.unbind("B", mode="normal")
 config.bind("E", "edit-url", mode="normal")
 config.bind("J", "tab-prev", mode="normal")
@@ -170,3 +163,22 @@ config.bind("t", "scroll down", mode="normal")
 config.bind("u", "hint", mode="normal")
 config.bind("yu", "hint links yank", mode="normal")
 
+# bind with replacement
+config.bind("?", f"open -t {(config.configdir / 'help.html').as_uri()}")
+
+# check windows specific options
+import platform
+
+is_windows = platform.system() == "Windows"
+
+if is_windows:
+    config.set("downloads.location.directory", "~\Downloads")
+    config.set("editor.command", [ "nvim-qt", "{file}" ])
+else:
+    config.set("downloads.location.directory", "$HOME/download")
+    config.set("editor.command", [ "kitty", "--class", "floatingMedium", "-e", "nvim", "-f", "{file}" ])
+
+    config.set("fileselect.handler", "external")
+    config.set("fileselect.folder.command", [ "xplr-picker", "0", "1", "1", "/home/everdro1d/download", "{}" ])
+    config.set("fileselect.multiple_files.command", [ "xplr-picker", "1", "0", "1", "/home/everdro1d/download", "{}" ])
+    config.set("fileselect.single_file.command", [ "xplr-picker", "0", "0", "1", "/home/everdro1d/download", "{}" ])
