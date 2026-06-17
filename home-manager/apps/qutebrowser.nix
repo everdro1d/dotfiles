@@ -6,22 +6,22 @@ let
 in
 {
   home.file = {
-    ".local/share/qutebrowser/userscripts/qute-proton-pass" = {
+    ".config/qutebrowser/userscripts/qute-proton-pass" = {
       text = builtins.readFile (self + /home-manager/raw/apps/qute-scripts/qute-proton-pass.sh);
       executable = true;
     };
 
-    ".local/share/qutebrowser/userscripts/open-proton-pass" = {
+    ".config/qutebrowser/userscripts/open-proton-pass" = {
       text = builtins.readFile (self + /home-manager/raw/apps/qute-scripts/open-proton-pass.sh);
       executable = true;
     };
 
-    ".local/share/qutebrowser/userscripts/translate" = {
+    ".config/qutebrowser/userscripts/translate" = {
       text = builtins.readFile (self + /home-manager/raw/apps/qute-scripts/translate.sh);
       executable = true;
     };
 
-    ".local/share/qutebrowser/userscripts/linkding" = {
+    ".config/qutebrowser/userscripts/linkding" = {
       text = builtins.readFile (self + /home-manager/raw/apps/qute-scripts/linkding.sh);
       executable = true;
     };
