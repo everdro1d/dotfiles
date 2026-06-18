@@ -197,7 +197,9 @@ in
 
         headers = {
           do_not_track = true;
-          user_agent = "Mozilla/5.0 ({os_info}) AppleWebKit/{webkit_version} (KHTML, like Gecko) {upstream_browser_key}/{upstream_browser_version_short} Safari/{webkit_version}";
+          # Use firefox UA due to failure to sign into google services
+          # - Global as google checks UA from multiple sources
+          user_agent = "Mozilla/5.0 ({os_info}; rv:151.0) Gecko/20100101 Firefox/151.0";
         };
       };
 
