@@ -20,6 +20,7 @@
     tailscale
 
     # gui tools ---
+    jetbrains.idea
 
     # tui tools ---
     clipse #clipboard manager
