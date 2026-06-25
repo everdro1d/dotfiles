@@ -1,10 +1,13 @@
-{ config, pkgs, ... }:
+{ self, config, lib, pkgs, ... }:
 let
   inherit (config.nix-styles) colors;
+  darkFileContent = lib.strings.trim (builtins.readFile (self + /home-manager/nix-styles/is-dark));
+  light-arg = if (darkFileContent == "light") then "--light" else "";
 in
 {
   wayland.windowManager.hyprland = {
     enable = true;
+    configType = "lua";
 
     systemd.enable = false;
     systemd.variables = [ "--all" ];
@@ -12,125 +15,129 @@ in
     package = null;
 
     settings = {
-      exec-once = [
-        "echo -n $(cat ~/.keyring-pass) | gnome-keyring-daemon --replace --unlock --components=secrets"
+      config = {
 
-        "sleep 0.2 && hyprctl setcursor Vimix-cursors 20"
-
-        "clipse -listen"
-        "anyrun daemon"
-        "hyprdynamicmonitors run"
-
-        "until systemctl --user is-active --quiet hyprpaper; do sleep 0.1; done && ${pkgs.hyprlock}/bin/hyprlock"
-        "pgrep 'waybar' || waybar"
-        "systemctl --user start hyprpolkitagent"
-
-        "tailscale systray" # LAN connection issue solved via allowing LAN in proton
-        "protonvpn-app --start-minimized "
-
-        "QT_STYLE_OVERRIDE=Fusion QT_QPA_PLATFORM=xcb synology-drive autostart"
-      ];
-
-      input = {
-        numlock_by_default = true;
-      };
-
-      cursor = {
-        inactive_timeout = 3;
-      };
-
-      general = {
-        gaps_in = 0; #2
-        gaps_out = 0; #5
-
-        border_size = 1;
-
-        "col.active_border" = "rgba(${colors.inner.hex.active-tab-foreground}FF) rgba(${colors.inner.hex.active-tab-foreground}EE) 45deg";
-        "col.inactive_border" = "rgba(${colors.inner.hex.inactive-tab-background}EE)";
-
-        resize_on_border = true;
-
-        allow_tearing = false;
-
-        layout = "dwindle";
-      };
-
-      decoration = {
-        rounding = 2;
-        rounding_power = 4;
-
-        active_opacity = "0.9";
-        inactive_opacity = "0.65";
-
-        blur = {
-          enabled = true;
-          size = 3;
-          passes = 1;
-          ignore_opacity = true;
-          popups = true;
-          popups_ignorealpha = 0.6;
+        input = {
+          numlock_by_default = true;
         };
 
-        shadow = {
-          enabled = true;
-          range = 3;
-          render_power = 3;
-          color = "rgba(${colors.inner.hex.color0}ee)";
+        cursor = {
+          inactive_timeout = 3;
         };
+
+        general = {
+          gaps_in = 0;  #2
+          gaps_out = 0; #5
+
+          border_size = 1;
+
+          "col.active_border" = "rgba(${colors.inner.hex.active-tab-foreground}FF) rgba(${colors.inner.hex.active-tab-foreground}EE) 45deg";
+          "col.inactive_border" = "rgba(${colors.inner.hex.inactive-tab-background}EE)";
+
+          resize_on_border = true;
+
+          allow_tearing = false;
+
+          layout = "dwindle";
+        };
+
+        decoration = {
+          rounding = 2;
+          rounding_power = 4;
+
+          active_opacity = "0.9";
+          inactive_opacity = "0.65";
+          fullscreen_opacity = "1.0";
+
+          blur = {
+            enabled = true;
+            size = 3;
+            passes = 1;
+            ignore_opacity = true;
+            popups = true;
+            popups_ignorealpha = 0.6;
+          };
+
+          shadow = {
+            enabled = true;
+            range = 3;
+            render_power = 3;
+            color = "rgba(${colors.inner.hex.color0}ee)";
+          };
+        };
+
+        misc = {
+          disable_hyprland_logo = true;
+          disable_splash_rendering = true;
+          background_color = "0x${colors.inner.hex.background}";
+        };
+
+        binds = {
+          workspace_center_on = 1;
+        };
+
+        # Fixes pixelation issues related to fractional scaling for xwayland apps
+        xwayland = {
+           force_zero_scaling = true;
+        };
+
+        ecosystem = {
+          no_update_news = true;
+          no_donation_nag = true;
+        };
+
+      };
+    };
+
+    extraLuaFiles = {
+      "00-vars" = ''
+        local M = {}
+        M.mod = "SUPER"
+        M.light-arg = ${light-arg}
+        return M
+      '';
+
+      "bindings" = {
+        content = (self + /home-manager/raw/utils/hypr/hypr-binds.lua);
+        autoLoad = true;
       };
 
-      animations = {
-        enabled = true;
-
-        bezier = [
-          "easeOutQuint,0.23,1,0.32,1"
-          "easeOutQuint,0.23,1,0.32,1"
-          "easeInOutCubic,0.65,0.05,0.36,1"
-          "linear,0,0,1,1"
-          "almostLinear,0.5,0.5,0.75,1.0"
-          "quick,0.15,0,0.1,1"
-        ];
-
-        animation = [
-          "global, 1, 5, default"
-          "border, 1, 5, easeOutQuint"
-          "windows, 1, 2, easeOutQuint"
-          "windowsIn, 1, 2, easeOutQuint, popin 87%"
-          "windowsOut, 1, 1, linear, popin 87%"
-          "fadeIn, 1, 1, almostLinear"
-          "fadeOut, 1, 1, almostLinear"
-          "fade, 1, 3, quick"
-          "layers, 1, 3, easeOutQuint"
-          "layersIn, 1, 4, easeOutQuint, fade"
-          "layersOut, 1, 1, linear, fade"
-          "fadeLayersIn, 1, 1, almostLinear"
-          "fadeLayersOut, 1, 1, almostLinear"
-          "workspaces, 1, 1, almostLinear, fade"
-          "workspacesIn, 1, 1, almostLinear, fade"
-          "workspacesOut, 1, 1, almostLinear, fade"
-        ];
+      "rules" = {
+        content = (self + /home-manager/raw/utils/hypr/hypr-rules.lua);
+        autoLoad = true;
       };
 
-      misc = {
-        disable_hyprland_logo = true;
-        disable_splash_rendering = true;
-        background_color = "0x${colors.inner.hex.background}";
+      "animations" = {
+        content = (self + /home-manager/raw/utils/hypr/hypr-animations.lua);
+        autoLoad = true;
+      };
+
+      "monitors" = {
+        autoLoad = true;
+      };
+
+      "startup" = {
+        content = ''
+          hl.on("hyprland.start", function()
+              hl.exec_cmd("echo -n $(cat ~/.keyring-pass) | gnome-keyring-daemon --replace --unlock --components=secrets")
+              hl.exec_cmd("sleep 0.2 && hyprctl setcursor Vimix-cursors 20")
+              hl.exec_cmd("clipse -listen")
+              hl.exec_cmd("anyrun daemon")
+              hl.exec_cmd("hyprdynamicmonitors run")
+              hl.exec_cmd("until systemctl --user is-active --quiet hyprpaper; do sleep 0.1; done && ${pkgs.hyprlock}/bin/hyprlock")
+              hl.exec_cmd("pgrep 'waybar' || waybar")
+              hl.exec_cmd("systemctl --user start hyprpolkitagent")
+              hl.exec_cmd("tailscale systray")
+          --    hl.exec_cmd("protonvpn-app --start-minimized")
+              hl.exec_cmd("QT_STYLE_OVERRIDE=Fusion QT_QPA_PLATFORM=xcb synology-drive autostart")
+          end)
+        '';
+        autoLoad = true;
       };
 
     };
 
-    #plugins = {
-    #  pkgs.hyprlandPlugins.<plugin>
-    #};
-
     extraConfig = ''
-      source = ./monitors.conf
-
-      # Fixes pixelation issues related to fractional scaling for xwayland apps
-      xwayland {
-         force_zero_scaling = true
-      }
-
     '';
 
   };
