@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 {
   programs = {
     git.enable = true;
@@ -49,6 +49,11 @@
 
     ssh = {
       startAgent = lib.mkDefault true;
+    };
+
+    java = { # setup jdk path to /run/current-system/sw/lib/openjdk
+      enable = true;
+      package = pkgs.jdk21;
     };
   };
 }
