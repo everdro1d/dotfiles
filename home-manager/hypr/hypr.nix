@@ -100,17 +100,17 @@ in
       '';
 
       "bindings" = {
-        content = (self + /home-manager/raw/utils/hypr/hypr-binds.lua);
+        content = (builtins.readFile (self + /home-manager/raw/utils/hypr/hypr-binds.lua));
         autoLoad = true;
       };
 
       "rules" = {
-        content = (self + /home-manager/raw/utils/hypr/hypr-rules.lua);
+        content = (builtins.readFile (self + /home-manager/raw/utils/hypr/hypr-rules.lua));
         autoLoad = true;
       };
 
       "animations" = {
-        content = (self + /home-manager/raw/utils/hypr/hypr-animations.lua);
+        content = (builtins.readFile (self + /home-manager/raw/utils/hypr/hypr-animations.lua));
         autoLoad = true;
       };
 
