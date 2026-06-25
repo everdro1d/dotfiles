@@ -29,7 +29,7 @@ monitor_tag = "laptop"
 
 
 [profiles.workroom_k]
-config_file = "./hyprconfigs/workroom_k.conf.tmpl"
+config_file = "./hyprconfigs/workroom_k.go.tmpl"
 config_file_type = "template"
 [profiles.workroom_k.conditions]
 
