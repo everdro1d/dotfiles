@@ -17,7 +17,7 @@ hl.bind(mod .. " + SHIFT + P", hl.dsp.exec_cmd("hyprpicker -a"))
 
 -- Screenshot Utils ---------------
 -- Region
-hl.bind("PRINT",                    hl.dsp.exec_cmd("if area=$(XCURSOR_THEME=Vimix-cursors XCURSOR_SIZE=24 slurp -d -b 00000066); then grim -g \"" .. area .. "\" - | tee >(wl-copy) > ~/media/images/screenshots/sc-region-$(date +%F_%T).png && notify-send 'Screenshot Taken - Region' 'Saved to clipboard and screenshots directory.'; fi"))
+hl.bind("PRINT",                    hl.dsp.exec_cmd("if area=$(XCURSOR_THEME=Vimix-cursors XCURSOR_SIZE=24 slurp -d -b 00000066); then grim -g \"$area\" - | tee >(wl-copy) > ~/media/images/screenshots/sc-region-$(date +%F_%T).png && notify-send 'Screenshot Taken - Region' 'Saved to clipboard and screenshots directory.'; fi"))
 -- Focused Window
 hl.bind("SHIFT + PRINT",            hl.dsp.exec_cmd("grim -g \"$(hyprctl activewindow -j | jq -r '\"\\(.at[0]),\\(.at[1]) \\(.size[0])x\\(.size[1])\"')\" - | wl-copy && wl-paste > ~/media/images/screenshots/sc-window-$(date +%F_%T).png && notify-send 'Screenshot Taken - Focused Window' 'Saved to clipboard and screenshots directory.'"))
 -- Focused Display
@@ -48,10 +48,10 @@ hl.bind(mod .. " + LEFT",  hl.dsp.focus({ direction = "l" }))
 hl.bind(mod .. " + RIGHT", hl.dsp.focus({ direction = "r" }))
 hl.bind(mod .. " + UP",    hl.dsp.focus({ direction = "u" }))
 hl.bind(mod .. " + DOWN",  hl.dsp.focus({ direction = "d" }))
-hl.bind(mod .. " + SHIFT + LEFT",  hl.dsp.window.swap("l"))
-hl.bind(mod .. " + SHIFT + RIGHT", hl.dsp.window.swap("r"))
-hl.bind(mod .. " + SHIFT + UP",    hl.dsp.window.swap("u"))
-hl.bind(mod .. " + SHIFT + DOWN",  hl.dsp.window.swap("d"))
+hl.bind(mod .. " + SHIFT + LEFT",  hl.dsp.window.swap({ direction = "left" }))
+hl.bind(mod .. " + SHIFT + RIGHT", hl.dsp.window.swap({ direction = "right" }))
+hl.bind(mod .. " + SHIFT + UP",    hl.dsp.window.swap({ direction = "up" }))
+hl.bind(mod .. " + SHIFT + DOWN",  hl.dsp.window.swap({ direction = "down" }))
 
 hl.bind(mod .. " + R", hl.dsp.submap("resize"))
 hl.define_submap("resize", function()
@@ -65,8 +65,8 @@ end)
 -- --------------------------------
 
 -- Workspaces ---------------------
-hl.bind("ALT + TAB",          hl.focus.workspace("e+1"))
-hl.bind("ALT + SHIFT + TAB",  hl.focus.workspace("e-1"))
+hl.bind("ALT + TAB",          hl.dsp.focus({ workspace = "e+1" }))
+hl.bind("ALT + SHIFT + TAB",  hl.dsp.focus({ workspace = "e-1" }))
 
 hl.bind(mod .. " + code:10",          hl.dsp.focus({ workspace = "1" }))
 hl.bind(mod .. " + SHIFT + code:10",  hl.dsp.window.move({ workspace = "1" }))
