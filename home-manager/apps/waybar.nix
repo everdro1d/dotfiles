@@ -280,14 +280,16 @@ in
         interval = 0;
 
         format = "{player_icon}";
-        format-playing = "{player_icon}";
-        format-paused = "{player_icon}";
+        format-playing = "{player_icon} {dynamic}";
+        format-paused = "{player_icon} {artist} - {title} {status_icon}";
         format-stopped = "{player_icon}";
+        dynamic-order = [ "artist" "title" "position" "length" ];
 
         tooltip = true;
         tooltip-format = "{player_icon} {artist} - {title}\n{album}\n{position}/{length}";
 
         player-icons.spotify = "";
+        status-icons.paused = "⏸";
 
         on-click = "hyprctl dispatch togglespecialworkspace spotify";
         on-click-right = "playerctl --player=spotify play-pause";

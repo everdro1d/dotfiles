@@ -114,6 +114,14 @@
   color: @bluetooth-blue-active;
 }
 
+#mpris.playing {
+  padding-right: 0;
+}
+
+#mpris.paused {
+  padding-right: 4px;
+}
+
 #network.linked {
   padding-right: 7px;
 }
