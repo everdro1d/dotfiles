@@ -45,102 +45,102 @@ hl.animation({
     leaf = "global",
     enabled = true,
     speed = 5,
-    curve = "default"
+    bezier = "default"
 })
 hl.animation({
     leaf = "border",
     enabled = true,
     speed = 5,
-    curve = "easeOutQuint"
+    bezier = "easeOutQuint"
 })
 hl.animation({
     leaf = "windows",
     enabled = true,
     speed = 2,
-    curve = "easeOutQuint"
+    bezier = "easeOutQuint"
 })
 hl.animation({
     leaf = "windowsIn",
     enabled = true,
     speed = 2,
-    curve = "easeOutQuint",
+    bezier = "easeOutQuint",
     style = "popin 87%"
 })
 hl.animation({
     leaf = "windowsOut",
     enabled = true,
     speed = 1,
-    curve = "linear",
+    bezier = "linear",
     style = "popin 87%"
 })
 hl.animation({
     leaf = "fadeIn",
     enabled = true,
     speed = 1,
-    curve = "almostLinear"
+    bezier = "almostLinear"
 })
 hl.animation({
     leaf = "fadeOut",
     enabled = true,
     speed = 1,
-    curve = "almostLinear"
+    bezier = "almostLinear"
 })
 hl.animation({
     leaf = "fade",
     enabled = true,
     speed = 3,
-    curve = "quick"
+    bezier = "quick"
 })
 hl.animation({
     leaf = "layers",
     enabled = true,
     speed = 3,
-    curve = "easeOutQuint"
+    bezier = "easeOutQuint"
 })
 hl.animation({
     leaf = "layersIn",
     enabled = true,
     speed = 4,
-    curve = "easeOutQuint",
+    bezier = "easeOutQuint",
     style = "fade"
 })
 hl.animation({
     leaf = "layersOut",
     enabled = true,
     speed = 1,
-    curve = "linear",
+    bezier = "linear",
     style = "fade"
 })
 hl.animation({
     leaf = "fadeLayersIn",
     enabled = true,
     speed = 1,
-    curve = "almostLinear"
+    bezier = "almostLinear"
 })
 hl.animation({
     leaf = "fadeLayersOut",
     enabled = true,
     speed = 1,
-    curve = "almostLinear"
+    bezier = "almostLinear"
 })
 hl.animation({
     leaf = "workspaces",
     enabled = true,
     speed = 1,
-    curve = "almostLinear",
+    bezier = "almostLinear",
     style = "fade"
 })
 hl.animation({
     leaf = "workspacesIn",
     enabled = true,
     speed = 1,
-    curve = "almostLinear",
+    bezier = "almostLinear",
     style = "fade"
 })
 hl.animation({
     leaf = "workspacesOut",
     enabled = true,
     speed = 1,
-    curve = "almostLinear",
+    bezier = "almostLinear",
     style = "fade"
 })
