@@ -68,6 +68,7 @@ in
           transition-duration = 500;
           children-class = "group-left";
           transition-left-to-right = true;
+          click-to-reveal = true;
         };
         modules = [
           "custom/right-arrow"
@@ -84,6 +85,8 @@ in
           transition-duration = 500;
           children-class = "group-right";
           transition-left-to-right = false;
+          click-to-reveal = true;
+          start-expanded = true;
         };
         modules = [
           "custom/left-arrow"
