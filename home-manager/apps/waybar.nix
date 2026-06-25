@@ -69,6 +69,7 @@ in
           children-class = "group-left";
           transition-left-to-right = true;
           click-to-reveal = true;
+          start-expanded = true;
         };
         modules = [
           "custom/right-arrow"
