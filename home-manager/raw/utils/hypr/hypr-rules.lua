@@ -50,10 +50,10 @@ hl.window_rule({
   match = {
     class = "^$",
     title = "^$",
-    xwayland = 1,
-    floating = 1,
-    fullscreen = 0,
-    pinned = 0,
+    xwayland = true,
+    float = true,
+    fullscreen = true,
+    pin = true,
   },
   no_focus = true,
 })
