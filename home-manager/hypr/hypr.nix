@@ -90,7 +90,7 @@ in
     };
 
     extraLuaFiles = {
-      "00-vars" = ''
+      "vars" = ''
         local M = {}
         M.mod = "SUPER"
         M.light-arg = ${light-arg}
