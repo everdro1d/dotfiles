@@ -12,13 +12,13 @@ hl.monitor({
 hl.workspace_rule({ workspace = "1", monitor = "{{$laptop.Name}}",  default = true })
 hl.workspace_rule({ workspace = "2", monitor = "{{$laptop.Name}}" })
 
-# Input configuration optimized for laptop
+-- Input configuration optimized for laptop
 hl.config({
-    input {
+    input = {
         touchpad = {
-            natural_scroll = true
-            tap-to-click = true
-            middle_button_emulation = true
+            natural_scroll = true,
+            tap_to_click = true,
+            middle_button_emulation = true,
         }
     }
 })
