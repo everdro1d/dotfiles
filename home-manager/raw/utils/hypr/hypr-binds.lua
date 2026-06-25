@@ -51,18 +51,8 @@ hl.bind(mod .. " + UP",    hl.dsp.focus({ direction = "u" }))
 hl.bind(mod .. " + DOWN",  hl.dsp.focus({ direction = "d" }))
 hl.bind(mod .. " + SHIFT + LEFT",  hl.dsp.window.swap({ direction = "left" }))
 hl.bind(mod .. " + SHIFT + RIGHT", hl.dsp.window.swap({ direction = "right" }))
-hl.bind(mod .. " + SHIFT + UP",    hl.dsp.window.swap({ direction = "up" }))
-hl.bind(mod .. " + SHIFT + DOWN",  hl.dsp.window.swap({ direction = "down" }))
-
-hl.bind(mod .. " + R", hl.dsp.submap("resize"))
-hl.define_submap("resize", function()
-    hl.bind("RIGHT",  hl.dsp.window.resize({ x = 10, y = 0, relative = true}), { repeating = true })
-    hl.bind("LEFT",   hl.dsp.window.resize({ x = -10, y = 0, relative = true}), { repeating = true })
-    hl.bind("UP",     hl.dsp.window.resize({ x = 0, y = 10, relative = true}), { repeating = true })
-    hl.bind("DOWN",   hl.dsp.window.resize({ x = 0, y = -10, relative = true}), { repeating = true })
-
-    hl.bind("ESCAPE", hl.dsp.submap("reset"))
-end)
+hl.bind(mod .. " + SHIFT + UP",    hl.dsp.window.swap({ direction = "up"    }))
+hl.bind(mod .. " + SHIFT + DOWN",  hl.dsp.window.swap({ direction = "down"  }))
 -- --------------------------------
 
 -- Workspaces ---------------------
