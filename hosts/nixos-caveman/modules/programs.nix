@@ -32,7 +32,7 @@
       '';
 
       shellAliases = {
-        rebuild-flake = "sudo nixos-rebuild switch --flake $HOME/.nix-dotfiles/#nixos-caveman";
+        rebuild-flake = "sudo nixos-rebuild switch --flake $NIX_DOTFILES/#nixos-caveman";
       };
     };
   };
