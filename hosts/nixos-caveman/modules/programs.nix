@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 {
   programs = {
     hyprland.enable = true;
@@ -18,7 +18,7 @@
         hyprland = {
           prettyName = "Hyprland";
           comment = "Hyprland compositor managed by UWSM";
-          binPath = "/run/current-system/sw/bin/start-hyprland";
+          binPath = "${pkgs.hyprdynamicmonitors}/bin/hyprdynamicmonitors prepare && /run/current-system/sw/bin/start-hyprland";
         };
       };
     };
