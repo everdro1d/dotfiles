@@ -37,7 +37,7 @@ in
       passthrough = false;
 
       modules-left = [
-        "hyprland/workspaces"
+        "ext/workspaces"
         "custom/divider"
         "idle_inhibitor"
         "custom/hyprpaper-randomizer-cycle"
@@ -69,7 +69,7 @@ in
         "custom/powermenu"
       ];
 
-      "hyprland/workspaces" = {
+      "ext/workspaces" = {
         on-click = "activate";
         all-outputs = true;
       };
