@@ -45,11 +45,11 @@ hl.bind(mod .. " + SHIFT + PERIOD", hl.dsp.exec_cmd("hyprpaper-randomizer --back
 -- --------------------------------
 
 -- Window Mgmt --------------------
-hl.bind(mod .. " + LEFT",  hl.dsp.focus({ direction = "l" }))
-hl.bind(mod .. " + RIGHT", hl.dsp.focus({ direction = "r" }))
-hl.bind(mod .. " + UP",    hl.dsp.focus({ direction = "u" }))
-hl.bind(mod .. " + DOWN",  hl.dsp.focus({ direction = "d" }))
-hl.bind(mod .. " + SHIFT + LEFT",  hl.dsp.window.swap({ direction = "left" }))
+hl.bind(mod .. " + LEFT",  hl.dsp.focus({ direction = "left"  }))
+hl.bind(mod .. " + RIGHT", hl.dsp.focus({ direction = "right" }))
+hl.bind(mod .. " + UP",    hl.dsp.focus({ direction = "up"    }))
+hl.bind(mod .. " + DOWN",  hl.dsp.focus({ direction = "down"  }))
+hl.bind(mod .. " + SHIFT + LEFT",  hl.dsp.window.swap({ direction = "left"  }))
 hl.bind(mod .. " + SHIFT + RIGHT", hl.dsp.window.swap({ direction = "right" }))
 hl.bind(mod .. " + SHIFT + UP",    hl.dsp.window.swap({ direction = "up"    }))
 hl.bind(mod .. " + SHIFT + DOWN",  hl.dsp.window.swap({ direction = "down"  }))
