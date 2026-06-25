@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ self, config, pkgs, ... }:
 let
   wlogout-wrapper = pkgs.writeShellScriptBin "wlogout-wrapper" ''
     pgrep -x "wlogout" >/dev/null || exec ${pkgs.wlogout}/bin/wlogout --buttons-per-row 6 -c 0 -r 0 -L 60 -R 60 -T 250 -B 200 -p layer-shell -s -n
@@ -112,27 +112,27 @@ in
       }
 
       #lock {
-          background-image: image(url("/home/everdro1d/.nix-dotfiles/home-manager/raw/utils/wlogout/icons/${dir}/lock.png"));
+          background-image: image(url("${self}/home-manager/raw/utils/wlogout/icons/${dir}/lock.png"));
       }
 
       #logout {
-          background-image: image(url("/home/everdro1d/.nix-dotfiles/home-manager/raw/utils/wlogout/icons/${dir}/logout.png"));
+          background-image: image(url("${self}/home-manager/raw/utils/wlogout/icons/${dir}/logout.png"));
       }
 
       #suspend {
-          background-image: image(url("/home/everdro1d/.nix-dotfiles/home-manager/raw/utils/wlogout/icons/${dir}/suspend.png"));
+          background-image: image(url("${self}/home-manager/raw/utils/wlogout/icons/${dir}/suspend.png"));
       }
 
       #hibernate {
-          background-image: image(url("/home/everdro1d/.nix-dotfiles/home-manager/raw/utils/wlogout/icons/${dir}/hibernate.png"));
+          background-image: image(url("${self}/home-manager/raw/utils/wlogout/icons/${dir}/hibernate.png"));
       }
 
       #shutdown {
-          background-image: image(url("/home/everdro1d/.nix-dotfiles/home-manager/raw/utils/wlogout/icons/${dir}/shutdown.png"));
+          background-image: image(url("${self}/home-manager/raw/utils/wlogout/icons/${dir}/shutdown.png"));
       }
 
       #reboot {
-          background-image: image(url("/home/everdro1d/.nix-dotfiles/home-manager/raw/utils/wlogout/icons/${dir}/reboot.png"));
+          background-image: image(url("${self}/home-manager/raw/utils/wlogout/icons/${dir}/reboot.png"));
       }
     '';
   };
