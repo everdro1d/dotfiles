@@ -95,7 +95,7 @@ in
       "vars" = ''
         local M = {}
         M.mod = "SUPER"
-        M.light-arg = ${light-arg}
+        M.light_arg = "${light-arg}"
         return M
       '';
 
