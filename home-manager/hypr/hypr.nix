@@ -112,10 +112,6 @@ in
         autoLoad = true;
       };
 
-      "monitors" = {
-        autoLoad = true;
-      };
-
       "startup" = {
         content = ''
           hl.on("hyprland.start", function()
@@ -138,6 +134,7 @@ in
     };
 
     extraConfig = ''
+      require("monitors")
     '';
 
   };
