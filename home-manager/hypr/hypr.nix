@@ -31,8 +31,10 @@ in
 
           border_size = 1;
 
-          "col.active_border" = "rgba(${colors.inner.hex.active-tab-foreground}FF) rgba(${colors.inner.hex.active-tab-foreground}EE) 45deg";
-          "col.inactive_border" = "rgba(${colors.inner.hex.inactive-tab-background}EE)";
+          col = {
+            active_border = "rgba(${colors.inner.hex.active-tab-foreground}FF)";
+            inactive_border = "rgba(${colors.inner.hex.inactive-tab-background}EE)";
+          };
 
           resize_on_border = true;
 
