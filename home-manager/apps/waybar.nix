@@ -40,11 +40,8 @@ in
         "ext/workspaces"
         "custom/divider"
         "idle_inhibitor"
-        "custom/hyprpaper-randomizer-cycle"
-        "custom/theme-switch"
-        "keyboard-state"
-        "backlight"
         "pulseaudio"
+        "group/group-left"
         "custom/divider"
       ];
 
@@ -54,20 +51,61 @@ in
 
       modules-right = [
         "custom/divider"
-        "network"
-        "bluetooth"
-        "battery"
-          #"cpu"
-          #"temperature"
-          #"memory"
         "mpris"
         "tray"
-        "custom/notifications"
+        "battery"
+        "group/group-right"
         "custom/divider"
         "clock"
         "custom/divider"
         "custom/powermenu"
       ];
+
+      # GROUPS ---------------
+      "group/group-left" = {
+        orientation = "horizontal";
+        drawer = {
+          transition-duration = 500;
+          children-class = "group-left";
+          transition-left-to-right = true;
+        };
+        modules = [
+          "custom/right-arrow"
+          "custom/theme-switch"
+          "custom/hyprpaper-randomizer-cycle"
+          "keyboard-state"
+          "backlight"
+        ];
+      };
+
+      "group/group-right" = {
+        orientation = "horizontal";
+        drawer = {
+          transition-duration = 500;
+          children-class = "group-right";
+          transition-left-to-right = false;
+        };
+        modules = [
+          "custom/left-arrow"
+          "network"
+          "bluetooth"
+          "custom/notifications"
+          # "cpu"
+          # "temperature"
+          # "memory"
+        ];
+      };
+
+      # COMPONENTS -----------
+      "custom/left-arrow" = {
+        format = "";
+        tooltip = false;
+      };
+
+      "custom/right-arrow" = {
+        format = "";
+        tooltip = false;
+      };
 
       "ext/workspaces" = {
         on-click = "activate";
