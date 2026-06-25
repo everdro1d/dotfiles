@@ -42,6 +42,7 @@ in
         "idle_inhibitor"
         "pulseaudio"
         "group/group-left"
+        "mpris"
         "custom/divider"
       ];
 
@@ -51,7 +52,6 @@ in
 
       modules-right = [
         "custom/divider"
-        "mpris"
         "tray"
         "battery"
         "group/group-right"
