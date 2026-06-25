@@ -1,8 +1,9 @@
 [general]
-destination = "$HOME/.config/hypr/monitors.conf"
+destination = "$HOME/.config/hypr/monitors.lua"
 
 debounce_time_ms = 1500
 
+# Bash not in path - NixOS
 #pre_apply_exec = "notify-send 'HyprDynamicMonitors' 'Switching profile...'"
 #post_apply_exec = "notify-send 'HyprDynamicMonitors' 'Monitor profile switched successfully'"
 
