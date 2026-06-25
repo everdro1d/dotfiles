@@ -221,8 +221,8 @@ in
           Frequency:       {frequency} GHz
           Signal Strength: {signalStrength}%'';
 
-        on-click = "kitty --class gazelle -e 'gazelle'";
-        on-click-right = "kitty --class bandwhich -e 'bandwhich'";
+        on-click = "pgrep 'gazelle' && pkill 'gazelle' || kitty --class 'gazelle' -e gazelle";
+        on-click-right = "pgrep 'bandwhich' && pkill 'bandwhich' || kitty --class 'bandwhich' -e bandwhich";
       };
 
       bluetooth = {
@@ -237,7 +237,7 @@ in
         tooltip-format-enumerate-connected = "{device_alias}\t{device_address}";
         tooltip-format-enumerate-connected-battery = "{device_alias}\t 󰁹 {device_battery_percentage}%\t{device_address}";
 
-        on-click = "kitty --class bluetui -e 'bluetui'";
+        on-click = "pgrep 'bluetui' && pkill 'bluetui' || kitty --class 'bluetui' -e bluetui";
       };
 
       cpu = {
