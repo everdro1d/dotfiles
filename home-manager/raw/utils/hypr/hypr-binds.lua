@@ -1,6 +1,7 @@
 local vars = require("vars")
-local mod = vars.mod or "SUPER"
 local light_arg = vars.light_arg
+
+local mod = "SUPER"
 
 -- Core Binds ---------------------
 hl.bind(mod .. " + Q", hl.dsp.exec_cmd("kitty"), { submap_universal = true }) -- enable in all submaps in case stuck

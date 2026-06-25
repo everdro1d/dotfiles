@@ -94,7 +94,6 @@ in
     extraLuaFiles = {
       "vars" = ''
         local M = {}
-        M.mod = "SUPER"
         M.light_arg = "${light-arg}"
         return M
       '';
