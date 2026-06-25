@@ -1,5 +1,5 @@
 local vars = require("00-vars")
-local mod = vars.mod
+local mod = vars.mod or "SUPER"
 local light_arg = vars.light_arg
 
 -- Core Binds ---------------------
