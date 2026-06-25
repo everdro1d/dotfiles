@@ -291,7 +291,7 @@ in
         player-icons.spotify = "";
         status-icons.paused = "⏸";
 
-        on-click = "hyprctl dispatch togglespecialworkspace spotify";
+        on-click = "hyprctl dispatch 'hl.dsp.workspace.toggle_special(\"spotify\")'";
         on-click-right = "playerctl --player=spotify play-pause";
       };
 
