@@ -12,8 +12,9 @@
 
     settings = {
       confirm_os_window_close = 0;
-      background_opacity = if (config.nix-styles.isDark) then
-        "0.85" else "0.90";
+      background_opacity = "0.90";
+      # background_opacity = if (config.nix-styles.isDark) then
+      #   "0.85" else "0.90";
     };
   };
 }
