@@ -45,3 +45,25 @@ monitor_tag = "left"
 description = "Dell Inc. DELL P2319H 9KYM8L3"
 monitor_tag = "right"
 
+
+[profiles.nixdesk4]
+config_file = "./hyprconfigs/nixdesk4.go.tmpl"
+config_file_type = "template"
+[profiles.nixdesk4.conditions]
+
+[[profiles.nixdesk4.conditions.required_monitors]]
+description = "Acer Technologies GF276 T8DAA0018511"
+monitor_tag = "center"
+
+[[profiles.nixdesk4.conditions.required_monitors]]
+description = "HAT Kamvas Pro 24 GT2401"
+monitor_tag = "bottom"
+
+[[profiles.nixdesk4.conditions.required_monitors]]
+description = "Dell Inc. Dell AW2518H #ASPVF97+xBrd"
+monitor_tag = "left"
+
+[[profiles.nixdesk4.conditions.required_monitors]]
+description = "LG Electronics LG FULL HD 0x01010101"
+monitor_tag = "right"
+

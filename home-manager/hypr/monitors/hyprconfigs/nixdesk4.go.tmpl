@@ -1,0 +1,33 @@
+{{- $center := index .MonitorsByTag "center" -}}
+{{- $left := index .MonitorsByTag "left" -}}
+{{- $right := index .MonitorsByTag "right" -}}
+{{- $bottom := index .MonitorsByTag "bottom" -}}
+
+hl.monitor({
+    output = "desc:{{$center.Description}}",
+    mode = "1920x1080@60",
+    position = "0x0",
+})
+
+hl.monitor({
+  output = "desc:{{$left.Description}}",
+  mode = "1920x1080@60",
+  position = "-1920x0",
+})
+
+hl.monitor({
+  output = "desc:{{$right.Description}}",
+  mode = "1920x1080@60",
+  position = "1920x0",
+})
+
+hl.monitor({
+  output = "desc:{{$bottom.Description}}",
+  mode = "3840x2160@60",
+  position = "0x-1080",
+})
+
+hl.workspace_rule({ workspace = "1", monitor = "{{$center.Name}}",  default = true })
+hl.workspace_rule({ workspace = "2", monitor = "{{$left.Name}}" })
+hl.workspace_rule({ workspace = "3", monitor = "{{$right.Name}}" })
+hl.workspace_rule({ workspace = "4", monitor = "{{$bottom.Name}}" })
