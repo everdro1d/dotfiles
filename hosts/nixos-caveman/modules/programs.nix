@@ -1,6 +1,8 @@
 { pkgs, ... }:
 {
   programs = {
+    dconf.enable = true;
+
     hyprland.enable = true;
 
     steam = {

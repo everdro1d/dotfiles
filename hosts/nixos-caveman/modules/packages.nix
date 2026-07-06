@@ -40,6 +40,7 @@
     hyprsunset
 
     # background tools ---
+    uwsm
     pipewire
     wireplumber
     brightnessctl
