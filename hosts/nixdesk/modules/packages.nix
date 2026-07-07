@@ -46,7 +46,6 @@
     uwsm
     pipewire
     wireplumber
-    brightnessctl
     playerctl
     wl-clipboard
     imagemagick
