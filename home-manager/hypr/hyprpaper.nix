@@ -25,7 +25,7 @@ in
         };
         Service = {
           Type = "oneshot";
-          ExecStart = "/etc/profiles/per-user/everdro1d/bin/hyprpaper-randomizer ${light-arg} --fit-mode cover --multi";
+          ExecStart = "/etc/profiles/per-user/everdro1d/bin/hyprpaper-randomizer ${light-arg} --fit-mode cover --multi --use-vertical";
         };
         Install = {
           WantedBy = [ "default.target" ];

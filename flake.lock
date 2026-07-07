@@ -118,11 +118,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1783459133,
-        "narHash": "sha256-9LW9r3Ml7cEDvWcMKmqsoZ85EyY4/qRNhnUCYClZnPA=",
+        "lastModified": 1783462650,
+        "narHash": "sha256-EfXT4QZMwLJ/CKdktlDk+WjNWbIBz+Lb7St5OsWKZ+8=",
         "owner": "everdro1d",
         "repo": "hyprpaper-randomizer",
-        "rev": "57c41f30505b4a792716fc09af7538c0127a5d5d",
+        "rev": "8f3f95166ffd94b71336ba111dc13bb0d028cba2",
         "type": "github"
       },
       "original": {

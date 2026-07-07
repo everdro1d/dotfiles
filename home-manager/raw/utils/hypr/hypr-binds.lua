@@ -41,7 +41,7 @@ hl.bind(mod .. " + SHIFT + N", hl.dsp.exec_cmd("pgrep '^(notify-history)$' && pk
 -- --------------------------------
 
 -- Wallpaper Mgmt -----------------
-hl.bind(mod .. " + PERIOD",         hl.dsp.exec_cmd(string.format("hyprpaper-randomizer %s --fit-mode cover --multi",light_arg)))
+hl.bind(mod .. " + PERIOD",         hl.dsp.exec_cmd(string.format("hyprpaper-randomizer %s --fit-mode cover --multi --use-vertical",light_arg)))
 hl.bind(mod .. " + SHIFT + PERIOD", hl.dsp.exec_cmd("hyprpaper-randomizer --back"))
 -- --------------------------------
 
