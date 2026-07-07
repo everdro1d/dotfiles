@@ -251,8 +251,8 @@
     };
 
     mpris = {
+      interval = 1;
       player = "spotify";
-      interval = 0;
 
       format = "{player_icon}";
       format-playing = "{player_icon} {dynamic}";
