@@ -11,7 +11,7 @@
       "ext/workspaces"
       "custom/divider"
       "idle_inhibitor"
-      "pulseaudio"
+      "wireplumber"
       "group/group-left"
       "mpris"
       "custom/divider"
@@ -150,24 +150,46 @@
       };
     };
 
-    pulseaudio = {
-      format = "{icon} {volume}%";
-      tooltip = false;
-      format-muted = " M";
-      on-click = "pamixer -t";
-      on-scroll-up = "pamixer -i 5";
-      on-scroll-down = "pamixer -d 5";
-      scroll-step = 5;
-      format-icons = {
-        headphone = "";
-        hands-free = "";
-        headset = "";
-        phone = "";
-        portable = "";
-        car = "";
-        default = [ "" "" ];
+    wireplumber = {
+      states = {
+        low = 5;
+        high = 50;
       };
+
+      format-muted = " M";
+      format = " {volume}%";
+      format-low = " {volume}%";
+      format-high = " {volume}%";
+
+      scroll-step = 5;
+      on-scroll-up = "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+";
+      on-scroll-down = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-";
+
+      on-click = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
+      on-click-right = "pgrep '^(wiremix)$' && pkill '^(wiremix)$' || kitty --class floatingLarge -e wiremix";
+
+      tooltip = true;
+      tooltip-format = "{node_name}: {source_desc}";
     };
+
+    # pulseaudio = {
+    #   format = "{icon} {volume}%";
+    #   tooltip = false;
+    #   format-muted = " M";
+    #   on-click = "pamixer -t";
+    #   on-scroll-up = "pamixer -i 5";
+    #   on-scroll-down = "pamixer -d 5";
+    #   scroll-step = 5;
+    #   format-icons = {
+    #     headphone = "";
+    #     hands-free = "";
+    #     headset = "";
+    #     phone = "";
+    #     portable = "";
+    #     car = "";
+    #     default = [ "" "" ];
+    #   };
+    # };
 
     "hyprland/window" = {
       separate-outputs = true;

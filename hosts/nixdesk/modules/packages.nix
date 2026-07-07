@@ -8,6 +8,9 @@
     yt-dlp
     proton-pass-cli
 
+    # tui tools ---
+    wiremix # requires pipewire
+
     # gui tools ---
     qimgv # img
     vlc # video

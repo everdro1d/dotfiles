@@ -51,7 +51,7 @@
 #cpu,
 #memory,
 #network,
-#pulseaudio,
+#wireplumber,
 #idle_inhibitor,
 #backlight,
 #custom-storage,
@@ -103,13 +103,13 @@
   color: @foreground;
 }
 
-#pulseaudio.muted,
+#wireplumber.muted,
 #bluetooth.disabled,
 #temperature.critical {
   color: @warning-orange-foreground;
 }
 
-#pulseaudio.bluetooth {
+#wireplumber.bluetooth {
   color: @bluetooth-blue-active;
 }
 
