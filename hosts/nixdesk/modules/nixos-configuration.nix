@@ -4,6 +4,9 @@ let
 in
 {
   boot.loader = {
+    # ensure disabled (may have to clean up oldfiles on fresh install)
+    systemd-boot.enable = false;
+
     timeout = 10;
     efi = {
       canTouchEfiVariables = true;
