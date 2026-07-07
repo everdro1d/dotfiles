@@ -5,5 +5,7 @@
     ./programs.nix
     ./security.nix
     ./services.nix
+
+    ./nvidia.nix
   ];
 }
