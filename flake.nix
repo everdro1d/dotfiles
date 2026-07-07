@@ -29,7 +29,7 @@
     };
 
     hyprpaper-randomizer = {
-      url = "github:everdro1d/tiny-projects?ref=hyprpaper-randomizer";
+      url = "github:everdro1d/hyprpaper-randomizer";
       inputs = {
         flake-utils.follows = "flake-utils";
         nixpkgs.follows = "nixpkgs";
