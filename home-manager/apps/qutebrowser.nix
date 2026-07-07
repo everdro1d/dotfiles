@@ -444,6 +444,7 @@ in
       "DEFAULT" = "https://www.google.com/search?hl=en&q={}";
       "!npkg" = "https://search.nixos.org/packages?channel=unstable&query={}";
       "!nw" = "https://wiki.nixos.org/w/index.php?search={}";
+      "!hm" = "https://nix-community.github.io/home-manager/options/home-manager/index.html?search={}";
       "!g" = "https://www.google.com/search?hl=en&q={}";
       "!ddg" = "https://duckduckgo.com/?q={}";
     };
