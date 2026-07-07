@@ -13,6 +13,7 @@
 
     ../../hypr
     ../../apps/waybar.nix
+    ./waybar-settings.nix
     ../../apps/anyrun.nix
     ../../apps/qutebrowser.nix
     ../../apps/notify-history-tui.nix

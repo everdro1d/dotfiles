@@ -1,4 +1,4 @@
-{ self, config, lib, pkgs, ... }:
+{ self, hostName, config, lib, pkgs, ... }:
 let
   inherit (config.nix-styles) colors;
   darkFileContent = lib.strings.trim (builtins.readFile (self + /home-manager/nix-styles/is-dark));
@@ -95,6 +95,7 @@ in
       "vars" = ''
         local M = {}
         M.light_arg = "${light-arg}"
+        M.host_name = "${hostName}"
         return M
       '';
 

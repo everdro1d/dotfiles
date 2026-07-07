@@ -7,7 +7,6 @@
 
 #waybar {
   font-family: 'JetBrains Mono Nerd Font',monospace;
-  font-size: 11;
   font-weight: 400;
   color: @foreground;
   background: @bar-background;
@@ -167,7 +166,7 @@
 }
 
 #clock {
-  padding: 0 4px;
+  padding: 0px 4px;
   /* background-color: transparent; */
 }
 
