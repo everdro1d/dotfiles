@@ -24,6 +24,9 @@ in
         cursor = {
           inactive_timeout = 3;
           no_hardware_cursors = 1;
+          persistent_warps = true;
+          warp_on_change_workspace = 1;
+          warp_on_toggle_special = 1;
         };
 
         general = {
