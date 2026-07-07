@@ -27,8 +27,8 @@ local winSize = {
 }
 
 -- Workspace Rules --------
-hl.workspace_rule({ workspace = "1", on_created_empty = "kitty"       })
-hl.workspace_rule({ workspace = "2", on_created_empty = "qutebrowser" })
+-- hl.workspace_rule({ workspace = "1", on_created_empty = "kitty"       })
+-- hl.workspace_rule({ workspace = "2", on_created_empty = "qutebrowser" })
 -- ------------------------
 
 -- Layer Rules ------------
