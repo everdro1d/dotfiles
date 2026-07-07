@@ -97,7 +97,7 @@
     "custom/hyprpaper-randomizer-cycle" = {
       format = "";
       tooltip = false;
-      on-click = "hyprpaper-randomizer --cache-cycle";
+      on-click = "hyprpaper-randomizer --cache-cycle --fit-mode cover --multi --use-vertical";
       on-click-right = '' notify-send 'Active Cache' $(hyprpaper-randomizer --cache-list | grep "*" | cut -d " " -f2) '';
     };
 
