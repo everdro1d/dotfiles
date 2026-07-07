@@ -17,16 +17,6 @@ in
 
   systemd.user = {
     services = {
-
-      hyprpaper = {
-        Unit = {
-          After = [ "graphical-session.target" ];
-        };
-        Service = {
-          ExecStartPost = "/etc/profiles/per-user/everdro1d/bin/hyprpaper-randomizer ${light-arg}";
-        };
-      };
-
       hyprpaper-randomizer = {
         Unit = {
           Description = "Change wallpaper";
@@ -35,7 +25,7 @@ in
         };
         Service = {
           Type = "oneshot";
-          ExecStart = "/etc/profiles/per-user/everdro1d/bin/hyprpaper-randomizer ${light-arg}";
+          ExecStart = "/etc/profiles/per-user/everdro1d/bin/hyprpaper-randomizer ${light-arg} --fit-mode cover --multi";
         };
         Install = {
           WantedBy = [ "default.target" ];
