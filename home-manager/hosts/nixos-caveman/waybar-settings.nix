@@ -252,21 +252,29 @@
 
     mpris = {
       interval = 1;
-      player = "spotify";
 
       format = "{player_icon}";
       format-playing = "{player_icon} {dynamic}";
       format-paused = "{player_icon} {artist} - {title} {status_icon}";
-      format-stopped = "{player_icon}";
+      format-stopped = "{status_icon}";
+      format-disconnected = "{status_icon}";
       dynamic-order = [ "artist" "title" "position" "length" ];
 
       tooltip = true;
       tooltip-format = "{player_icon} {artist} - {title}\n{album}\n{position}/{length}";
 
-      player-icons.spotify = "";
-      status-icons.paused = "⏸";
+      player-icons = {
+        spotify = "";
+        default = "󰝚";
+      };
 
-      on-click = "hyprctl dispatch 'hl.dsp.workspace.toggle_special(\"spotify\")'";
+      status-icons = {
+        paused = "⏸";
+        stopped = "󰝛";
+        disconnected = "󰝛";
+      };
+
+      on-click = "hyprctl dispatch 'hl.dsp.workspace.toggle_special(\"spotify\")'; pgrep 'spotify' || spotify";
       on-click-right = "playerctl --player=spotify play-pause";
     };
 
