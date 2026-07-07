@@ -13,11 +13,6 @@ let
   '';
 
   # --- util scripts that should be available in userspace ---
-
-  battery-notifier = pkgs.writeScriptBin "battery-notifier" (builtins.readFile (self + /utils/battery-notifier));
-
-  ac-adapter-monitor = pkgs.writeScriptBin "ac-adapter-monitor" (builtins.readFile (self + /utils/ac-adapter-monitor));
-
 in
 {
   home.packages =  [
@@ -26,7 +21,5 @@ in
     run-bashmount
 
     # util scripts
-    battery-notifier
-    ac-adapter-monitor
   ];
 }
