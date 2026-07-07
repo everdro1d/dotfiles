@@ -44,12 +44,12 @@ in {
   home.packages = [ xplr-picker ];
 
   xdg.portal = {
+    # ensure enabled
     enable = true;
 
     extraPortals = [ pkgs.xdg-desktop-portal-termfilechooser ];
 
     config.common = {
-      default = [ "hyprland" "gtk" ];
       "org.freedesktop.impl.portal.FileChooser" = [ "termfilechooser" ];
     };
   };
