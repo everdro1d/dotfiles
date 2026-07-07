@@ -243,8 +243,8 @@
         disconnected = "󰝛";
       };
 
-      on-click = "hyprctl dispatch 'hl.dsp.workspace.toggle_special(\"spotify\")'; pgrep 'spotify' || spotify";
-      on-click-right = "playerctl --player=spotify play-pause";
+      on-click = "playerctl --player=spotify play-pause";
+      on-click-right  = "hyprctl dispatch 'hl.dsp.workspace.toggle_special(\"spotify\")'; pgrep 'spotify' || spotify";
     };
 
     tray = {

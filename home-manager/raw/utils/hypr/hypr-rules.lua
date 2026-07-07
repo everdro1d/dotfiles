@@ -1,3 +1,6 @@
+local vars = require("vars")
+local host_name = vars.host_name
+
 local winSize = {
     -- Calculate floating window size based on terminal cell sizing
     -- in reference to another window.
@@ -242,13 +245,20 @@ hl.window_rule({
   float = true,
 })
 
+local spotify_ws
+if host_name == "nixdesk" then
+    spotify_ws = 3
+else
+    spotify_ws = "special:spotify silent"
+end
+
 hl.window_rule({
   name = "spotify_special_ws",
   match = {
     class = "^(spotify)$",
   },
   opaque = true,
-  workspace = "special:spotify silent",
+  workspace = spotify_ws,
 })
 
 -- account for waybar height and screen clipping on right and bottom sides
