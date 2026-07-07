@@ -441,10 +441,11 @@ in
         map (file: pkgs.writeText file (builtins.readFile (dir + "/${file}"))) jsFiles;
 
     searchEngines = {
-      "DEFAULT" = "https://duckduckgo.com/?q={}";
+      "DEFAULT" = "https://www.google.com/search?hl=en&q={}";
       "!npkg" = "https://search.nixos.org/packages?channel=unstable&query={}";
       "!nw" = "https://wiki.nixos.org/w/index.php?search={}";
       "!g" = "https://www.google.com/search?hl=en&q={}";
+      "!ddg" = "https://duckduckgo.com/?q={}";
     };
 
     extraConfig = ''
