@@ -32,7 +32,7 @@ hl.monitor({
   scale = "2.0000",
 })
 
-hl.workspace_rule({ workspace = "1", monitor = "{{$center.Name}}",  default = true })
-hl.workspace_rule({ workspace = "2", monitor = "{{$left.Name}}" })
+hl.workspace_rule({ workspace = "1", monitor = "{{$left.Name}}" })
+hl.workspace_rule({ workspace = "2", monitor = "{{$center.Name}}",  default = true })
 hl.workspace_rule({ workspace = "3", monitor = "{{$right.Name}}" })
 hl.workspace_rule({ workspace = "4", monitor = "{{$bottom.Name}}" })
