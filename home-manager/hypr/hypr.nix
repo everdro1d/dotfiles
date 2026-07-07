@@ -2,7 +2,7 @@
 let
   inherit (config.nix-styles) colors;
   darkFileContent = lib.strings.trim (builtins.readFile (self + /home-manager/nix-styles/is-dark));
-  light-arg = if (darkFileContent == "light") then "--light" else "";
+  light-arg = if (darkFileContent == "light") then "--light" else if (hostName == "nixdesk") then "--dark" else "";
 in
 {
   wayland.windowManager.hyprland = {
