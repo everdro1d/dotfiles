@@ -1,3 +1,4 @@
+{ hostName, ... }:
 {
   services.hypridle = {
     enable = true;
@@ -9,7 +10,7 @@
         after_sleep_cmd = "hyprctl dispatch dpms on";
       };
 
-      listener = [
+      listener = if (hostName == "nixos-caveman") then [
         {
           timeout = 150;
           on-timeout = "brightnessctl -s set 10";
@@ -27,6 +28,12 @@
         {
           timeout = 480;
           on-timeout = "systemctl suspend";
+        }
+      ] else [
+        # non-portable, just lock the screen after a while
+        {
+          timeout = 500;
+          on-timeout = "loginctl lock-session";
         }
       ];
     };
