@@ -1,5 +1,6 @@
 local vars = require("vars")
 local light_arg = vars.light_arg
+local host_name = vars.host_name
 
 local mod = "SUPER"
 
@@ -40,7 +41,7 @@ hl.bind(mod .. " + SHIFT + N", hl.dsp.exec_cmd("pgrep '^(notify-history)$' && pk
 -- --------------------------------
 
 -- Wallpaper Mgmt -----------------
-hl.bind(mod .. " + PERIOD",         hl.dsp.exec_cmd("hyprpaper-randomizer " .. light_arg))
+hl.bind(mod .. " + PERIOD",         hl.dsp.exec_cmd(string.format("hyprpaper-randomizer %s",light_arg)))
 hl.bind(mod .. " + SHIFT + PERIOD", hl.dsp.exec_cmd("hyprpaper-randomizer --back"))
 -- --------------------------------
 
