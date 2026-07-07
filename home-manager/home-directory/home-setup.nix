@@ -17,6 +17,7 @@ in
           "$HOME/cloud"
           "$HOME/cloud/server"
           "$HOME/cloud/server/images"
+          "$HOME/cloud/server/swap"
 
           "$HOME/download"
           "$HOME/project"
