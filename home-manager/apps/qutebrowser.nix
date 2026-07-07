@@ -1,4 +1,4 @@
-{ self, lib, config, pkgs, ... }:
+{ self, hostName, lib, config, pkgs, ... }:
 let
   inherit (config.nix-styles) colors;
 
@@ -217,7 +217,7 @@ in
         chars = "aoeuidhtns";
       };
 
-      zoom.default = "90%";
+      zoom.default = if (hostName == "nixos-caveman") then "90%" else "100%";
 
       completion = {
         scrollbar.width = 10;
