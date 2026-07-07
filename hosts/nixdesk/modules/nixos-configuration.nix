@@ -17,6 +17,8 @@ in
       device = "nodev";
       useOSProber = true;
       efiSupport = true;
+      gfxmodeEfi = "1920x1080,auto";
+      gfxmodeBios = "1920x1080,auto";
 
       default = 2;
 
