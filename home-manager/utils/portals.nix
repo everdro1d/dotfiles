@@ -5,7 +5,8 @@
     enable = true;
 
     config.common = {
-      default = [ "hyprland" "gtk" ];
+      # set gtk portal as fallback for all not covered by chosen wm
+      default = [ "gtk" ];
     };
   };
 }

@@ -139,4 +139,16 @@ in
     '';
 
   };
+
+  # set hyprland portals explicitly
+  xdg.portal = {
+    # ensure enabled
+    enable = true;
+
+    config.common = {
+      "org.freedesktop.impl.portal.GlobalShortcuts" = [ "hyprland" ];
+      "org.freedesktop.impl.portal.Screenshot" = [ "hyprland" ];
+      "org.freedesktop.impl.portal.ScreenCast" = [ "hyprland" ];
+    };
+  };
 }

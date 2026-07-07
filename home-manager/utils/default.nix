@@ -6,5 +6,6 @@
     ./fzf.nix
     ./bat.nix
     ./btop.nix
+    ./portals.nix
   ];
 }
