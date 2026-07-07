@@ -7,24 +7,29 @@ hl.monitor({
     output = "desc:{{$center.Description}}",
     mode = "1920x1080@60",
     position = "0x0",
+    scale = "1.0000",
 })
 
 hl.monitor({
   output = "desc:{{$left.Description}}",
   mode = "1920x1080@60",
-  position = "-1920x0",
+  position = "-1920x290",
+  scale = "1.0000",
 })
 
 hl.monitor({
   output = "desc:{{$right.Description}}",
   mode = "1920x1080@60",
-  position = "1920x0",
+  position = "1920x290",
+  scale = "1.0000",
+  transform = 1,
 })
 
 hl.monitor({
   output = "desc:{{$bottom.Description}}",
   mode = "3840x2160@60",
-  position = "0x-1080",
+  position = "0x1080",
+  scale = "2.0000",
 })
 
 hl.workspace_rule({ workspace = "1", monitor = "{{$center.Name}}",  default = true })
