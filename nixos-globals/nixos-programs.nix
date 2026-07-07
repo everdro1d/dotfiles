@@ -30,6 +30,10 @@
       shellAliases = {
         update-nvim = "nix flake update neovim-dotfiles --flake $NIX_DOTFILES";
 
+        # use nvim git tools from cli
+        neogit = "nvim -c Neogit";
+        codediff = "nvim -c CodeDiff";
+
         "cl" = "clipse -a";
 
         "ncd" = "nvim_cd .";
