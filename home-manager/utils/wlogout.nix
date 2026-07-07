@@ -1,7 +1,8 @@
-{ self, config, pkgs, ... }:
+{ self, hostName, config, pkgs, ... }:
 let
+  size = if (hostName == "nixdesk") then "-T 200 -B 150" else "-T 250 -B 200";
   wlogout-wrapper = pkgs.writeShellScriptBin "wlogout-wrapper" ''
-    pgrep -x "wlogout" >/dev/null || exec ${pkgs.wlogout}/bin/wlogout --buttons-per-row 6 -c 0 -r 0 -L 60 -R 60 -T 250 -B 200 -p layer-shell -s -n
+    pgrep -x "wlogout" >/dev/null || exec ${pkgs.wlogout}/bin/wlogout --buttons-per-row 5 -c 0 -r 0 -L 60 -R 60 ${size} -p layer-shell -s -n
   '';
 in
 {
@@ -30,13 +31,6 @@ in
         action = "systemctl suspend";
         text = "Sleep";
         keybind = "s";
-        height = 1;
-      }
-      {
-        label = "hibernate";
-        action = "systemctl hibernate";
-        text = "Hibernate";
-        keybind = "h";
         height = 1;
       }
       {
