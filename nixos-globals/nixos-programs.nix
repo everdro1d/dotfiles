@@ -59,5 +59,14 @@
       enable = true;
       package = pkgs.jdk21;
     };
+
+    nh = {
+      enable = true;
+      clean = {
+        enable = true;
+        extraArgs = "--keep-since 4d --keep 3";
+      };
+      flake = "$NIX_DOTFILES"; # ensure set in host config
+    };
   };
 }
