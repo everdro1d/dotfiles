@@ -318,7 +318,7 @@
       format = "⏻";
       tooltip = false;
       on-click = "wlogout-wrapper";
-      on-click-right = "kitty --class btop -e 'btop'";
+      on-click-right = "pgrep '^(btop)$' && pkill '^(btop)$' || kitty --class btop -e 'btop'";
     };
   }];
 }
