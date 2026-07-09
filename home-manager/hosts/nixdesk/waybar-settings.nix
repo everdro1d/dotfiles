@@ -155,8 +155,8 @@
       on-scroll-up = "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+";
       on-scroll-down = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-";
 
-      on-click = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
-      on-click-right = "pgrep '^(wiremix)$' && pkill '^(wiremix)$' || kitty --class floatingLarge -e wiremix";
+      on-click = "pgrep '^(wiremix)$' && pkill '^(wiremix)$' || kitty --class floatingLarge -e wiremix -- --tab output";
+      on-click-right = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
 
       tooltip = true;
       tooltip-format = "{node_name}: {source_desc}";
