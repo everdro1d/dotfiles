@@ -108,6 +108,30 @@
         "type": "github"
       }
     },
+    "hyprmon-templates": {
+      "inputs": {
+        "flake-utils": [
+          "flake-utils"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1783587307,
+        "narHash": "sha256-pisH/QzpNjzulpnMAd/v7OAbnIEpCdCcV9kKtB1DG8o=",
+        "owner": "everdro1d",
+        "repo": "tiny-projects",
+        "rev": "70d531a32005ca93bd5f4c8ff56364615e5ea94b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "everdro1d",
+        "ref": "hyprmon-templates",
+        "repo": "tiny-projects",
+        "type": "github"
+      }
+    },
     "hyprpaper-randomizer": {
       "inputs": {
         "flake-utils": [
@@ -224,6 +248,7 @@
         "gazelle": "gazelle",
         "home-manager": "home-manager",
         "hyprdynamicmonitors": "hyprdynamicmonitors",
+        "hyprmon-templates": "hyprmon-templates",
         "hyprpaper-randomizer": "hyprpaper-randomizer",
         "neovim-dotfiles": "neovim-dotfiles",
         "nix-styles": "nix-styles",

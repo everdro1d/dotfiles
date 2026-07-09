@@ -20,6 +20,14 @@
       };
     };
 
+    hyprmon-templates = {
+      url = "github:everdro1d/tiny-projects?ref=hyprmon-templates";
+      inputs = {
+        flake-utils.follows = "flake-utils";
+        nixpkgs.follows = "nixpkgs";
+      };
+    };
+
     gazelle = {
       url = "github:Zeus-Deus/gazelle-tui";
       inputs = {
