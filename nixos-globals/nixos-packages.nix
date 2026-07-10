@@ -3,6 +3,7 @@
   environment.systemPackages = with pkgs; [
     # basic util programs ---
     git
+    git-filter-repo
     gh
     vim
     wget
