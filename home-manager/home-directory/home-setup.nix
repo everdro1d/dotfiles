@@ -39,10 +39,6 @@ in
 
       linkDirectories = lib.hm.dag.entryAfter ["writeBoundary"] ''
         run ln -sfn $VERBOSE_ARG \
-            ${ home-directory }/backup-wallpapers \
-            $HOME/media/images/wallpapers/backup
-
-        run ln -sfn $VERBOSE_ARG \
             $HOME/cloud/server/images \
             $HOME/media/images/cloud
 
