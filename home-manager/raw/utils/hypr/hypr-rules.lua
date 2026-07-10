@@ -32,10 +32,10 @@ local winSize = {
 -- ------------------------
 
 -- Layer Rules ------------
-hl.layer_rule({ match = { namespace = "waybar"          }, ignore_alpha = 0 })
-hl.layer_rule({ match = { namespace = "wlogout"         }, blur = true      })
-hl.layer_rule({ match = { namespace = "wlogout-wrapper" }, blur = true      })
-hl.layer_rule({ match = { namespace = "logout_dialog"   }, blur = true      })
+hl.layer_rule({ match = { namespace = "waybar"          }, blur = true, ignore_alpha = 0 })
+hl.layer_rule({ match = { namespace = "wlogout"         }, blur = true                   })
+hl.layer_rule({ match = { namespace = "wlogout-wrapper" }, blur = true                   })
+hl.layer_rule({ match = { namespace = "logout_dialog"   }, blur = true                   })
 -- ------------------------
 
 -- Window Rules -----------
