@@ -11,6 +11,7 @@ hl.bind(mod .. " + M", hl.dsp.exit())
 
 hl.bind(mod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
+hl.bind(mod .. " + O", hl.dsp.window.set_prop({ prop = "opaque", value = "toggle" }))
 -- --------------------------------
 
 -- General Utils ------------------
