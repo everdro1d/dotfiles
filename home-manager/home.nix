@@ -1,5 +1,7 @@
-{ ... }:
+{ stateVersion, ... }:
 {
+  home.stateVersion = stateVersion;
+
   imports = [
     ./utils
     ./nix-styles

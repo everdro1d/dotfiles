@@ -1,4 +1,7 @@
 { self, nixpkgs, home-manager, hostName, ...} @ inputs:
+let
+  stateVersion = "25.05";
+in
 nixpkgs.lib.nixosSystem {
   modules = [
     (self + /nixos-globals)

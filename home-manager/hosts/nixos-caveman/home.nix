@@ -1,7 +1,5 @@
 { pkgs, config, ... }:
 {
-  home.stateVersion = "25.05";
-
   home.shell.enableBashIntegration = true;
 
   imports = [

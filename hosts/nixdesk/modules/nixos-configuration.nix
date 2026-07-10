@@ -1,4 +1,4 @@
-{ self, inputs, pkgs, lib, ... }:
+{ self, stateVersion, inputs, pkgs, lib, ... }:
 let
   themePkg = inputs.wuthering-grub2-themes.grubThemes.${pkgs.stdenv.hostPlatform.system}.younuo."1080p";
 in
@@ -80,5 +80,5 @@ in
     "application/pdf" = "org.qutebrowser.qutebrowser.desktop";
   };
 
-  system.stateVersion = "26.05";
+  system.stateVersion = stateVersion;
 }
