@@ -7,5 +7,6 @@
     ./services.nix
 
     ./nvidia.nix
+    ./tablet.nix
   ];
 }
