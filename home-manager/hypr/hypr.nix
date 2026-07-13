@@ -19,6 +19,7 @@ in
 
         input = {
           numlock_by_default = true;
+          accel_profile = "flat";
         };
 
         cursor = {
