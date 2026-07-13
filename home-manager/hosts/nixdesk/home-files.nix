@@ -13,6 +13,7 @@ in
       color8 = colors.hex.color8;
       color13 = colors.hex.color13;
     };
+    ".config/OpenTabletDriver/Presets/huion.json".source = ../../raw/utils/opentabletpresets/huion-nixdesk.json;
 
 # --- --- $HOME/ --- ---
     ".vitetris".source = ../../raw/apps/.vitetris;
