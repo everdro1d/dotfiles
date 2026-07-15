@@ -45,8 +45,8 @@
         echo '{"alt": "dark", "class": "dark-mode"}'
       else
         echo '{"alt": "light", "class": "light-mode"}'
-          fi
-          '';
+      fi
+    '';
     in "${script}";
 
     on-click = "setsid kitty --class floatingSmall -e theme-switch";
