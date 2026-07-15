@@ -1,7 +1,4 @@
-{ self, hostName, config, ... }:
-
-# https://www.nerdfonts.com/cheat-sheet
-# symbol lookup
+{ self, hostName, config, lib, pkgs, ... }:
 let
   inherit (config.nix-styles) colors;
 in
@@ -34,6 +31,14 @@ in
       ${builtins.readFile (self + /home-manager/raw/apps/waybar-style.css)}
     '';
 
-    # bar settings are defined in home host configurations
+    # assign defaults that should apply to all host's waybars here
+    # bar settings(layouts) are defined in home host configurations
+    settings.main = lib.mkMerge [{
+      layer = "top";
+      position = "top";
+      mode = "dock";
+      exclusive = true;
+      passthrough = false;
+    } (import ./waybar-modules.nix { inherit pkgs; })];
   };
 }

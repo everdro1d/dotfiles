@@ -10,7 +10,7 @@
     ../../home-directory/home-setup.nix
 
     ../../hypr
-    ../../apps/waybar.nix
+    ../../apps/waybar/waybar.nix
     ./waybar-settings.nix
     ../../apps/anyrun.nix
     ../../apps/qutebrowser.nix
