@@ -431,6 +431,27 @@ in
         };
       };
     };
+
+    perDomainSettings = {
+      "*.google.com" = {
+        content = {
+          javascript.clipboard = "access";
+        };
+      };
+
+      "github.com" = {
+        content = {
+          javascript.clipboard = "access";
+        };
+      };
+
+      "*.youtube.com" = {
+        content = {
+          autoplay = true;
+        };
+      };
+    };
+
     #---
 
     greasemonkey = let
