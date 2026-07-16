@@ -50,8 +50,6 @@
     acpi
 
     # code libs ---
-    libgcc
-    clang
-    cargo
+    # prefer dev shells
   ];
 }
