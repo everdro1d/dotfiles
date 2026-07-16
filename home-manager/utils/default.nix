@@ -7,5 +7,6 @@
     ./bat.nix
     ./btop.nix
     ./portals.nix
+    ./nvim.nix
   ];
 }
