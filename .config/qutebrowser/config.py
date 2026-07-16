@@ -82,7 +82,7 @@ config.set("content.blocking.whitelist", [])
 config.set("content.desktop_capture", "ask")
 config.set("content.geolocation", "ask")
 config.set("content.headers.do_not_track", True)
-config.set("content.headers.user_agent", "Mozilla/5.0 ({os_info}) AppleWebKit/{webkit_version} (KHTML, like Gecko) {upstream_browser_key}/{upstream_browser_version_short} Safari/{webkit_version}")
+config.set("content.headers.user_agent", "Mozilla/5.0 ({os_info}; rv:151.0) Gecko/20100101 Firefox/151.0")
 config.set("content.javascript.clipboard", "ask")
 config.set("content.javascript.enabled", True)
 config.set("content.media.audio_capture", "ask")
@@ -101,15 +101,17 @@ config.set("messages.timeout", 5000)
 config.set("tabs.indicator.width", 2)
 config.set("tabs.select_on_remove", "last-used")
 config.set("tabs.show", "multiple")
-config.set("zoom.default", "90%")
+config.set("zoom.default", "100%")
 c.aliases['q'] = "close"
 c.aliases['qa'] = "quit"
 c.aliases['w'] = "session-save"
 c.aliases['wq'] = "quit --save"
+c.url.searchengines['!ddg'] = "https://duckduckgo.com/?q={}"
 c.url.searchengines['!g'] = "https://www.google.com/search?hl=en&q={}"
+c.url.searchengines['!hm'] = "https://nix-community.github.io/home-manager/options/home-manager/index.html?search={}"
 c.url.searchengines['!npkg'] = "https://search.nixos.org/packages?channel=unstable&query={}"
 c.url.searchengines['!nw'] = "https://wiki.nixos.org/w/index.php?search={}"
-c.url.searchengines['DEFAULT'] = "https://duckduckgo.com/?q={}"
+c.url.searchengines['DEFAULT'] = "https://www.google.com/search?hl=en&q={}"
 config.bind("N", "scroll up", mode="caret")
 config.bind("S", "scroll right", mode="caret")
 config.bind("T", "scroll down", mode="caret")
@@ -182,3 +184,7 @@ else:
     config.set("fileselect.folder.command", [ "xplr-picker", "0", "1", "1", "/home/everdro1d/download", "{}" ])
     config.set("fileselect.multiple_files.command", [ "xplr-picker", "1", "0", "1", "/home/everdro1d/download", "{}" ])
     config.set("fileselect.single_file.command", [ "xplr-picker", "0", "0", "1", "/home/everdro1d/download", "{}" ])
+
+config.set("content.javascript.clipboard", "access", "*.google.com")
+config.set("content.autoplay", True, "*.youtube.com")
+config.set("content.javascript.clipboard", "access", "github.com")
