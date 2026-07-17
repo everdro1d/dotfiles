@@ -16,14 +16,19 @@
       interactiveShellInit = ''
         eval "$(fzf --bash)"
 
-        function nvim_cd() {
+        nvim_cd() {
+          local tmp_file="''${XDG_RUNTIME_DIR:-/tmp}/nvim_cwd_''${USER}"
           local nvim_cwd=""
+
           nvim "$@"
-          nvim_cwd=$(cat /tmp/nvim_cwd 2>/dev/null)
-          if [[ -n "$nvim_cwd" && -d "$nvim_cwd" ]]; then
+
+          if [ -f "$tmp_file" ]; then
+            nvim_cwd=$(cat "$tmp_file" 2>/dev/null)
+            if [ -n "$nvim_cwd" ] && [ -d "$nvim_cwd" ]; then
               cd "$nvim_cwd"
+            fi
+            rm -f "$tmp_file"
           fi
-          rm -f /tmp/nvim_cwd
         }
       '';
 
