@@ -17,9 +17,6 @@ let
   battery-notifier = pkgs.writeScriptBin "battery-notifier" (builtins.readFile (self + /utils/battery-notifier));
 
   ac-adapter-monitor = pkgs.writeScriptBin "ac-adapter-monitor" (builtins.readFile (self + /utils/ac-adapter-monitor));
-
-  git-dl = pkgs.writeScriptBin "git-dl" (builtins.readFile (self + /utils/git-dl.sh));
-
 in
 {
   home.packages =  [
@@ -30,6 +27,5 @@ in
     # util scripts
     battery-notifier
     ac-adapter-monitor
-    git-dl
   ];
 }

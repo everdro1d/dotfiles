@@ -13,9 +13,6 @@ in
       color8 = colors.hex.color8;
       color13 = colors.hex.color13;
     };
-
-# --- --- $HOME/ --- ---
-    ".vitetris".source = ../../raw/apps/.vitetris;
   };
 
 }

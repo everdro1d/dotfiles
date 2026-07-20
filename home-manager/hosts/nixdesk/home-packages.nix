@@ -11,18 +11,11 @@ let
   run-bashmount = pkgs.writeShellScriptBin "run-bashmount" ''
     pgrep -x "bashmount" > /dev/null || kitty --class bashmount bashmount
   '';
-
-  # --- util scripts that should be available in userspace ---
-
-  git-dl = pkgs.writeScriptBin "git-dl" (builtins.readFile (self + /utils/git-dl.sh));
 in
 {
   home.packages =  [
     # wrappers
     play-tetris
     run-bashmount
-
-    # util scripts
-    git-dl
   ];
 }

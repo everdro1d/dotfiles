@@ -1,6 +1,7 @@
 { pkgs, ... }:
 {
   programs = {
+    # with uwsm
     dconf.enable = true;
 
     hyprland.enable = true;
@@ -40,10 +41,6 @@
           exec uwsm start hyprland.desktop
         fi
       '';
-
-      shellAliases = {
-        rebuild-flake = "sudo nixos-rebuild switch --flake $NIX_DOTFILES/#nixdesk";
-      };
     };
   };
 }

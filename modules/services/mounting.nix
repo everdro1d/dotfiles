@@ -1,0 +1,91 @@
+{ config, lib, pkgs, ... }:
+let
+  inherit (lib) mkIf mkOption types mkEnableOption optionals;
+  cfg = config.dro1dSystems.services.mounting;
+in
+{
+  options.dro1dSystems.services.mounting = mkOption {
+    type = types.submodule ({ ... }: {
+      options = {
+
+        enable = mkEnableOption "Automate mounting and proper power management for devices.";
+
+        harden = mkOption {
+          type = types.bool;
+          default = false;
+          description = "Enable USB-specific security hardening.";
+        };
+
+        powerManagement = mkOption {
+          type = types.bool;
+          default = false;
+          description = "Enable aggressive power savings for connected storage.";
+        };
+
+        mountPath = mkOption {
+          type = types.str;
+          default = "/run/media";
+          description = "The base directory where devices are automatically mounted.";
+        };
+
+        tui = {
+          enable = mkEnableOption "Enable bashmount - mounting tui.";
+        };
+      };
+    });
+    default = {};
+  };
+
+  config = mkIf cfg.enable {
+    services = {
+
+      udisks2 = {
+        enable = true;
+        settings = {
+          "mount_options.conf" = {
+            defaults = {
+              # nosuid: prevents set-user-ID executables on the drive from running as root
+              # nodev: blocks access to special hardware device files
+              allow = "nosuid,nodev,nofail,noatime,uid=$UID,gid=$GID";
+            };
+          };
+        };
+      };
+
+      devmon.enable = true;
+    };
+
+    # pwr off safely on unmount of drive
+    systemd.services.devmon.serviceConfig.ExecStart = lib.mkForce [
+      ""
+        "${pkgs.udevil}/bin/devmon --unmount-removable --detach-on-unmount"
+    ];
+
+    # ensure port depowers after unmount
+    hardware.usbStorage.manageShutdown = true;
+
+    environment.systemPackages = with pkgs; [
+      exfat      # SD cards and LFS
+      ntfs3g     # Fix dirty windows drives
+      dosfstools # FAT32 (EFI & USBs)
+    ] ++ optionals (cfg.tui.enable) [ bashmount ];
+
+    services.tlp.settings = mkIf cfg.powerManagement {
+      USB_AUTOSUSPEND = 1;
+
+      USB_EXCLUDE_AUDIO = 1; # exclude audio interfaces
+      USB_EXCLUDE_PHONE = 1; # allow phone charging
+
+      SATA_LINKPWR_ON_BAT = "MED_POWER_SAVING";
+      SATA_LINKPWR_ON_AC = "MAX_PERFORMANCE";
+    };
+
+    services.usbguard = mkIf cfg.harden {
+      enable = true;
+      implicitPolicyTarget = "block"; # block unknown devices by default
+      # see blocked:  sudo usbguard list-devices
+      # temp unblock: sudo usbguard allow-device <ID>
+      # perm unblock: sudo usbguard allow-device -p <ID>
+    };
+  };
+}

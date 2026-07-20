@@ -1,0 +1,166 @@
+{ self, config, lib, pkgs, ... }:
+let
+  inherit (lib) mkIf types mkOption mapAttrs mkEnableOption;
+  inherit (config.nix-styles) colors;
+
+  cfg = config.dro1dSystems.tools.git;
+  users = config.dro1dSystems.users.users;
+in
+{
+  options.dro1dSystems.tools.git = mkOption {
+    type = types.submodule ({ ... }: {
+      options = {
+        enable = mkEnableOption "Enable git.";
+
+        defaultBranch = mkOption {
+          type = types.str;
+          default = "master";
+        };
+
+        defaultPullRebase = mkOption {
+          type = types.bool;
+          default = true;
+        };
+
+        tui = {
+          lazygit = {
+            enable = mkEnableOption "Enable LazyGit - Git TUI.";
+          };
+        };
+
+        cli = {
+          github = {
+            enable = mkEnableOption "Enable the official GitHub CLI.";
+          };
+        };
+
+      };
+    });
+    default = {};
+    description = "Configure git config.";
+  };
+
+  config = mkIf cfg.enable {
+    environment.systemPackages = with pkgs; [
+      git
+      git-filter-repo
+
+      writeScriptBin "git-dl" (builtins.readFile (self + /utils/git-dl.sh))
+    ];
+
+    programs.diff-so-fancy = {
+      enable = true;
+      enableGitIntegration = true;
+    };
+
+    programs.git = {
+      enable = true;
+      lfs.enable = true;
+    };
+
+    home-manager.users = mapAttrs (username: u: {
+      programs.git = {
+        enable = true;
+        lfs.enable = true;
+
+        settings = {
+          user = {
+            name = u.identity.username;
+            email = u.identity.email;
+          };
+
+          init.defaultBranch = cfg.defaultBranch;
+          push.autoSetupRemote = true;
+          pull.rebase = cfg.defaultPullRebase;
+
+          core.sshCommand = "ssh -i ~/.ssh/id_ed25519";
+
+          alias = {
+            br = "branch";
+            co = "checkout";
+            st = "status";
+            ls = "log --pretty=format:\"%C(yellow)%h%Cred%d\\\\ %Creset%s%Cblue\\\\ [%cn]\" --decorate";
+            ll = "log --pretty=format:\"%C(yellow)%h%Cred%d\\\\ %Creset%s%Cblue\\\\ [%cn]\" --decorate --numstat";
+            lg = "log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit";
+            cm = "commit -m";
+            ca = "commit -am";
+            dc = "diff --cached";
+            amend = "commit --amend -m";
+
+            # aliases for submodule
+            update = "submodule update --init --recursive";
+            foreach = "submodule foreach";
+          };
+        };
+
+
+        ignores = [
+          ".classpath"
+          ".env"
+          ".flattened-pom.xml"
+          ".gradle/"
+          ".idea/"
+          "*.iml"
+          "*.settings"
+          "*.tgz"
+          "tmux-*.log"
+          "bin/"
+          "build/"
+          "out/"
+          "result/"
+          "**/.DS_Store"
+        ];
+      };
+
+      programs.lazygit = {
+        enable = true;
+
+        settings = {
+          git = {
+
+            branchLogCmd = "git log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit {{branchName}} --";
+          };
+
+          gui = {
+            paging.pager = "diff-so-fancy";
+
+            expandFocusedSidePanel = true;
+            expandedSidePanelWeight = 3;
+
+            nerdFontsVersion = if (config.dro1dSystems.fonts.terminal.isNerdFont) then "3" else "";
+            showIcons = config.dro1dSystems.fonts.terminal.isNerdFont;
+            showFileIcons = config.dro1dSystems.fonts.terminal.isNerdFont;
+
+            theme = {
+              lightTheme = !config.nix-styles.isDark;
+
+              activeBorderColor = [ "'${colors.hex.color10}'" "bold" ];
+
+              inactiveBorderColor = [ "'${colors.hex.inactive-tab-background}'" ];
+
+              searchingActiveBorderColor = [ "${colors.hex.color6}" "bold" ];
+
+              optionsTextColor = [ "${colors.hex.color4}" ];
+
+              selectedLineBgColor = [ "${colors.hex.selection-background}" ];
+
+              inactiveViewSelectedLineBgColor = [ "bold" ];
+
+              cherryPickedCommitFgColor = [ "${colors.hex.background}" ];
+
+              cherryPickedCommitBgColor = [ "${colors.hex.color6}" ];
+
+              markedBaseCommitFgColor = [ "${colors.hex.background}" ];
+
+              markedBaseCommitBgColor = [ "${colors.hex.color3}" ];
+
+              unstagedChangesColor = [ "${colors.hex.color1}" ];
+
+              defaultFgColor = [ "${colors.hex.foreground}" ];
+            };
+          };
+        };
+      };
+    }) users;
+  };
+}

@@ -1,32 +1,5 @@
 { self, stateVersion, inputs, pkgs, lib, ... }:
-let
-  themePkg = inputs.wuthering-grub2-themes.grubThemes.${pkgs.stdenv.hostPlatform.system}.younuo."1080p";
-in
 {
-  boot.loader = {
-    # ensure disabled (may have to clean up oldfiles on fresh install)
-    systemd-boot.enable = false;
-
-    timeout = 10;
-    efi = {
-      canTouchEfiVariables = true;
-      efiSysMountPoint = "/boot";
-    };
-    grub = {
-      enable = true;
-      device = "nodev";
-      useOSProber = true;
-      efiSupport = true;
-      gfxmodeEfi = "1920x1080,auto";
-      gfxmodeBios = "1920x1080,auto";
-
-      default = 2;
-
-      theme = themePkg;
-      splashImage = "${themePkg}/background.jpg";
-    };
-  };
-
   networking.networkmanager.dispatcherScripts = [
     {
       source = pkgs.writeShellScript "network-notifier" (builtins.readFile (self + /utils/network-notifier));
@@ -56,7 +29,6 @@ in
 
   nixpkgs = {
     config = {
-      pulseaudio = true;
       allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
         "steam"
         "steam-unwrapped"
@@ -69,9 +41,6 @@ in
       # machine specific session vars here
       NIXOS_OZONE_WL = "1";
       PROTON_PASS_LINUX_KEYRING = "dbus";
-    };
-    variables = {
-      # machine specific vars here
     };
   };
 

@@ -1,0 +1,97 @@
+{ config, lib, pkgs, ... }:
+let
+  inherit (lib) mkIf types mkOption mkEnableOption optionals;
+  cfg = config.dro1dSystems.shells;
+in
+{
+  options.dro1dSystems.shells = {
+    enable = mkEnableOption "Enable default shell configurations.";
+
+    defaultShell = mkOption {
+      type = types.enum [ "bash" "zsh" "fish" ];
+      default = "bash";
+      description = "Set default shell for all users.";
+    };
+
+    historyControl = mkOption {
+      type = types.str;
+      default = "ignoreboth";
+      description = "Value for Bash HISTCONTROL variable (e.g., ignorespace, ignoredups, ignoreboth).";
+    };
+
+    historySize = mkOption {
+      type = types.int;
+      default = 10000;
+      description = "Number of history lines to retain.";
+    };
+  };
+
+  config = mkIf cfg.enable {
+
+    users.defaultUserShell = pkgs."${cfg.defaultShell}";
+
+    programs.bash = mkIf (cfg.defaultShell == "bash") {
+      enable = true;
+      completion.enable = true;
+
+      interactiveShellInit = ''
+        export HISTCONTROL="${cfg.historyControl}"
+        export HISTSIZE=${toString cfg.historySize}
+        export HISTFILESIZE=${toString (cfg.historySize * 2)}
+
+        bind '"\ee": edit-and-execute-command'
+
+        shopt -s histappend checkwinsize globstar cdspell cmdhist
+      '';
+    };
+
+    programs.zsh = mkIf (cfg.defaultShell == "zsh") {
+      enable = true;
+      enableCompletion = true;
+
+      setOptions = [
+        "HIST_REDUCE_BLANKS"
+        "HIST_EXPIRE_DUPS_FIRST"
+        "SHARE_HISTORY"
+        "AUTO_CD"
+        "EXTENDED_GLOB"
+      ] ++ optionals (cfg.historyControl == "ignoreboth" || cfg.historyControl == "ignoredups") [ "HIST_IGNORE_DUPS" ]
+        ++ optionals (cfg.historyControl == "ignoreboth" || cfg.historyControl == "ignorespace") [ "HIST_IGNORE_SPACE" ];
+
+      interactiveShellInit = ''
+        export HISTSIZE=${toString cfg.historySize}
+        export SAVEHIST=${toString (cfg.historySize * 2)}
+        export KEYTIMEOUT=1
+
+        autoload -Uz edit-command-line
+        zle -N edit-command-line
+        bindkey '\ee' edit-command-line
+      '';
+    };
+
+    programs.fish = mkIf (cfg.defaultShell == "fish") {
+      enable = true;
+      interactiveShellInit = ''
+        set -g fish_greeting ""
+        fish_vi_key_bindings
+
+        bind \ee edit_command_buffer
+      '';
+    };
+
+    environment = {
+      sessionVariables = {
+        BLOCKSIZE = "human";
+        LESS = "-R --mouse --wheel -F -X";
+      };
+
+      shellAliases = {
+        ".."    = "cd ..";
+        "..."   = "cd ../..";
+        "l"     = "ls -lah";
+        "la"    = "ls -A";
+        "ll"    = "ls -l";
+      };
+    };
+  };
+}
