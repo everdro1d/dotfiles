@@ -17,7 +17,6 @@
     spotify
     proton-vpn
     proton-pass
-    qutebrowser
     synology-drive-client
 
     # tui games ---
@@ -27,12 +26,6 @@
     kanagawa-gtk-theme
     kanagawa-icon-theme
     vimix-cursors
-
-    # system utities ---
-    mako
-    wlogout
-    anyrun
-    waybar
 
     # hyprland additions ---
     hyprpicker
@@ -51,7 +44,6 @@
     imagemagick
     grim
     slurp
-    xdg-desktop-portal-termfilechooser
 
     # not so background tools ---
     nwg-look

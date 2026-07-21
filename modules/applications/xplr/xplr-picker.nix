@@ -1,5 +1,11 @@
-{ pkgs, ... }:
+{ config, lib, pkgs, ... }:
 let
+  inherit (lib) mkIf mapAttrs;
+
+  cfg = config.dro1dSystems.applications.xplr;
+  users = config.dro1dSystems.users.users;
+
+  # TODO: Hard dependency on kitty - get a defaultTerminal option at some point
   xplr-picker = pkgs.writeShellScriptBin "xplr-picker" ''
     # Arguments from xdg-desktop-portal-termfilechooser
     MULTIPLE=$1
@@ -40,22 +46,32 @@ let
     # the portal might need the full path including the filename.
     # Most users prefer to just 'touch' the file in xplr or select the folder.
   '';
-in {
-  home.packages = [ xplr-picker ];
+in
+{
+  config = mkIf cfg.isDefaultFileChooser {
+    environment.systemPackages = with pkgs; [
+      xdg-desktop-portal-termfilechooser
+    ];
 
-  xdg.portal = {
-    # ensure enabled
-    enable = true;
+    home-manager.users = mapAttrs (username: u: {
+      home.packages = [ xplr-picker ];
 
-    extraPortals = [ pkgs.xdg-desktop-portal-termfilechooser ];
+      xdg.portal = {
+        # ensure enabled
+        enable = true;
 
-    config.common = {
-      "org.freedesktop.impl.portal.FileChooser" = [ "termfilechooser" ];
-    };
+        extraPortals = [ pkgs.xdg-desktop-portal-termfilechooser ];
+
+        config.common = {
+          "org.freedesktop.impl.portal.FileChooser" = [ "termfilechooser" ];
+        };
+      };
+
+      home.file.".config/xdg-desktop-portal-termfilechooser/config".text = ''
+        [filechooser]
+        cmd=${xplr-picker}/bin/xplr-picker
+      '';
+
+    }) users;
   };
-
-  home.file.".config/xdg-desktop-portal-termfilechooser/config".text = ''
-    [filechooser]
-    cmd=${xplr-picker}/bin/xplr-picker
-  '';
 }

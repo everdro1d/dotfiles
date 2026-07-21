@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ config, lib, pkgs, ... }:
 let
   inherit (lib) mkIf mkOption types mkEnableOption mapAttrs;
   inherit (config.nix-styles) colors;
@@ -38,6 +38,9 @@ in
   };
 
   config = mkIf cfg.enable {
+    environment.systemPackages = with pkgs; [
+      mako
+    ];
 
     home-manager.users = mapAttrs (username: u: {
       services.mako = {

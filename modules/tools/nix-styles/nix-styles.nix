@@ -1,4 +1,4 @@
-{ self, config, lib, pkgs, ... }:
+{ self, inputs, config, lib, pkgs, ... }:
 let
   inherit (lib) mkOption types mapAttrs;
   cfg = config.dro1dSystems.nix-styles;
@@ -46,6 +46,10 @@ in
   };
   config = {
     home-manager = {
+      sharedModules = [
+        inputs.nix-styles.homeModules.default
+      ];
+
       users = mapAttrs (username: u: {
         nix-styles = {
           enable = true;

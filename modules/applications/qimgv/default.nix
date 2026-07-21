@@ -1,0 +1,6 @@
+{ ... }:
+{
+  imports = [
+    ./qimgv.nix
+  ];
+}
