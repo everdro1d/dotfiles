@@ -54,7 +54,7 @@ in
             hash = "sha256-iomaBYc3Bj/JIGIGzjcKOyZXUmZedCPvDkC1cyyrhQo=";
           };
 
-        } // lib.optionalAttrs config.dro1dSystems.isWayland {
+        } // lib.optionalAttrs config.dro1dSystems.desktop.isWayland {
           wl-clipboard = pkgs.fetchFromGitHub {
             owner = "sayanarijit";
             repo = "wl-clipboard.xplr";
@@ -71,7 +71,7 @@ in
         };
 
         extraConfig = ''
-          ${lib.optionalString config.dro1dSystems.isWayland ''
+          ${lib.optionalString config.dro1dSystems.desktop.isWayland ''
             require("wl-clipboard").setup {
               copy_command = "wl-copy -t text/uri-list",
               paste_command = "wl-paste",

@@ -16,7 +16,6 @@
     sessionVariables = {
       # global session vars here
       PROJECTS = "$HOME/project";
-      NIX_DOTFILES = "$HOME/nix-dotfiles";
     };
   };
 }

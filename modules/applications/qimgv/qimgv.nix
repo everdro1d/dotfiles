@@ -13,6 +13,10 @@ in
       qimgv
     ];
 
+    xdg.mime.defaultApplications = {
+      "image/*" = "qimgv.desktop";
+    };
+
     home-manager.users = mapAttrs (username: u: {
       home.file = let
         inherit (config.nix-styles) colors;

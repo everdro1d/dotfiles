@@ -44,9 +44,5 @@
     };
   };
 
-  xdg.mime.defaultApplications = {
-    "image/*" = "qimgv.desktop";
-  };
-
   system.stateVersion = stateVersion;
 }

@@ -22,20 +22,19 @@ in
 
     home-manager.users = mapAttrs (username: u: {
       home = {
-         # direct link for local bookmarks - live update to dotfiles
+        # direct link for local bookmarks - live update to dotfiles
         activation.linkFiles = lib.hm.dag.entryAfter ["writeBoundary"] ''
-            # ensure dirs exsist before attempting ln
-            run mkdir -p $HOME/.config/qutebrowser/bookmarks/
+          # ensure dirs exsist before attempting ln
+          run mkdir -p $HOME/.config/qutebrowser/bookmarks/
 
-            run ln -sf $VERBOSE_ARG \
-                $FLAKE/modules/applications/qutebrowser/bookmarks/urls \
-                $HOME/.config/qutebrowser/bookmarks/urls
+          run ln -sf $VERBOSE_ARG \
+              $FLAKE/modules/applications/qutebrowser/bookmarks/urls \
+              $HOME/.config/qutebrowser/bookmarks/urls
 
-            run ln -sf $VERBOSE_ARG \
-                $FLAKE/modules/applications/qutebrowser/quickmarks \
-                $HOME/.config/qutebrowser/quickmarks
-          '';
-        };
+          run ln -sf $VERBOSE_ARG \
+              $FLAKE/modules/applications/qutebrowser/quickmarks \
+              $HOME/.config/qutebrowser/quickmarks
+        '';
 
         file = {
           ".config/qutebrowser/userscripts/qute-proton-pass" = {

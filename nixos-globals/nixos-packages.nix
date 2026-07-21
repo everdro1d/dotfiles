@@ -5,7 +5,7 @@
     jq
 
     # advanced utils & tools ---
-    libsecret
+    libsecret #gnome keyring
 
     # gui tools ---
     jetbrains.idea
@@ -13,7 +13,6 @@
     # tui tools ---
     clipse #clipboard manager
     bluetui #bluetooth
-    xplr #file explorer
 
     # background tools ---
     libnotify

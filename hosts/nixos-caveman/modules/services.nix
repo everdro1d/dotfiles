@@ -26,10 +26,5 @@
         STOP_CHARGE_THRESH_BAT0 = 90;  # 90 and above it stops charging
       };
     };
-
-    # set host specific options
-    tailscale = {
-      useRoutingFeatures = "client";
-    };
   };
 }

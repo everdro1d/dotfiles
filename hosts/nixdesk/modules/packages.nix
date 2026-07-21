@@ -12,19 +12,13 @@
     wiremix # requires pipewire
 
     # gui tools ---
-    qimgv # img
     vlc # video
     spotify
     proton-vpn
     proton-pass
     synology-drive-client
 
-    # tui games ---
-    vitetris
-
     # theme stuff ---
-    kanagawa-gtk-theme
-    kanagawa-icon-theme
     vimix-cursors
 
     # hyprland additions ---

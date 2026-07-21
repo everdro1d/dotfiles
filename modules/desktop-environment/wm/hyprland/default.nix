@@ -1,6 +1,6 @@
 {
   imports = [
-    ./hypr.nix
+    ./hyprland.nix
 
     ./hyprdynamicmonitors.nix
     ./hyprlock.nix
@@ -8,4 +8,6 @@
     ./hyprsunset.nix
     ./hyprpaper.nix
   ];
+
+  options.dro1dSystems.desktop.wm = {};
 }

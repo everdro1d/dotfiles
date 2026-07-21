@@ -6,7 +6,7 @@ let
 in
 {
   options.dro1dSystems.home.setup = {
-    enable = mkEnableOption "Enable default home setup.";
+    enable = mkEnableOption "Enable default home directory setup.";
 
     useStandardNames = mkOption {
       type = types.bool;

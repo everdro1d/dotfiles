@@ -1,6 +1,14 @@
-{ ... }:
+{ pkgs, ... }:
 {
   dro1dSystems = {
+
+    desktop.setup = {
+      pointerCursor = {
+        package = pkgs.vimix-cursors;
+        name = "Vimix-cursors";
+        size = 20;
+      };
+    };
 
     users.users.everdro1d = {
       identity.email = "everdro1d-github@pm.me";
