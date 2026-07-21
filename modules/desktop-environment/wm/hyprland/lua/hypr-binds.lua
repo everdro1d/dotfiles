@@ -1,6 +1,6 @@
 local vars = require("vars")
-local light_arg = vars.light_arg
-local host_name = vars.host_name
+local pointerCursor = vars.pointerCursor
+local useStandardNames = vars.useStandardNames
 
 local mod = "SUPER"
 
@@ -12,6 +12,7 @@ hl.bind(mod .. " + M", hl.dsp.exit())
 hl.bind(mod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 hl.bind(mod .. " + O", hl.dsp.window.set_prop({ prop = "opaque", value = "toggle" }))
+hl.bind(mod .. " + J", hl.dsp.layout("togglesplit"))
 -- --------------------------------
 
 -- General Utils ------------------
@@ -19,32 +20,22 @@ hl.bind(mod .. " + SHIFT + P", hl.dsp.exec_cmd("hyprpicker -a"))
 -- --------------------------------
 
 -- Screenshot Utils ---------------
+local path = useStandardNames and "Pictures" or "media/images"
 -- Region
-hl.bind("PRINT",                    hl.dsp.exec_cmd("if area=$(XCURSOR_THEME=Vimix-cursors XCURSOR_SIZE=24 slurp -d -b 00000066); then grim -g \"$area\" - | tee >(wl-copy) > ~/media/images/screenshots/sc-region-$(date +%F_%T).png && notify-send 'Screenshot Taken - Region' 'Saved to clipboard and screenshots directory.'; fi"))
+local region = string.format("if area=$(XCURSOR_THEME=%s XCURSOR_SIZE=%d slurp -d -b 00000066); then grim -g \"$area\" - | tee >(wl-copy) > ~/%s/screenshots/sc-region-$(date +%F_%T).png && notify-send 'Screenshot Taken - Region' 'Saved to clipboard and screenshots directory.'; fi", pointerCursor.name, pointerCursor.size, path)
+hl.bind("PRINT", hl.dsp.exec_cmd(region))
 -- Focused Window
-hl.bind("SHIFT + PRINT",            hl.dsp.exec_cmd("grim -g \"$(hyprctl activewindow -j | jq -r '\"\\(.at[0]),\\(.at[1]) \\(.size[0])x\\(.size[1])\"')\" - | wl-copy && wl-paste > ~/media/images/screenshots/sc-window-$(date +%F_%T).png && notify-send 'Screenshot Taken - Focused Window' 'Saved to clipboard and screenshots directory.'"))
+local focused_win = string.format("grim -g \"$(hyprctl activewindow -j | jq -r '\"\\(.at[0]),\\(.at[1]) \\(.size[0])x\\(.size[1])\"')\" - | wl-copy && wl-paste > ~/%s/screenshots/sc-window-$(date +%F_%T).png && notify-send 'Screenshot Taken - Focused Window' 'Saved to clipboard and screenshots directory.'", path)
+hl.bind("SHIFT + PRINT", hl.dsp.exec_cmd(focused_win))
 -- Focused Display
-hl.bind(mod .. " + PRINT",          hl.dsp.exec_cmd("grim -o \"$(hyprctl monitors -j | jq -r '.[] | select(.focused) | .name')\" - | wl-copy && wl-paste > ~/media/images/screenshots/sc-display-$(date +%F_%T).png && notify-send 'Screenshot Taken - Focused Display' 'Saved to clipboard and screenshots directory.'"))
+local focused_display = string.format("grim -o \"$(hyprctl monitors -j | jq -r '.[] | select(.focused) | .name')\" - | wl-copy && wl-paste > ~/%s/screenshots/sc-display-$(date +%F_%T).png && notify-send 'Screenshot Taken - Focused Display' 'Saved to clipboard and screenshots directory.'", path)
+hl.bind(mod .. " + PRINT", hl.dsp.exec_cmd(focused_display))
 -- All Displays
-hl.bind(mod .. " + SHIFT + PRINT",  hl.dsp.exec_cmd("grim - | wl-copy && wl-paste > ~/media/images/screenshots/sc-all-$(date +%F_%T).png && notify-send 'Screenshot Taken - All Displays' 'Saved to clipboard and screenshots directory.'"))
+local all_displays = string.format("grim - | wl-copy && wl-paste > ~/%s/screenshots/sc-all-$(date +%F_%T).png && notify-send 'Screenshot Taken - All Displays' 'Saved to clipboard and screenshots directory.'", path)
+hl.bind(mod .. " + SHIFT + PRINT", hl.dsp.exec_cmd(all_displays))
 -- --------------------------------
 
--- Apps ---------------------------
-hl.bind(mod .. " + R", hl.dsp.exec_cmd("anyrun"))
-hl.bind(mod .. " + W", hl.dsp.exec_cmd("pgrep 'waybar' && pkill 'waybar' || waybar"))
-hl.bind(mod .. " + P", hl.dsp.exec_cmd("wlogout-wrapper"))
-hl.bind(mod .. " + J", hl.dsp.layout("togglesplit"))
-hl.bind(mod .. " + B", hl.dsp.exec_cmd("qutebrowser"))
--- clip history tui
-hl.bind(mod .. " + SHIFT + V", hl.dsp.exec_cmd("kitty --class clipse -e 'clipse'"))
--- notification history tui
-hl.bind(mod .. " + SHIFT + N", hl.dsp.exec_cmd("pgrep '^(notify-history)$' && pkill '^(notify-history)$' || kitty --class 'notify-history' -e notify-history"))
--- --------------------------------
-
--- Wallpaper Mgmt -----------------
-hl.bind(mod .. " + PERIOD",         hl.dsp.exec_cmd(string.format("hyprpaper-randomizer %s --fit-mode cover --multi --use-vertical",light_arg)))
-hl.bind(mod .. " + SHIFT + PERIOD", hl.dsp.exec_cmd("hyprpaper-randomizer --back"))
--- --------------------------------
+-- Apps & WP mgmt moved to hyprland.nix as extraConfig
 
 -- Window Mgmt --------------------
 hl.bind(mod .. " + LEFT",  hl.dsp.focus({ direction = "left"  }))

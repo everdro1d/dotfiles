@@ -20,5 +20,7 @@
       default = false;
       description = "Whether the current system's desktop is running under XServer (X11)";
     };
+
+    wallpapers = {};
   };
 }

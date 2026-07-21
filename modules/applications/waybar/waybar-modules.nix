@@ -1,7 +1,11 @@
-{ pkgs, ... }:
+{ self, config, lib, pkgs, ... }:
 
 # https://www.nerdfonts.com/cheat-sheet
 # symbol lookup
+let
+  darkFileContent = lib.strings.trim (builtins.readFile (self + ./.is-dark));
+  light-arg = if (config.dro1dSystems.desktop.wallpapers.allowAll) then "" else if (darkFileContent == "light") then "--light" else "--dark";
+in
 {
   "custom/left-arrow" = {
     format = "";
@@ -30,7 +34,7 @@
   "custom/hyprpaper-randomizer-cycle" = {
     format = "";
     tooltip = false;
-    on-click = "hyprpaper-randomizer --cache-cycle --fit-mode cover --multi --use-vertical --$(cat $NIX_DOTFILES/home-manager/nix-styles/is-dark)";
+    on-click = "hyprpaper-randomizer --cache-cycle --fit-mode cover --multi --use-vertical ${light-arg}";
     on-click-right = '' notify-send 'Active Cache' $(hyprpaper-randomizer --cache-list | grep "*" | cut -d " " -f2) '';
   };
 
@@ -40,7 +44,7 @@
     return-type = "json";
     exec = let
       script = pkgs.writeShellScript "theme-status" ''
-      STATE=$(cat $NIX_DOTFILES/home-manager/nix-styles/is-dark)
+      STATE=$(cat $FLAKE/.is-dark)
       if [ "$STATE" = "dark" ]; then
         echo '{"alt": "dark", "class": "dark-mode"}'
       else
@@ -50,7 +54,7 @@
     in "${script}";
 
     on-click = "setsid kitty --class floatingSmall -e theme-switch";
-    on-click-right = "notify-send 'Active Theme:' $(cat $NIX_DOTFILES/home-manager/nix-styles/is-dark)";
+    on-click-right = "notify-send 'Active Theme:' $(cat $FLAKE/.is-dark)";
 
     format-icons = {
       dark = "";  # Icon for dark mode bak:󰖔

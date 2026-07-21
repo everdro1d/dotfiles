@@ -1,6 +1,6 @@
 { self, hostName, config, lib, pkgs, ... }:
 let
-  inherit (lib) mkIf mkOption mkEnableOption mapAttrs types;
+  inherit (lib) mkIf mkEnableOption mapAttrs;
   inherit (config.nix-styles) colors;
 
   cfg = config.dro1dSystems.desktop.wm.hyprland;
@@ -13,10 +13,60 @@ in
   options.dro1dSystems.desktop.wm.hyprland = {
     enable = mkEnableOption "Enable and setup the hyprland window manager.";
 
+    uwsm = {
+      enable = mkEnableOption "Enable UWSM.";
+      autoStart = mkEnableOption "Autostart hyprland with UWSM.";
+    };
   };
 
   config = mkIf cfg.enable {
-    environment.systemPackages = [ ];
+
+    dro1dSystems.isWayland = true;
+
+    environment = {
+      systemPackages = [
+        pkgs.grim
+        pkgs.slurp
+
+        pkgs.pipewire
+        pkgs.wireplumber
+        pkgs.playerctl
+
+        pkgs.nwg-look
+
+        pkgs.hyprpicker
+        pkgs.hyprpolkitagent
+      ]
+      ++ lib.optional cfg.uwsm.enable pkgs.uwsm
+      ;
+
+      shellInit = mkIf cfg.uwsm.enable ''
+        # add tmux check to stop attempting opening compositor on tmux launch
+        if [ -z "$TMUX" ] && uwsm check may-start; then
+          exec uwsm start hyprland.desktop
+        fi
+      '';
+    };
+
+    programs = {
+      hyprland.enable = true;
+
+      uwsm = mkIf cfg.uwsm.enable {
+        enable = true;
+        waylandCompositors = let
+          cmd = "${lib.optionalString config.dro1dSystems.tools.hyprdynamicmonitors.enable "${pkgs.hyprdynamicmonitors}/bin/hyprdynamicmonitors prepare; "}/run/current-system/sw/bin/start-hyprland";
+        in {
+          hyprland = {
+            prettyName = "Hyprland";
+            comment = "Hyprland compositor managed by UWSM";
+            binPath = cmd;
+          };
+        };
+      };
+
+      dconf.enable = mkIf cfg.uwsm.enable true;
+
+    };
 
     home-manager.users = mapAttrs (username: u: {
       wayland.windowManager.hyprland = {
@@ -115,14 +165,50 @@ in
             local M = {}
             M.light_arg = "${light-arg}"
             M.host_name = "${hostName}"
+            M.pointerCursor = {
+              name = ${config.dro1dSystems.desktop.setup.pointerCursor.name},
+              size = ${config.dro1dSystems.desktop.setup.pointerCursor.size}
+            }
+            M.useStandardNames = ${config.dro1dSystems.home.setup.useStandardNames}
             return M
           '';
 
           "bindings" = {
-            content = (builtins.readFile ./lua/hypr-binds.lua);
+            content = (builtins.readFile ./lua/hypr-binds.lua) ++ ''
+
+              -- Apps ---------------------------
+              ${lib.optionalString config.dro1dSystems.applications.anyrun.enable
+                ''hl.bind(mod .. " + R", hl.dsp.exec_cmd("anyrun"))''
+              }
+              ${lib.optionalString config.dro1dSystems.applications.waybar.enable
+                ''hl.bind(mod .. " + W", hl.dsp.exec_cmd("pgrep 'waybar' && pkill 'waybar' || waybar"))''
+              }
+              ${lib.optionalString config.dro1dSystems.tools.wlogout.enable
+                ''hl.bind(mod .. " + P", hl.dsp.exec_cmd("wlogout-wrapper"))''
+              }
+              ${lib.optionalString config.dro1dSystems.applications.qutebrowser.enable
+                ''hl.bind(mod .. " + B", hl.dsp.exec_cmd("qutebrowser"))''
+              }
+              ${lib.optionalString config.dro1dSystems.tools.clipse.enable
+                ''hl.bind(mod .. " + SHIFT + V", hl.dsp.exec_cmd("kitty --class clipse -e 'clipse'"))''
+              }
+              ${lib.optionalString config.dro1dSystems.applications.notify-history-tui.enable
+                ''hl.bind(mod .. " + SHIFT + N", hl.dsp.exec_cmd("pgrep '^(notify-history)$' && pkill '^(notify-history)$' || kitty --class 'notify-history' -e notify-history"))''
+              }
+              -- --------------------------------
+
+              -- Wallpaper Mgmt -----------------
+              ${lib.optionalString config.dro1dSystems.services.hyprpaper.randomizer.enable ''
+                hl.bind(mod .. " + PERIOD",         hl.dsp.exec_cmd("hyprpaper-randomizer --fit-mode cover --multi --use-vertical ${light-arg}"))
+                hl.bind(mod .. " + SHIFT + PERIOD", hl.dsp.exec_cmd("hyprpaper-randomizer --back"))
+              ''}
+              -- --------------------------------
+            '';
             autoLoad = true;
           };
 
+          # rules remain unaffected whether the match conditions exist or not
+          # so just add whatever and dont care about conditionals like above
           "rules" = {
             content = (builtins.readFile ./lua/hypr-rules.lua);
             autoLoad = true;
@@ -136,19 +222,60 @@ in
           "startup" = {
             content = ''
               hl.on("hyprland.start", function()
+
                   ${lib.optionalString config.dro1dSystems.services.gnome-keyring.enable
                     ''hl.exec_cmd("echo -n $(cat ~/.keyring-pass) | gnome-keyring-daemon --replace --unlock --components=secrets")''
                   }
-                  hl.exec_cmd("sleep 0.2 && hyprctl setcursor Vimix-cursors 20")
-                  hl.exec_cmd("clipse -listen")
-                  hl.exec_cmd("anyrun daemon")
-                  hl.exec_cmd("hyprdynamicmonitors run")
-                  hl.exec_cmd("until systemctl --user is-active --quiet hyprpaper; do sleep 0.1; done && ${pkgs.hyprlock}/bin/hyprlock")
-                  hl.exec_cmd("pgrep 'waybar' || waybar")
+
+                  ${lib.optionalString config.dro1dSystems.desktop.setup.pointerCursor.enable
+                    ''hl.exec_cmd("sleep 0.2 && hyprctl setcursor ${config.dro1dSystems.desktop.setup.pointerCursor.name} ${config.dro1dSystems.desktop.setup.pointerCursor.size}")''
+                  }
+
+                  ${lib.optionalString config.dro1dSystems.tools.clipse.enable
+                    ''hl.exec_cmd("clipse -listen")''
+                  }
+
+                  ${lib.optionalString config.dro1dSystems.applications.anyrun.enable
+                    ''hl.exec_cmd("anyrun daemon")''
+                  }
+
+                  ${lib.optionalString config.dro1dSystems.tools.hyprdynamicmonitors.enable
+                    ''hl.exec_cmd("hyprdynamicmonitors run")''
+                  }
+
+                  ${lib.optionalString (config.dro1dSystems.services.hyprpaper.enable && !config.dro1dSystems.tools.hyprlock.enable)
+                    ''hl.exec_cmd("${pkgs.hyprpaper}/bin/hyprpaper")''
+                  }
+
+                  ${lib.optionalString (config.dro1dSystems.services.hyprpaper.enable && config.dro1dSystems.tools.hyprlock.enable)
+                    ''hl.exec_cmd("until systemctl --user is-active --quiet hyprpaper; do sleep 0.1; done sleep 0.1; ${pkgs.hyprlock}/bin/hyprlock")''
+                  }
+
+                  ${lib.optionalString (config.dro1dSystems.services.hyprpaper.randomizer.enable && config.dro1dSystems.tools.hyprlock.enable)
+                    ''hl.exec_cmd("until systemctl --user is-active --quiet hyprpaper; do sleep 0.1; done && hyprpaper-randomizer ${light-arg} --multi --use-vertical --fit-mode cover; sleep 0.1; ${pkgs.hyprlock}/bin/hyprlock")''
+                  }
+
+                  ${lib.optionalString (!config.dro1dSystems.services.hyprpaper.enable && config.dro1dSystems.tools.hyprlock.enable)
+                    ''hl.exec_cmd("${pkgs.hyprlock}/bin/hyprlock")''
+                  }
+
+                  ${lib.optionalString config.dro1dSystems.applications.waybar.enable
+                    ''hl.exec_cmd("pgrep 'waybar' || waybar")''
+                  }
+
                   hl.exec_cmd("systemctl --user start hyprpolkitagent")
-                  hl.exec_cmd("tailscale systray")
-              --    hl.exec_cmd("protonvpn-app --start-minimized")
-                  hl.exec_cmd("QT_STYLE_OVERRIDE=Fusion QT_QPA_PLATFORM=xcb synology-drive autostart")
+
+                  ${lib.optionalString config.dro1dSystems.services.tailscale.enable
+                    ''hl.exec_cmd("tailscale systray")''
+                  }
+
+                  ${lib.optionalString (config.dro1dSystems.services.protonvpn.gui.enable && config.dro1dSystems.services.protonvpn.gui.autoStart)
+                    ''hl.exec_cmd("protonvpn-app --start-minimized")''
+                  }
+
+                  ${lib.optionalString config.dro1dSystems.applications.synology-drive.enable
+                    ''hl.exec_cmd("QT_STYLE_OVERRIDE=Fusion QT_QPA_PLATFORM=xcb synology-drive autostart")''
+                  }
               end)
             '';
             autoLoad = true;
@@ -157,7 +284,9 @@ in
         };
 
         extraConfig = ''
-          require("monitors")
+          ${lib.optionalString config.dro1dSystems.tools.hyprdynamicmonitors.enable
+            ''require("monitors")''
+          }
         '';
 
       };

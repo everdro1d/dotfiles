@@ -2,15 +2,23 @@
 let
   inherit (lib) optional mkEnableOption;
   cfg = config.dro1dSystems.packages;
+  con = config.dro1dSystems;
 in
 {
   options.dro1dSystems.packages = {
     htop.enable = mkEnableOption "Enable htop.";
+    wiremix.enable = mkEnableOption "Enable wiremix.";
+    vlc.enable = mkEnableOption "Enable vlc.";
   };
 
   config = {
     environment.systemPackages = builtins.concatLists [
       (optional cfg.htop.enable pkgs.htop)
+      (optional cfg.wiremix.enable pkgs.wiremix)
+      (optional cfg.vlc.enable pkgs.vlc)
+
+      (optional con.isWayland pkgs.wl-clipboard)
+      (optional con.isXServer pkgs.xclip)
     ];
   };
 }

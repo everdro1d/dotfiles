@@ -68,6 +68,7 @@ in
       exfat      # SD cards and LFS
       ntfs3g     # Fix dirty windows drives
       dosfstools # FAT32 (EFI & USBs)
+      cifs-utils # SMB/CIFS Net Shares
     ] ++ optionals (cfg.tui.enable) [ bashmount ];
 
     services.tlp.settings = mkIf cfg.powerManagement {

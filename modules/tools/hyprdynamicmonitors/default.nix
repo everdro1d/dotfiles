@@ -1,0 +1,6 @@
+{ ... }:
+{
+  imports = [
+    ./hyprdynamicmonitors.nix
+  ];
+}

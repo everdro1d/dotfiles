@@ -1,4 +1,4 @@
-{ ... }:
+{ config, lib, ... }:
 {
   programs.waybar.settings.main = {
     modules-left = [
@@ -36,10 +36,10 @@
         click-to-reveal = true;
         start-expanded = true;
       };
-      modules = [
+      modules = builtins.filter (s: s != "") [
         "custom/right-arrow"
         "custom/theme-switch"
-        "custom/hyprpaper-randomizer-cycle"
+        (lib.optionalString config.dro1dSystems.services.hyprpaper.randomizer.enable "custom/hyprpaper-randomizer-cycle")
         "keyboard-state"
         "backlight"
       ];

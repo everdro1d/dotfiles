@@ -1,6 +1,7 @@
 { ... }:
 {
   imports = [
+    ./hyprdynamicmonitors
     ./nix-styles
     ./terminal-emulators
 
@@ -9,6 +10,7 @@
     ./btop.nix
     ./fzf.nix
     ./git.nix
+    ./hyprlock.nix
     ./packages.nix
     ./tmux.nix
     ./wlogout/wlogout.nix
