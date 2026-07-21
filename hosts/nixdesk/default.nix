@@ -13,6 +13,7 @@
     users.users.everdro1d = {
       identity.email = "everdro1d-github@pm.me";
       trusted = true;
+      extraGroups = [ "render" "input" "audio" "video" ];
     };
 
     bootloader.grub.enable = true;
@@ -20,6 +21,7 @@
     # replace these with profiles later (mostly)
     applications = {
       neovim.enable = true;
+      waybar.enable = true;
     };
 
     tools = {
@@ -50,5 +52,27 @@
 
   };
 
+# --- PKGS ---
+  environment.systemPackages = with pkgs; [
+    jq
+
+    prismlauncher # mc launcher
+
+    yt-dlp
+
+    spotify
+    proton-vpn
+    synology-drive-client
+  ];
+
+# --- MISC ---
+  time.timeZone = "America/Edmonton";
+
+  i18n.defaultLocale = "en_CA.UTF-8";
+
   system.stateVersion = "26.05";
+
+  imports = [
+    ./waybar-settings.nix
+  ];
 }

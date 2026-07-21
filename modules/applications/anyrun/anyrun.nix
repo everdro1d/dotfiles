@@ -126,7 +126,7 @@ in
                   depth: 1,
                 ),
                 (
-                  path: "$NIX_DOTFILES",
+                  path: "$FLAKE",
                   depth: 0,
                 ),
               ],

@@ -21,7 +21,10 @@ in
 
   config = mkIf cfg.enable {
 
-    dro1dSystems.isWayland = true;
+    dro1dSystems = {
+      isWayland = true;
+      services.gnome-keyring.enable = true;
+    };
 
     environment = {
       systemPackages = [
@@ -301,6 +304,8 @@ in
           "org.freedesktop.impl.portal.Screenshot" = [ "hyprland" ];
           "org.freedesktop.impl.portal.ScreenCast" = [ "hyprland" ];
         };
+
+        configFile."uwsm/env".source = mkIf cfg.uwsm.enable "${config.home.sessionVariablesPackage}/etc/profile.d/hm-session-vars.sh";
       };
     }) users;
   };

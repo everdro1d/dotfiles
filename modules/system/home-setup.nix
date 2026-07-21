@@ -15,7 +15,22 @@ in
     };
   };
 
-  config = mkIf cfg.enable {
+  config = let
+      downloadsDir = if cfg.useStandardNames then "$HOME/Downloads" else "$HOME/download";
+      documentsDir = if cfg.useStandardNames then "$HOME/Documents" else "$HOME/docs";
+      picturesDir  = if cfg.useStandardNames then "$HOME/Pictures"  else "$HOME/media/images";
+      musicDir     = if cfg.useStandardNames then "$HOME/Music"     else "$HOME/media/music";
+      videosDir    = if cfg.useStandardNames then "$HOME/Videos"    else "$HOME/media/videos";
+
+      projectsDir  = if cfg.useStandardNames then "$HOME/Projects"  else "$HOME/project";
+      gamesDir     = if cfg.useStandardNames then "$HOME/Games"     else "$HOME/games";
+      cloudDir     = if cfg.useStandardNames then "$HOME/Cloud"     else "$HOME/Cloud";
+    in mkIf cfg.enable {
+
+    environment.sessionVariables = {
+        PROJECTS = "${projectsDir}";
+    };
+
     home-manager.users = mapAttrs (username: u: {
       home = {
         # link files (in store)
@@ -24,17 +39,7 @@ in
         };
 
         # create/link files & directories
-        activation = let
-          downloadsDir = if cfg.useStandardNames then "$HOME/Downloads" else "$HOME/download";
-          documentsDir = if cfg.useStandardNames then "$HOME/Documents" else "$HOME/docs";
-          picturesDir  = if cfg.useStandardNames then "$HOME/Pictures"  else "$HOME/media/images";
-          musicDir     = if cfg.useStandardNames then "$HOME/Music"     else "$HOME/media/music";
-          videosDir    = if cfg.useStandardNames then "$HOME/Videos"    else "$HOME/media/videos";
-
-          projectsDir  = if cfg.useStandardNames then "$HOME/Projects"  else "$HOME/project";
-          gamesDir     = if cfg.useStandardNames then "$HOME/Games"     else "$HOME/games";
-          cloudDir     = if cfg.useStandardNames then "$HOME/Cloud"     else "$HOME/Cloud";
-        in {
+        activation = {
           createDirectories = lib.hm.dag.entryAfter ["writeBoundary"] ''
             dirs=(
               "${cloudDir}"

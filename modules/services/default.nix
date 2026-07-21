@@ -1,5 +1,6 @@
 {
   imports = [
+    ./gnome-keyring.nix
     ./hypridle.nix
     ./hyprpaper.nix
     ./hyprsunset.nix

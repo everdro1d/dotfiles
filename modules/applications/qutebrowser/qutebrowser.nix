@@ -516,13 +516,30 @@ in
             config.set("downloads.location.directory", "~\Downloads")
             config.set("editor.command", [ "nvim-qt", "{file}" ])
         else:
-            config.set("downloads.location.directory", "$HOME/download")
-            config.set("editor.command", [ "kitty", "--class", "floatingMedium", "-e", "nvim", "-f", "{file}" ])
+            ${lib.optionalString (!config.dro1dSystems.home.setup.useStandardNames) ''
+              config.set("downloads.location.directory", "$HOME/download")
+            '' }
+            ${lib.optionalString config.dro1dSystems.home.setup.useStandardNames ''
+              config.set("downloads.location.directory", "$HOME/Downloads")
+            '' }
 
-            config.set("fileselect.handler", "external")
-            config.set("fileselect.folder.command", [ "xplr-picker", "0", "1", "1", "/home/${config.home.username}/download", "{}" ])
-            config.set("fileselect.multiple_files.command", [ "xplr-picker", "1", "0", "1", "/home/${config.home.username}/download", "{}" ])
-            config.set("fileselect.single_file.command", [ "xplr-picker", "0", "0", "1", "/home/${config.home.username}/download", "{}" ])
+            ${lib.optionalString config.dro1dSystems.applications.neovim.enable
+              ''config.set("editor.command", [ "kitty", "--class", "floatingMedium", "-e", "nvim", "-f", "{file}" ])''
+            }
+
+            ${lib.optionalString (config.dro1dSystems.applications.xplr.enable && config.dro1dSystems.applications.xplr.isDefaultFileChooser)''
+              config.set("fileselect.handler", "external")
+              ${lib.optionalString (!config.dro1dSystems.home.setup.useStandardNames) ''
+                config.set("fileselect.folder.command", [ "xplr-picker", "0", "1", "1", "/home/${u.name}/download", "{}" ])
+                config.set("fileselect.multiple_files.command", [ "xplr-picker", "1", "0", "1", "/home/${u.name}/download", "{}" ])
+                config.set("fileselect.single_file.command", [ "xplr-picker", "0", "0", "1", "/home/${u.name}/download", "{}" ])
+              '' }
+              ${lib.optionalString config.dro1dSystems.home.setup.useStandardNames ''
+                config.set("fileselect.folder.command", [ "xplr-picker", "0", "1", "1", "/home/${u.name}/Downloads", "{}" ])
+                config.set("fileselect.multiple_files.command", [ "xplr-picker", "1", "0", "1", "/home/${u.name}/Downloads", "{}" ])
+                config.set("fileselect.single_file.command", [ "xplr-picker", "0", "0", "1", "/home/${u.name}/Downloads", "{}" ])
+              '' }
+            '' }
         '';
       };
 

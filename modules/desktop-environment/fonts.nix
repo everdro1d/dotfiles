@@ -1,0 +1,79 @@
+{ config, lib, pkgs, ... }:
+let
+  inherit (lib) mkOption mapAttrs types;
+
+  cfg = config.dro1dSystems.fonts;
+  users = config.dro1dSystems.users.users;
+in
+{
+  options.dro1dSystems.fonts = {
+    default = {
+      package = mkOption {
+        type = types.package;
+        default = pkgs.nerd-fonts.jetbrains-mono;
+        description = "Font package (fonts.packages)";
+      };
+
+      size = mkOption {
+        type = types.int;
+        default = 12;
+        description = "Font size.";
+      };
+
+      name = mkOption {
+        type = types.str;
+        default = "JetBrains Mono Nerd Font";
+        description = "Font name in package";
+      };
+    };
+
+    terminal = {
+      package = mkOption {
+        type = types.package;
+        default = cfg.default.package;
+        description = "Font package (fonts.packages)";
+      };
+
+      size = mkOption {
+        type = types.int;
+        default = cfg.default.size;
+        description = "Font size.";
+      };
+
+      name = mkOption {
+        type = types.str;
+        default = cfg.default.name;
+        description = "Font name in package";
+      };
+
+      isNerdFont = mkOption {
+        type = types.bool;
+        default = lib.hasPrefix "nerd-fonts-" (cfg.terminal.package.pname or "");
+      };
+    };
+
+    extraFontPackages = mkOption {
+      type = types.listOf types.package;
+      default = [];
+      description = "A list of extra fonts.packages to install.";
+    };
+  };
+
+  config = {
+    fonts = {
+      fontconfig.enable = true;
+
+      enableDefaultPackages = true;
+
+      packages = lib.unique ([
+        cfg.default.package
+        cfg.terminal.package
+      ]
+      ++ cfg.extraFontPackages
+      );
+    };
+
+    home-manager.users = mapAttrs (username: u: {
+    }) users;
+  };
+}

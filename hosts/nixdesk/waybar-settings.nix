@@ -1,6 +1,6 @@
 { config, lib, ... }:
 {
-  programs.waybar.settings.main = {
+  dro1dSystems.applications.waybar.barLayout = {
     modules-left = [
       "ext/workspaces"
       "custom/divider"

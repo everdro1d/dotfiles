@@ -67,7 +67,7 @@ in
                 text = ''cmd[update:1000] echo "$(date +'%H:%M:%S')"'';
 
                 font_size = 115;
-                font_family = "JetBrains Mono Nerd Font";
+                font_family = config.dro1dSystems.fonts.default.name;
 
                 shadow_passes = shadow_passes;
                 shadow_color = shadow_color;
@@ -83,7 +83,7 @@ in
                 text = ''cmd[update:1000] echo "- $(date +'%A, %B %d') -" '';
 
                 font_size = 18;
-                font_family = "JetBrains Mono Nerd Font";
+                font_family = config.dro1dSystems.fonts.default.name;
 
                 shadow_passes = shadow_passes;
                 shadow_color = shadow_color;
@@ -99,7 +99,7 @@ in
                 text = "  $USER";
 
                 font_size = 16;
-                font_family = "JetBrains Mono Nerd Font";
+                font_family = config.dro1dSystems.fonts.default.name;
 
                 color = "rgba(${colors.inner.rgb.foreground},0.8)";
 
@@ -120,7 +120,7 @@ in
                 hide_input = false;
                 fade_on_empty = false;
 
-                font_family = "JetBrains Mono Nerd Font";
+                font_family = config.dro1dSystems.fonts.default.name;
 
                 font_color = colors.rgb.foreground;
                 outer_color = "rgba(${colors.inner.rgb.color5},0.8) rgba(${colors.inner.rgb.color5},0.4) 45deg";

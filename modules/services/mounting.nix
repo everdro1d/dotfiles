@@ -2,6 +2,11 @@
 let
   inherit (lib) mkIf mkOption types mkEnableOption optionals;
   cfg = config.dro1dSystems.services.mounting;
+
+  # wrapper for window rules and such
+  run-bashmount = pkgs.writeShellScriptBin "run-bashmount" ''
+    pgrep -x "bashmount" > /dev/null || kitty --class bashmount bashmount
+  '';
 in
 {
   options.dro1dSystems.services.mounting = mkOption {
@@ -69,16 +74,20 @@ in
       ntfs3g     # Fix dirty windows drives
       dosfstools # FAT32 (EFI & USBs)
       cifs-utils # SMB/CIFS Net Shares
-    ] ++ optionals (cfg.tui.enable) [ bashmount ];
+    ] ++ optionals (cfg.tui.enable) [ bashmount run-bashmount ];
 
-    services.tlp.settings = mkIf cfg.powerManagement {
-      USB_AUTOSUSPEND = 1;
+    services.tlp = mkIf cfg.powerManagement {
+      # ensure enabled
+      enable = true;
+      settings = {
+        USB_AUTOSUSPEND = 1;
 
-      USB_EXCLUDE_AUDIO = 1; # exclude audio interfaces
-      USB_EXCLUDE_PHONE = 1; # allow phone charging
+        USB_EXCLUDE_AUDIO = 1; # exclude audio interfaces
+        USB_EXCLUDE_PHONE = 1; # allow phone charging
 
-      SATA_LINKPWR_ON_BAT = "MED_POWER_SAVING";
-      SATA_LINKPWR_ON_AC = "MAX_PERFORMANCE";
+        SATA_LINKPWR_ON_BAT = "MED_POWER_SAVING";
+        SATA_LINKPWR_ON_AC = "MAX_PERFORMANCE";
+      };
     };
 
     services.usbguard = mkIf cfg.harden {

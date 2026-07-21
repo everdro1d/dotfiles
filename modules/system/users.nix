@@ -8,6 +8,11 @@ in
     type = types.attrsOf (types.submodule ({ name, ... }: {
       options = {
 
+        autoLogin = mkOption {
+          type = types.bool;
+          default = false;
+        };
+
         trusted = mkOption {
           type = types.bool;
           default = false;
@@ -54,7 +59,18 @@ in
     description = "Standard users and profiles.";
   };
 
-  config = {
+  config = let
+    autoLoginUser = lib.findFirst (u: cfg.users.${u}.autoLogin) null (lib.attrNames cfg.users);
+  in {
+    assertions = [
+      {
+        assertion = (lib.count (u: u.autoLogin) (lib.attrValues cfg.users)) <= 1;
+        message = "Error: at most one user can have 'autoLogin' set to true";
+      }
+    ];
+
+    services.getty.autologinUser = autoLoginUser;
+
     users.users = mapAttrs (username: u: {
         isNormalUser = true;
         isSystemUser = false;

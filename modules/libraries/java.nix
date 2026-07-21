@@ -1,32 +1,25 @@
 { config, lib, pkgs, ... }:
 let
-  inherit (lib) mkIf mkOption mkEnableOption mapAttrs types;
+  inherit (lib) mkIf mkOption mkEnableOption types;
 
   cfg = config.dro1dSystems.libraries.java;
-  users = config.dro1dSystems.users.users;
 in
 {
   options.dro1dSystems.libraries.java = {
-    enable = mkEnableOption "";
+    enable = mkEnableOption "Enable java and jdk globally.";
 
     jdkPackage = mkOption {
-      type = types.bool;
-      default = false;
-      description = "";
+      type = types.package;
+      default = pkgs.jdk21;
+      description = "Java JDK package to install. (`/run/current-system/sw/lib/openjdk`)";
     };
   };
 
   config = mkIf cfg.enable {
-    environment.systemPackages = with pkgs; [
-    ];
-
-    programs.java = { # setup jdk path to /run/current-system/sw/lib/openjdk
+    programs.java = {
       enable = true;
-      package = pkgs.jdk21;
+      # setup jdk path to /run/current-system/sw/lib/openjdk
+      package = cfg.jdkPackage;
     };
-
-    home-manager.users = mapAttrs (username: u: {
-
-    }) users;
   };
 }

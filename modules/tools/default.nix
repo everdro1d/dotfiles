@@ -8,6 +8,7 @@
     ./bandwhich.nix
     ./bat.nix
     ./btop.nix
+    ./clipse.nix
     ./fzf.nix
     ./git.nix
     ./hyprlock.nix

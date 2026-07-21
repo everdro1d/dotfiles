@@ -6,7 +6,6 @@
 }
 
 #waybar {
-  font-family: 'JetBrains Mono Nerd Font',monospace;
   font-weight: 400;
   color: @foreground;
   background: @bar-background;
