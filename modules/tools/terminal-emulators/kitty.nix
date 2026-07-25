@@ -6,20 +6,14 @@ let
   users = config.dro1dSystems.users.users;
 in
 {
-  options.dro1dSystems.tools.kitty = mkOption {
-    type = types.submodule ({ ... }: {
-      options = {
-        enable = mkEnableOption "Enable kitty.";
+  options.dro1dSystems.tools.kitty = {
+    enable = mkEnableOption "Enable kitty.";
 
-        themeFile = mkOption {
-          type = types.str;
-          default = if (config.nix-styles.isDark) then
-            "kanagawa" else "kanagawa_light";
-        };
-      };
-    });
-    default = {};
-    description = "Configure kitty.";
+    themeFile = mkOption {
+      type = types.str;
+      default = if (config.nix-styles.isDark) then
+        "kanagawa" else "kanagawa_light";
+    };
   };
 
   config = mkIf cfg.enable {

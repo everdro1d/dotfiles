@@ -4,9 +4,10 @@ let
   inherit (config.nix-styles) colors;
 
   cfg = config.dro1dSystems.desktop.wm.hyprland;
+  con = config.dro1dSystems;
   users = config.dro1dSystems.users.users;
 
-  darkFileContent = lib.strings.trim (builtins.readFile (self + ./.is-dark));
+  darkFileContent = lib.strings.trim (builtins.readFile (self + /.is-dark));
   light-arg = if (config.dro1dSystems.desktop.wallpapers.allowAll) then "" else if (darkFileContent == "light") then "--light" else "--dark";
 in
 {
@@ -22,7 +23,7 @@ in
   config = mkIf cfg.enable {
 
     dro1dSystems = {
-      isWayland = true;
+      desktop.isWayland = true;
       services.gnome-keyring.enable = true; # enable gnome keyring for secrets
     };
 
@@ -57,7 +58,7 @@ in
       uwsm = mkIf cfg.uwsm.enable {
         enable = true;
         waylandCompositors = let
-          cmd = "${lib.optionalString config.dro1dSystems.tools.hyprdynamicmonitors.enable "${pkgs.hyprdynamicmonitors}/bin/hyprdynamicmonitors prepare; "}/run/current-system/sw/bin/start-hyprland";
+          cmd = "${lib.optionalString con.tools.hyprdynamicmonitors.enable "${pkgs.hyprdynamicmonitors}/bin/hyprdynamicmonitors prepare; "}/run/current-system/sw/bin/start-hyprland";
         in {
           hyprland = {
             prettyName = "Hyprland";
@@ -71,7 +72,7 @@ in
 
     };
 
-    home-manager.users = mapAttrs (username: u: {
+    home-manager.users = mapAttrs (username: u: { config, ... }: {
       wayland.windowManager.hyprland = {
         enable = true;
         configType = "lua";
@@ -86,7 +87,7 @@ in
 
             input = {
               numlock_by_default = true;
-              accel_profile = if (config.dro1dSystems.isPortable) then "" else "flat";
+              accel_profile = if (con.isPortable) then "" else "flat";
             };
 
             cursor = {
@@ -169,39 +170,40 @@ in
             M.light_arg = "${light-arg}"
             M.host_name = "${hostName}"
             M.pointerCursor = {
-              name = ${config.dro1dSystems.desktop.setup.pointerCursor.name},
-              size = ${config.dro1dSystems.desktop.setup.pointerCursor.size}
+              name = "${con.desktop.setup.pointerCursor.name}",
+              size = "${toString con.desktop.setup.pointerCursor.size}"
             }
-            M.useStandardNames = ${config.dro1dSystems.home.setup.useStandardNames}
+            M.useStandardNames = ${toString con.home.setup.useStandardNames}
             return M
           '';
 
           "bindings" = {
-            content = (builtins.readFile ./lua/hypr-binds.lua) ++ ''
+            content = ''
+              ${builtins.readFile ./lua/hypr-binds.lua}
 
               -- Apps ---------------------------
-              ${lib.optionalString config.dro1dSystems.applications.anyrun.enable
+              ${lib.optionalString con.applications.anyrun.enable
                 ''hl.bind(mod .. " + R", hl.dsp.exec_cmd("anyrun"))''
               }
-              ${lib.optionalString config.dro1dSystems.applications.waybar.enable
+              ${lib.optionalString con.applications.waybar.enable
                 ''hl.bind(mod .. " + W", hl.dsp.exec_cmd("pgrep 'waybar' && pkill 'waybar' || waybar"))''
               }
-              ${lib.optionalString config.dro1dSystems.tools.wlogout.enable
+              ${lib.optionalString con.tools.wlogout.enable
                 ''hl.bind(mod .. " + P", hl.dsp.exec_cmd("wlogout-wrapper"))''
               }
-              ${lib.optionalString config.dro1dSystems.applications.qutebrowser.enable
+              ${lib.optionalString con.applications.qutebrowser.enable
                 ''hl.bind(mod .. " + B", hl.dsp.exec_cmd("qutebrowser"))''
               }
-              ${lib.optionalString config.dro1dSystems.tools.clipse.enable
+              ${lib.optionalString con.tools.clipse.enable
                 ''hl.bind(mod .. " + SHIFT + V", hl.dsp.exec_cmd("kitty --class clipse -e 'clipse'"))''
               }
-              ${lib.optionalString config.dro1dSystems.applications.notify-history-tui.enable
+              ${lib.optionalString con.applications.notify-history-tui.enable
                 ''hl.bind(mod .. " + SHIFT + N", hl.dsp.exec_cmd("pgrep '^(notify-history)$' && pkill '^(notify-history)$' || kitty --class 'notify-history' -e notify-history"))''
               }
               -- --------------------------------
 
               -- Wallpaper Mgmt -----------------
-              ${lib.optionalString config.dro1dSystems.services.hyprpaper.randomizer.enable ''
+              ${lib.optionalString con.services.hyprpaper.randomizer.enable ''
                 hl.bind(mod .. " + PERIOD",         hl.dsp.exec_cmd("hyprpaper-randomizer --fit-mode cover --multi --use-vertical ${light-arg}"))
                 hl.bind(mod .. " + SHIFT + PERIOD", hl.dsp.exec_cmd("hyprpaper-randomizer --back"))
               ''}
@@ -226,57 +228,57 @@ in
             content = ''
               hl.on("hyprland.start", function()
 
-                  ${lib.optionalString config.dro1dSystems.services.gnome-keyring.enable
+                  ${lib.optionalString con.services.gnome-keyring.enable
                     ''hl.exec_cmd("echo -n $(cat ~/.keyring-pass) | gnome-keyring-daemon --replace --unlock --components=secrets")''
                   }
 
-                  ${lib.optionalString config.dro1dSystems.desktop.setup.pointerCursor.enable
-                    ''hl.exec_cmd("sleep 0.2 && hyprctl setcursor ${config.dro1dSystems.desktop.setup.pointerCursor.name} ${config.dro1dSystems.desktop.setup.pointerCursor.size}")''
+                  ${lib.optionalString con.desktop.setup.pointerCursor.enable
+                    ''hl.exec_cmd("sleep 0.2 && hyprctl setcursor ${con.desktop.setup.pointerCursor.name} ${con.desktop.setup.pointerCursor.size}")''
                   }
 
-                  ${lib.optionalString config.dro1dSystems.tools.clipse.enable
+                  ${lib.optionalString con.tools.clipse.enable
                     ''hl.exec_cmd("clipse -listen")''
                   }
 
-                  ${lib.optionalString config.dro1dSystems.applications.anyrun.enable
+                  ${lib.optionalString con.applications.anyrun.enable
                     ''hl.exec_cmd("anyrun daemon")''
                   }
 
-                  ${lib.optionalString config.dro1dSystems.tools.hyprdynamicmonitors.enable
+                  ${lib.optionalString con.tools.hyprdynamicmonitors.enable
                     ''hl.exec_cmd("hyprdynamicmonitors run")''
                   }
 
-                  ${lib.optionalString (config.dro1dSystems.services.hyprpaper.enable && !config.dro1dSystems.tools.hyprlock.enable)
+                  ${lib.optionalString (con.services.hyprpaper.enable && !con.tools.hyprlock.enable)
                     ''hl.exec_cmd("${pkgs.hyprpaper}/bin/hyprpaper")''
                   }
 
-                  ${lib.optionalString (config.dro1dSystems.services.hyprpaper.enable && config.dro1dSystems.tools.hyprlock.enable)
+                  ${lib.optionalString (con.services.hyprpaper.enable && con.tools.hyprlock.enable)
                     ''hl.exec_cmd("until systemctl --user is-active --quiet hyprpaper; do sleep 0.1; done sleep 0.1; ${pkgs.hyprlock}/bin/hyprlock")''
                   }
 
-                  ${lib.optionalString (config.dro1dSystems.services.hyprpaper.randomizer.enable && config.dro1dSystems.tools.hyprlock.enable)
+                  ${lib.optionalString (con.services.hyprpaper.randomizer.enable && con.tools.hyprlock.enable)
                     ''hl.exec_cmd("until systemctl --user is-active --quiet hyprpaper; do sleep 0.1; done && hyprpaper-randomizer ${light-arg} --multi --use-vertical --fit-mode cover; sleep 0.1; ${pkgs.hyprlock}/bin/hyprlock")''
                   }
 
-                  ${lib.optionalString (!config.dro1dSystems.services.hyprpaper.enable && config.dro1dSystems.tools.hyprlock.enable)
+                  ${lib.optionalString (!con.services.hyprpaper.enable && con.tools.hyprlock.enable)
                     ''hl.exec_cmd("${pkgs.hyprlock}/bin/hyprlock")''
                   }
 
-                  ${lib.optionalString config.dro1dSystems.applications.waybar.enable
+                  ${lib.optionalString con.applications.waybar.enable
                     ''hl.exec_cmd("pgrep 'waybar' || waybar")''
                   }
 
                   hl.exec_cmd("systemctl --user start hyprpolkitagent")
 
-                  ${lib.optionalString config.dro1dSystems.services.tailscale.enable
+                  ${lib.optionalString con.services.tailscale.enable
                     ''hl.exec_cmd("tailscale systray")''
                   }
 
-                  ${lib.optionalString (config.dro1dSystems.services.protonvpn.gui.enable && config.dro1dSystems.services.protonvpn.gui.autoStart)
+                  ${lib.optionalString (con.services.proton-vpn.enable && con.services.proton-vpn.gui.enable && con.services.proton-vpn.gui.autoStart)
                     ''hl.exec_cmd("protonvpn-app --start-minimized")''
                   }
 
-                  ${lib.optionalString config.dro1dSystems.applications.synology-drive.enable
+                  ${lib.optionalString con.applications.synology-drive.enable
                     ''hl.exec_cmd("QT_STYLE_OVERRIDE=Fusion QT_QPA_PLATFORM=xcb synology-drive autostart")''
                   }
               end)
@@ -287,7 +289,7 @@ in
         };
 
         extraConfig = ''
-          ${lib.optionalString config.dro1dSystems.tools.hyprdynamicmonitors.enable
+          ${lib.optionalString con.tools.hyprdynamicmonitors.enable
             ''require("monitors")''
           }
         '';
@@ -295,14 +297,16 @@ in
       };
 
       # set hyprland portals explicitly
-      xdg.portal = {
-        # ensure enabled
-        enable = true;
+      xdg = {
+        portal = {
+          # ensure enabled
+          enable = true;
 
-        config.common = {
-          "org.freedesktop.impl.portal.GlobalShortcuts" = [ "hyprland" ];
-          "org.freedesktop.impl.portal.Screenshot" = [ "hyprland" ];
-          "org.freedesktop.impl.portal.ScreenCast" = [ "hyprland" ];
+          config.common = {
+            "org.freedesktop.impl.portal.GlobalShortcuts" = [ "hyprland" ];
+            "org.freedesktop.impl.portal.Screenshot" = [ "hyprland" ];
+            "org.freedesktop.impl.portal.ScreenCast" = [ "hyprland" ];
+          };
         };
 
         configFile."uwsm/env".source = mkIf cfg.uwsm.enable "${config.home.sessionVariablesPackage}/etc/profile.d/hm-session-vars.sh";

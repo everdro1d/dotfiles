@@ -1,13 +1,15 @@
 { pkgs, ... }:
 {
   dro1dSystems = {
+    profiles = {
+      defaults.enable = true;
+      dev.enable = true;
 
-    desktop.setup = {
-      pointerCursor = {
-        package = pkgs.vimix-cursors;
-        name = "Vimix-cursors";
-        size = 20;
-      };
+      hyprland.enable = true;
+
+      monitoring.enable = true;
+
+      games.enable = true;
     };
 
     users.users.everdro1d = {
@@ -32,52 +34,15 @@
       nvidia.enable = true;
       tablet.enable = true;
     };
-
-    # replace these with profiles later (mostly)
-    applications = {
-      neovim.enable = true;
-      waybar.enable = true;
-    };
-
-    tools = {
-      tmux.enable = true;
-      git.enable = true;
-
-      fzf.enable = true;
-      bat.enable = true;
-
-      bandwhich.enable = true;
-    };
-
-    packages = {
-      htop.enable = true;
-    };
-
-    services = {
-      tailscale.enable = true;
-      ssh.enable = true;
-
-      mounting = {
-        enable = true;
-        tui.enable = true;
-      };
-    };
-
-    shells.enable = true;
-
   };
 
 # --- PKGS ---
   environment.systemPackages = with pkgs; [
     jq
 
-    prismlauncher # mc launcher
-
     yt-dlp
 
     spotify
-    proton-vpn
-    synology-drive-client
   ];
 
 # --- MISC ---

@@ -1,6 +1,6 @@
 { config, lib, pkgs, ... }:
 let
-  inherit (lib) mkIf mkEnableOption mapAttrs;
+  inherit (lib) mkIf mkEnableOption mkMerge mapAttrs optionalString;
   inherit (config.nix-styles) colors;
 
   LINKDING_URL="https://linkding.axolotl-beardie.ts.net";
@@ -20,7 +20,7 @@ in
       "application/pdf" = "org.qutebrowser.qutebrowser.desktop";
     };
 
-    home-manager.users = mapAttrs (username: u: {
+    home-manager.users = mapAttrs (username: u: { lib, ... }: {
       home = {
         # direct link for local bookmarks - live update to dotfiles
         activation.linkFiles = lib.hm.dag.entryAfter ["writeBoundary"] ''
@@ -75,7 +75,7 @@ in
 
         keyBindings = {
           normal = {
-            "<F1>" = lib.mkMerge [
+            "<F1>" = mkMerge [
               "config-cycle tabs.show never multiple"
               "config-cycle statusbar.show in-mode always"
               "config-cycle scrolling.bar never always"
@@ -516,28 +516,28 @@ in
             config.set("downloads.location.directory", "~\Downloads")
             config.set("editor.command", [ "nvim-qt", "{file}" ])
         else:
-            ${lib.optionalString (!config.dro1dSystems.home.setup.useStandardNames) ''
+            ${optionalString (!config.dro1dSystems.home.setup.useStandardNames) ''
               config.set("downloads.location.directory", "$HOME/download")
             '' }
-            ${lib.optionalString config.dro1dSystems.home.setup.useStandardNames ''
+            ${optionalString config.dro1dSystems.home.setup.useStandardNames ''
               config.set("downloads.location.directory", "$HOME/Downloads")
             '' }
 
-            ${lib.optionalString config.dro1dSystems.applications.neovim.enable
+            ${optionalString config.dro1dSystems.applications.neovim.enable
               ''config.set("editor.command", [ "kitty", "--class", "floatingMedium", "-e", "nvim", "-f", "{file}" ])''
             }
 
-            ${lib.optionalString (config.dro1dSystems.applications.xplr.enable && config.dro1dSystems.applications.xplr.isDefaultFileChooser)''
+            ${optionalString (config.dro1dSystems.applications.xplr.enable && config.dro1dSystems.applications.xplr.isDefaultFileChooser)''
               config.set("fileselect.handler", "external")
-              ${lib.optionalString (!config.dro1dSystems.home.setup.useStandardNames) ''
-                config.set("fileselect.folder.command", [ "xplr-picker", "0", "1", "1", "/home/${u.name}/download", "{}" ])
-                config.set("fileselect.multiple_files.command", [ "xplr-picker", "1", "0", "1", "/home/${u.name}/download", "{}" ])
-                config.set("fileselect.single_file.command", [ "xplr-picker", "0", "0", "1", "/home/${u.name}/download", "{}" ])
+              ${optionalString (!config.dro1dSystems.home.setup.useStandardNames) ''
+                config.set("fileselect.folder.command", [ "xplr-picker", "0", "1", "1", "/home/${username}/download", "{}" ])
+                config.set("fileselect.multiple_files.command", [ "xplr-picker", "1", "0", "1", "/home/${username}/download", "{}" ])
+                config.set("fileselect.single_file.command", [ "xplr-picker", "0", "0", "1", "/home/${username}/download", "{}" ])
               '' }
-              ${lib.optionalString config.dro1dSystems.home.setup.useStandardNames ''
-                config.set("fileselect.folder.command", [ "xplr-picker", "0", "1", "1", "/home/${u.name}/Downloads", "{}" ])
-                config.set("fileselect.multiple_files.command", [ "xplr-picker", "1", "0", "1", "/home/${u.name}/Downloads", "{}" ])
-                config.set("fileselect.single_file.command", [ "xplr-picker", "0", "0", "1", "/home/${u.name}/Downloads", "{}" ])
+              ${optionalString config.dro1dSystems.home.setup.useStandardNames ''
+                config.set("fileselect.folder.command", [ "xplr-picker", "0", "1", "1", "/home/${username}/Downloads", "{}" ])
+                config.set("fileselect.multiple_files.command", [ "xplr-picker", "1", "0", "1", "/home/${username}/Downloads", "{}" ])
+                config.set("fileselect.single_file.command", [ "xplr-picker", "0", "0", "1", "/home/${username}/Downloads", "{}" ])
               '' }
             '' }
         '';

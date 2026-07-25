@@ -1,9 +1,8 @@
 { self, config, lib, pkgs, ... }:
-
 # https://www.nerdfonts.com/cheat-sheet
 # symbol lookup
 let
-  darkFileContent = lib.strings.trim (builtins.readFile (self + ./.is-dark));
+  darkFileContent = lib.strings.trim (builtins.readFile (self + /.is-dark));
   light-arg = if (config.dro1dSystems.desktop.wallpapers.allowAll) then "" else if (darkFileContent == "light") then "--light" else "--dark";
 in
 {

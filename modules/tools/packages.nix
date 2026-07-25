@@ -2,7 +2,7 @@
 let
   inherit (lib) optional mkEnableOption;
   cfg = config.dro1dSystems.packages;
-  con = config.dro1dSystems;
+  con = config.dro1dSystems.desktop;
 in
 {
   options.dro1dSystems.packages = {

@@ -47,11 +47,11 @@ in
         enableZshIntegration  = shell == pkgs.zsh;
         enableFishIntegration = shell == pkgs.fish;
 
-        fileWidget.options = [
+        fileWidgetOptions = [
           "--preview=\"test -f {} && ${useBat} {} || ls -lFaG --color=always {} | cut -d':' -f2 | cut -d' ' -f2\""
         ];
 
-        changeDirWidget.options = [
+        changeDirWidgetOptions = [
           "--preview=\"test -d {} && ls -lFaG --color=always {} | cut -d':' -f2 | cut -d' ' -f2\" || ${useBat} {}"
         ];
 

@@ -1,6 +1,7 @@
 {
   imports = [
     ./applications
+    ./desktop
     ./hardware
     ./libraries
     ./networking

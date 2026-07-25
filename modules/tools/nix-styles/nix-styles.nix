@@ -44,25 +44,32 @@ in
     default = {};
     description = "Setup nix-styles.";
   };
+
+  imports = [
+    inputs.nix-styles.nixosModules.default
+
+    ./themes
+  ];
+
   config = {
+
+    nix-styles = {
+      enable = true;
+
+      isDark = (darkFileContent == "dark");
+
+      lightTheme = cfg.lightTheme;
+      darkTheme  = cfg.darkTheme;
+
+      strictColors = true;
+    };
+
     home-manager = {
       sharedModules = [
         inputs.nix-styles.homeModules.default
       ];
 
       users = mapAttrs (username: u: {
-        imports = [ ./themes ];
-        nix-styles = {
-          enable = true;
-
-          isDark = (darkFileContent == "dark");
-
-          lightTheme = cfg.lightTheme;
-          darkTheme  = cfg.darkTheme;
-
-          strictColors = true;
-        };
-
         home = {
           packages = [
             theme-switch
@@ -75,6 +82,7 @@ in
             lib.nameValuePair ".local/state/nix-styles/${format}" { source = derivation; }
           ) colorFiles);
         };
+
       }) users;
     };
   };

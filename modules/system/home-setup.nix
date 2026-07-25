@@ -31,7 +31,7 @@ in
         PROJECTS = "${projectsDir}";
     };
 
-    home-manager.users = mapAttrs (username: u: {
+    home-manager.users = mapAttrs (username: u: { lib, ... }: {
       home = {
         # link files (in store)
         file = {

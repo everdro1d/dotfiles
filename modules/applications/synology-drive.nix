@@ -1,12 +1,10 @@
 { config, lib, pkgs, ... }:
 let
-  inherit (lib) mkIf mkOption mkEnableOption;
-  cfg = config.dro1dSystems.services.synology-drive;
+  inherit (lib) mkIf mkEnableOption;
+  cfg = config.dro1dSystems.applications.synology-drive;
 in
 {
-  options.dro1dSystems.services.synology-drive = mkOption {
-    enable = mkEnableOption "Enable synology-drive.";
-  };
+  options.dro1dSystems.applications.synology-drive.enable = mkEnableOption "Enable synology-drive.";
 
   config = mkIf cfg.enable {
     environment.systemPackages = with pkgs; [

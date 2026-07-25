@@ -1,8 +1,10 @@
 { config, lib, pkgs, ... }:
 let
   inherit (lib) mkIf mkOption mkEnableOption mapAttrs types;
+  inherit (config) nix-styles;
 
   cfg = config.dro1dSystems.libraries.gtk;
+  con = config.dro1dSystems;
   users = config.dro1dSystems.users.users;
 in
 {
@@ -54,16 +56,16 @@ in
       };
     };
 
-    home-manager.users = mapAttrs (username: u: {
+    home-manager.users = mapAttrs (username: u: { config, ... }: {
       gtk = {
         enable = true;
 
-        colorScheme = if (config.nix-styles.isDark) then "dark" else "light";
+        colorScheme = if (nix-styles.isDark) then "dark" else "light";
 
         cursorTheme = {
-          package = config.home.pointerCursor.package;
-          name = config.home.pointerCursor.name;
-          size = config.home.pointerCursor.size;
+          package = con.desktop.setup.pointerCursor.package;
+          name = con.desktop.setup.pointerCursor.name;
+          size = con.desktop.setup.pointerCursor.size;
         };
 
         theme = {
@@ -77,8 +79,8 @@ in
         };
 
         font = {
-          name = config.dro1dSystems.fonts.default.name;
-          size = config.dro1dSystems.fonts.default.size;
+          name = con.fonts.default.name;
+          size = con.fonts.default.size;
         };
 
         gtk4.theme = config.gtk.theme;

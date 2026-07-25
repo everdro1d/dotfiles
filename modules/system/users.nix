@@ -4,6 +4,13 @@ let
   cfg = config.dro1dSystems.users;
 in
 {
+  options.dro1dSystems.users.defaults = {
+    extraGroups = mkOption {
+      type = types.listOf types.singleLineStr;
+      default = [];
+    };
+  };
+
   options.dro1dSystems.users.users = mkOption {
     type = types.attrsOf (types.submodule ({ name, ... }: {
       options = {
@@ -82,7 +89,8 @@ in
         extraGroups =
           []
           ++ (optionals u.trusted [ "wheel" "networkmanager" ])
-          ++ u.extraGroups;
+          ++ u.extraGroups
+          ++ cfg.defaults.extraGroups;
 
         openssh.authorizedKeys.keys = u.identity.keys;
 

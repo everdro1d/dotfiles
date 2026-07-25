@@ -53,6 +53,8 @@ in
       users = mapAttrs (username: u: {
         programs.neovim = {
           enable = true;
+          withRuby = false;
+          withPython3 = false;
 
           extraPackages = with pkgs; [
             ripgrep

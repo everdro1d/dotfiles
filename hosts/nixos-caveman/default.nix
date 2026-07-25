@@ -1,6 +1,8 @@
 { pkgs, ... }:
 {
   dro1dSystems = {
+    isPortable = true;
+
     profiles = {
       defaults.enable = true;
       dev.enable = true;
@@ -29,20 +31,13 @@
       };
     };
 
-    services = {
-    };
-
   };
 
 # --- PKGS ---
   environment.systemPackages = with pkgs; [
     jq
 
-    prismlauncher # mc launcher
-
     spotify
-    proton-vpn
-    synology-drive-client
   ];
 
 # --- MISC ---

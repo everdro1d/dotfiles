@@ -81,7 +81,7 @@ in
 
           window {
             font-family: ${config.dro1dSystems.fonts.default.name}, monospace;
-            font-size: ${config.dro1dSystems.fonts.default.size * 2};
+            font-size: ${toString (config.dro1dSystems.fonts.default.size * 2)};
             color: @foreground;
             background-color: @background-darker;
           }

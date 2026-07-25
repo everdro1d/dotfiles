@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ self, config, lib, pkgs, ... }:
 let
   inherit (lib) mkIf mkOption mkEnableOption mapAttrs types;
   inherit (config.nix-styles) colors;
@@ -68,7 +68,7 @@ in
             passthrough = false;
           }
           (cfg.barLayout)
-          (import ./waybar-modules.nix { inherit pkgs; })
+          (import ./waybar-modules.nix { inherit self config lib pkgs; })
         ];
       };
 

@@ -48,17 +48,17 @@ in
       writeScriptBin "git-dl" (builtins.readFile (self + /utils/git-dl.sh))
     ] ++ lib.optionals (cfg.cli.github.enable) [ pkgs.gh ];
 
-    programs.diff-so-fancy = {
-      enable = true;
-      enableGitIntegration = true;
-    };
-
     programs.git = {
       enable = true;
       lfs.enable = true;
     };
 
     home-manager.users = mapAttrs (username: u: {
+      programs.diff-so-fancy = {
+        enable = true;
+        enableGitIntegration = true;
+      };
+
       programs.git = {
         enable = true;
         lfs.enable = true;

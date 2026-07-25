@@ -1,14 +1,12 @@
 { config, lib, ... }:
 let
-  inherit (lib) mkIf mkOption mkEnableOption mapAttrs;
+  inherit (lib) mkIf mkEnableOption mapAttrs;
 
   cfg = config.dro1dSystems.profiles.defaults;
   users = config.dro1dSystems.users.users;
 in
 {
-  options.dro1dSystems.profiles.defaults = mkOption {
-    enable = mkEnableOption "Enable the default profile (sets default options without default profiles).";
-  };
+  options.dro1dSystems.profiles.defaults.enable = mkEnableOption "Enable the default profile (sets default options without default profiles).";
 
   config = mkIf cfg.enable {
     dro1dSystems = {
@@ -23,6 +21,7 @@ in
           enable = true;
           cli.enable = true;
         };
+        synology-drive.enable = true;
       };
 
       tools = {
@@ -30,7 +29,7 @@ in
         fzf.enable = true;
         bat.enable = true;
 
-        kitty = true;
+        kitty.enable = true;
       };
 
       packages = {
@@ -40,6 +39,7 @@ in
       services = {
         tailscale.enable = true;
         ssh.enable = true;
+        proton-vpn.enable = true;
 
         mounting.enable = true;
       };
@@ -53,9 +53,7 @@ in
         };
       };
 
-      users.users = mapAttrs (username: u: {
-        extraGroups = [ "render" "input" "audio" "video" ];
-      }) users;
+      users.defaults.extraGroups = [ "render" "input" "audio" "video" ];
     };
   };
 }

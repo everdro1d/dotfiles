@@ -14,9 +14,7 @@ in
       uinput.enable = true;
     };
 
-    dro1dSystems.users.users = mapAttrs (username: u: {
-      extraGroups = (u.extraGroups or [ ]) ++ [ "uinput" ];
-    }) users;
+    dro1dSystems.users.defaults.extraGroups = [ "uinput" ];
 
     home-manager.users = mapAttrs (username: u: {
       home.file.".config/OpenTabletDriver/Presets/huion.json".source = ./tablet-presets/gt-huion-kp24-4k.json;

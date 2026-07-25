@@ -1,10 +1,10 @@
 { config, lib, pkgs, ... }:
 let
-  inherit (lib) mkIf mkOption mkEnableOption;
+  inherit (lib) mkIf mkEnableOption;
   cfg = config.dro1dSystems.services.proton-vpn;
 in
 {
-  options.dro1dSystems.services.proton-vpn = mkOption {
+  options.dro1dSystems.services.proton-vpn = {
     enable = mkEnableOption "Enable proton-vpn.";
 
     gui = {
@@ -16,7 +16,7 @@ in
     environment.systemPackages = [
       pkgs.proton-vpn-cli
     ]
-    ++ lib.optional cfg.cli.enable pkgs.proton-vpn
+    ++ lib.optional cfg.gui.enable pkgs.proton-vpn
     ;
   };
 }
