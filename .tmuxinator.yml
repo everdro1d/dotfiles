@@ -1,7 +1,7 @@
 # ./.tmuxinator.yml
 
 name: nix-dotfiles
-root: <%= ENV["NIX_DOTFILES"] %>
+root: <%= ENV["FLAKE"] %>
 
 startup_window: editor
 
