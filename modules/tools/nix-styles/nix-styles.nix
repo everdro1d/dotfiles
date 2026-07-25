@@ -51,6 +51,7 @@ in
       ];
 
       users = mapAttrs (username: u: {
+        imports = [ ./themes ];
         nix-styles = {
           enable = true;
 
