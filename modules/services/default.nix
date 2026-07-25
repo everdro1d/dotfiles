@@ -6,6 +6,7 @@
     ./hyprsunset.nix
     ./mako.nix
     ./mounting.nix
+    ./proton-vpn.nix
     ./ssh.nix
     ./tailscale.nix
   ];

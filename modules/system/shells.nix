@@ -16,7 +16,7 @@ in
     historyControl = mkOption {
       type = types.str;
       default = "ignoreboth";
-      description = "Value for Bash HISTCONTROL variable (e.g., ignorespace, ignoredups, ignoreboth).";
+      description = "Value for HISTCONTROL (and zsh equivalents) variable (e.g., ignorespace, ignoredups, ignoreboth).";
     };
 
     historySize = mkOption {

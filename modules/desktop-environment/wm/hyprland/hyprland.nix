@@ -23,7 +23,7 @@ in
 
     dro1dSystems = {
       isWayland = true;
-      services.gnome-keyring.enable = true;
+      services.gnome-keyring.enable = true; # enable gnome keyring for secrets
     };
 
     environment = {

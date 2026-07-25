@@ -16,7 +16,22 @@
       extraGroups = [ "render" "input" "audio" "video" ];
     };
 
-    bootloader.grub.enable = true;
+    bootloader.grub = {
+      enable = true;
+      defaultEntry = 2;
+
+      theme = {
+        enable = true;
+        name = "younuo";
+        gfxScreenSize = "1920x1080,auto";
+        resolution = "1080p";
+      };
+    };
+
+    hardware = {
+      nvidia.enable = true;
+      tablet.enable = true;
+    };
 
     # replace these with profiles later (mostly)
     applications = {

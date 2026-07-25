@@ -4,7 +4,7 @@ let
   cfg = config.dro1dSystems.services.tailscale;
 in
 {
-  options.dro1dSystems.services.tailscale.enable = mkEnableOption "Tailscale Server Setup";
+  options.dro1dSystems.services.tailscale.enable = mkEnableOption "Tailscale enable & setup";
 
   config = mkIf cfg.enable {
 

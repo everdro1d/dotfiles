@@ -67,13 +67,13 @@ in
         };
 
         theme = {
-          package = cfg.theme.package; #pkgs.kanagawa-gtk-theme;
-          name = cfg.theme.name; #"Kanagawa-B";
+          package = cfg.theme.package;
+          name = cfg.theme.name;
         };
 
         iconTheme = {
-          package = cfg.iconTheme.package; #pkgs.kanagawa-icon-theme;
-          name = cfg.iconTheme.name; #"oomox-Kanagawa";
+          package = cfg.iconTheme.package;
+          name = cfg.iconTheme.name;
         };
 
         font = {
