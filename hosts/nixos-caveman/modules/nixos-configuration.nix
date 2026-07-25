@@ -78,5 +78,7 @@ in
     "application/pdf" = "org.qutebrowser.qutebrowser.desktop";
   };
 
+  time.timeZone = lib.mkForce "CET";
+
   system.stateVersion = stateVersion;
 }
