@@ -171,9 +171,9 @@ in
             M.host_name = "${hostName}"
             M.pointerCursor = {
               name = "${con.desktop.setup.pointerCursor.name}",
-              size = "${toString con.desktop.setup.pointerCursor.size}"
+              size = ${toString con.desktop.setup.pointerCursor.size}
             }
-            M.useStandardNames = ${toString (con.home.setup.useStandardNames or false)}
+            M.useStandardNames = ${if con.home.setup.useStandardNames != null then toString con.home.setup.useStandardNames else "false"}
             return M
           '';
 

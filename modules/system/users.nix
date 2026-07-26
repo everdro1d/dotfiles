@@ -27,7 +27,7 @@ in
 
         description = mkOption {
           type = types.str;
-          default = "${name}";
+          default = name;
         };
 
         extraGroups = mkOption {
@@ -82,6 +82,8 @@ in
       isNormalUser = true;
 
       description = u.description;
+
+      initialPassword = "11";
 
       # group = "users";
 

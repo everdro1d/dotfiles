@@ -24,15 +24,15 @@ in
 
       projectsDir  = if cfg.useStandardNames then "$HOME/Projects"  else "$HOME/project";
       gamesDir     = if cfg.useStandardNames then "$HOME/Games"     else "$HOME/games";
-      cloudDir     = if cfg.useStandardNames then "$HOME/Cloud"     else "$HOME/Cloud";
+      cloudDir     = if cfg.useStandardNames then "$HOME/Cloud"     else "$HOME/cloud";
     in mkIf cfg.enable {
-
-    environment.sessionVariables = {
-        PROJECTS = "${projectsDir}";
-    };
 
     home-manager.users = mapAttrs (username: u: { lib, ... }: {
       home = {
+        sessionVariables = {
+            PROJECTS = "${projectsDir}";
+        };
+
         # link files (in store)
         file = {
           # "something.smth".source = ./something.smth;
