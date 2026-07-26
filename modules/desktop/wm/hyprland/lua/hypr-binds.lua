@@ -1,5 +1,5 @@
 local vars = require("vars")
--- local pointerCursor = vars.pointerCursor
+local pointerCursor = vars.pointerCursor
 local useStandardNames = vars.useStandardNames
 
 local mod = "SUPER"
@@ -20,9 +20,9 @@ hl.bind(mod .. " + SHIFT + P", hl.dsp.exec_cmd("hyprpicker -a"))
 -- --------------------------------
 
 -- Screenshot Utils ---------------
-local path = useStandardNames and "Pictures" or "media/images"
+local path = (useStandardNames == true) and "Pictures" or "media/images"
 -- Region
-local region = string.format("if area=$(XCURSOR_THEME=%s XCURSOR_SIZE=%d slurp -d -b 00000066); then grim -g \"$area\" - | tee >(wl-copy) > ~/%s/screenshots/sc-region-$(date +%F_%T).png && notify-send 'Screenshot Taken - Region' 'Saved to clipboard and screenshots directory.'; fi", vars.pointerCursor.name, vars.pointerCursor.size, path)
+local region = string.format("if area=$(XCURSOR_THEME=%s XCURSOR_SIZE=%s slurp -d -b 00000066); then grim -g \"$area\" - | tee >(wl-copy) > ~/%s/screenshots/sc-region-$(date +%F_%T).png && notify-send 'Screenshot Taken - Region' 'Saved to clipboard and screenshots directory.'; fi", pointerCursor.name or "", pointerCursor.size or "20", path)
 hl.bind("PRINT", hl.dsp.exec_cmd(region))
 -- Focused Window
 local focused_win = string.format("grim -g \"$(hyprctl activewindow -j | jq -r '\"\\(.at[0]),\\(.at[1]) \\(.size[0])x\\(.size[1])\"')\" - | wl-copy && wl-paste > ~/%s/screenshots/sc-window-$(date +%F_%T).png && notify-send 'Screenshot Taken - Focused Window' 'Saved to clipboard and screenshots directory.'", path)

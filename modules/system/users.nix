@@ -4,66 +4,65 @@ let
   cfg = config.dro1dSystems.users;
 in
 {
-  options.dro1dSystems.users.defaults = {
-    extraGroups = mkOption {
-      type = types.listOf types.singleLineStr;
-      default = [];
-    };
-  };
-
-  options.dro1dSystems.users.users = mkOption {
-    type = types.attrsOf (types.submodule ({ name, ... }: {
-      options = {
-
-        autoLogin = mkOption {
-          type = types.bool;
-          default = false;
-        };
-
-        trusted = mkOption {
-          type = types.bool;
-          default = false;
-        };
-
-        description = mkOption {
-          type = types.str;
-          default = name;
-        };
-
-        extraGroups = mkOption {
-          type = types.listOf types.singleLineStr;
-          default = [];
-        };
-
-        identity = mkOption {
-          type = types.submodule ({ ... }: {
-            options = {
-
-              username = mkOption {
-                type = types.str;
-                default = name;
-                description = "User identity name (used for: git, etc.).";
-              };
-
-              email = mkOption {
-                type = types.str;
-                description = "User identity email (used for: git, etc.).";
-              };
-
-              keys = mkOption {
-                type = types.listOf types.singleLineStr;
-                default = [];
-                description = "Public keys to add to the user's authorized keys file.";
-              };
-            };
-          });
-          default = {};
-        };
+  options.dro1dSystems.users = {
+    defaults = {
+      extraGroups = mkOption {
+        type = types.listOf types.singleLineStr;
+        default = [];
       };
-    }));
+    };
 
-    default = {};
-    description = "Standard users and profiles.";
+    users = mkOption {
+      type = types.attrsOf (types.submodule ({ name, ... }: {
+        options = {
+          autoLogin = mkOption {
+            type = types.bool;
+            default = false;
+          };
+
+          trusted = mkOption {
+            type = types.bool;
+            default = false;
+          };
+
+          description = mkOption {
+            type = types.str;
+            default = name;
+          };
+
+          extraGroups = mkOption {
+            type = types.listOf types.singleLineStr;
+            default = [];
+          };
+
+          identity = mkOption {
+            type = types.submodule ({ ... }: {
+              options = {
+                username = mkOption {
+                  type = types.str;
+                  default = name;
+                  description = "User identity name (used for: git, etc.).";
+                };
+
+                email = mkOption {
+                  type = types.str;
+                  description = "User identity email (used for: git, etc.).";
+                };
+
+                keys = mkOption {
+                  type = types.listOf types.singleLineStr;
+                  default = [];
+                  description = "Public keys to add to the user's authorized keys file.";
+                };
+              };
+            });
+            default = {};
+          };
+        };
+      }));
+      default = {};
+      description = "Standard users and profiles.";
+    };
   };
 
   config = let
@@ -82,10 +81,6 @@ in
       isNormalUser = true;
 
       description = u.description;
-
-      initialPassword = "11";
-
-      # group = "users";
 
       extraGroups =
         []
