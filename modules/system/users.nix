@@ -1,6 +1,6 @@
 { config, lib, ... }:
 let
-  inherit (lib) types mkOption mapAttrs optionals;
+  inherit (lib) types mkOption mkIf mapAttrs optionals;
   cfg = config.dro1dSystems.users;
 in
 {
@@ -76,23 +76,22 @@ in
       }
     ];
 
-    services.getty.autologinUser = autoLoginUser;
+    services.getty.autologinUser = mkIf (autoLoginUser != null) autoLoginUser;
 
     users.users = mapAttrs (username: u: {
-        isNormalUser = true;
-        isSystemUser = false;
+      isNormalUser = true;
 
-        description = u.description;
+      description = u.description;
 
-        group = "users";
+      # group = "users";
 
-        extraGroups =
-          []
-          ++ (optionals u.trusted [ "wheel" "networkmanager" ])
-          ++ u.extraGroups
-          ++ cfg.defaults.extraGroups;
+      extraGroups =
+        []
+        ++ (optionals u.trusted [ "wheel" "networkmanager" ])
+        ++ u.extraGroups
+        ++ cfg.defaults.extraGroups;
 
-        openssh.authorizedKeys.keys = u.identity.keys;
+      openssh.authorizedKeys.keys = u.identity.keys;
 
     }) cfg.users;
   };

@@ -1,10 +1,11 @@
 { config, lib, hostName, ... }:
 let
   inherit (lib) findFirst mapAttrsToList getName;
+  users = config.dro1dSystems.users.users;
   adminUser = findFirst
     (u: u.trusted)
     { name = "root"; } # fallback
-    (mapAttrsToList (name: value: value // { name = name; }) config.dro1dSystems.users);
+    (mapAttrsToList (name: value: value // { name = name; }) users);
 
   homeDir = if adminUser.name == "root" then "/root" else "/home/${adminUser.name}";
   flakePath = "${homeDir}/dotfiles";
@@ -22,7 +23,7 @@ in {
   nix = {
     settings = {
       experimental-features = [ "nix-command" "flakes" ];
-      auto-optimize-store = true;
+      auto-optimise-store = true;
 
       keep-outputs = true;
       keep-derivations = true;

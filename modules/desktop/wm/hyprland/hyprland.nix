@@ -173,7 +173,7 @@ in
               name = "${con.desktop.setup.pointerCursor.name}",
               size = "${toString con.desktop.setup.pointerCursor.size}"
             }
-            M.useStandardNames = ${toString con.home.setup.useStandardNames}
+            M.useStandardNames = ${toString (con.home.setup.useStandardNames or false)}
             return M
           '';
 

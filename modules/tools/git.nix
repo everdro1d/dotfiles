@@ -41,11 +41,11 @@ in
   };
 
   config = mkIf cfg.enable {
-    environment.systemPackages = with pkgs; [
-      git
-      git-filter-repo
+    environment.systemPackages = [
+      pkgs.git
+      pkgs.git-filter-repo
 
-      writeScriptBin "git-dl" (builtins.readFile (self + /utils/git-dl.sh))
+      (pkgs.writeScriptBin "git-dl" (builtins.readFile (self + /utils/git-dl.sh)))
     ] ++ lib.optionals (cfg.cli.github.enable) [ pkgs.gh ];
 
     programs.git = {

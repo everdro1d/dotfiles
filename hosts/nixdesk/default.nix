@@ -20,6 +20,7 @@
 
     bootloader.grub = {
       enable = true;
+      useOSProber = true;
       defaultEntry = 2;
 
       theme = {
