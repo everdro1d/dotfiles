@@ -16,7 +16,11 @@ in
 
       tools = {
         tmux.enable = true;
-        git.enable = true;
+        git = {
+          enable = true;
+          tui.lazygit.enable = true;
+          cli.github.enable = true;
+        };
       };
 
       # libraries.java.enable = true;
