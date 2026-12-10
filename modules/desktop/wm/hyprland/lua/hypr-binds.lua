@@ -22,16 +22,16 @@ hl.bind(mod .. " + SHIFT + P", hl.dsp.exec_cmd("hyprpicker -a"))
 -- Screenshot Utils ---------------
 local path = (useStandardNames == true) and "Pictures" or "media/images"
 -- Region
-local region = string.format("if area=$(XCURSOR_THEME=%s XCURSOR_SIZE=%s slurp -d -b 00000066); then grim -g \"$area\" - | tee >(wl-copy) > ~/%s/screenshots/sc-region-$(date +%F_%T).png && notify-send 'Screenshot Taken - Region' 'Saved to clipboard and screenshots directory.'; fi", pointerCursor.name or "", pointerCursor.size or "20", path)
+local region = string.format("if area=$(XCURSOR_THEME=%s XCURSOR_SIZE=%s slurp -d -b 00000066); then grim -g \"$area\" - | tee >(wl-copy) > ~/%s/screenshots/sc-region-$(date +%%F_%%T).png && notify-send 'Screenshot Taken - Region' 'Saved to clipboard and screenshots directory.'; fi", pointerCursor.name or "", pointerCursor.size or "20", path)
 hl.bind("PRINT", hl.dsp.exec_cmd(region))
 -- Focused Window
-local focused_win = string.format("grim -g \"$(hyprctl activewindow -j | jq -r '\"\\(.at[0]),\\(.at[1]) \\(.size[0])x\\(.size[1])\"')\" - | wl-copy && wl-paste > ~/%s/screenshots/sc-window-$(date +%F_%T).png && notify-send 'Screenshot Taken - Focused Window' 'Saved to clipboard and screenshots directory.'", path)
+local focused_win = string.format("grim -g \"$(hyprctl activewindow -j | jq -r '\"\\(.at[0]),\\(.at[1]) \\(.size[0])x\\(.size[1])\"')\" - | wl-copy && wl-paste > ~/%s/screenshots/sc-window-$(date +%%F_%%T).png && notify-send 'Screenshot Taken - Focused Window' 'Saved to clipboard and screenshots directory.'", path)
 hl.bind("SHIFT + PRINT", hl.dsp.exec_cmd(focused_win))
 -- Focused Display
-local focused_display = string.format("grim -o \"$(hyprctl monitors -j | jq -r '.[] | select(.focused) | .name')\" - | wl-copy && wl-paste > ~/%s/screenshots/sc-display-$(date +%F_%T).png && notify-send 'Screenshot Taken - Focused Display' 'Saved to clipboard and screenshots directory.'", path)
+local focused_display = string.format("grim -o \"$(hyprctl monitors -j | jq -r '.[] | select(.focused) | .name')\" - | wl-copy && wl-paste > ~/%s/screenshots/sc-display-$(date +%%F_%%T).png && notify-send 'Screenshot Taken - Focused Display' 'Saved to clipboard and screenshots directory.'", path)
 hl.bind(mod .. " + PRINT", hl.dsp.exec_cmd(focused_display))
 -- All Displays
-local all_displays = string.format("grim - | wl-copy && wl-paste > ~/%s/screenshots/sc-all-$(date +%F_%T).png && notify-send 'Screenshot Taken - All Displays' 'Saved to clipboard and screenshots directory.'", path)
+local all_displays = string.format("grim - | wl-copy && wl-paste > ~/%s/screenshots/sc-all-$(date +%%F_%%T).png && notify-send 'Screenshot Taken - All Displays' 'Saved to clipboard and screenshots directory.'", path)
 hl.bind(mod .. " + SHIFT + PRINT", hl.dsp.exec_cmd(all_displays))
 -- --------------------------------
 
