@@ -41,12 +41,19 @@ in
   };
 
   config = mkIf cfg.enable {
-    environment.systemPackages = [
-      pkgs.git
-      pkgs.git-filter-repo
+    environment = {
+      systemPackages = [
+        pkgs.git
+        pkgs.git-filter-repo
 
-      (pkgs.writeScriptBin "git-dl" (builtins.readFile (self + /utils/git-dl.sh)))
-    ] ++ lib.optionals (cfg.cli.github.enable) [ pkgs.gh ];
+        (pkgs.writeScriptBin "git-dl" (builtins.readFile (self + /utils/git-dl.sh)))
+      ] ++ lib.optionals (cfg.cli.github.enable) [ pkgs.gh ]
+        ++ lib.optionals (cfg.tui.lazygit.enable) [ pkgs.lazygit ];
+
+      shellAliases = {
+        lg = mkIf cfg.tui.lazygit.enable "lazygit";
+      };
+    };
 
     programs.git = {
       enable = true;
@@ -113,7 +120,7 @@ in
       };
 
       programs.lazygit = {
-        enable = true;
+        enable = cfg.tui.lazygit.enable;
 
         settings = {
           git = {
