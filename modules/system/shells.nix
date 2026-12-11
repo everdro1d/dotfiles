@@ -42,6 +42,10 @@ in
         bind '"\ee": edit-and-execute-command'
 
         shopt -s histappend checkwinsize globstar cdspell cmdhist
+
+        ${lib.optionalString (config.dro1dSystems.tools.fzf.enable)
+          ''eval "$(fzf --bash)"''
+        }
       '';
     };
 
@@ -66,6 +70,10 @@ in
         autoload -Uz edit-command-line
         zle -N edit-command-line
         bindkey '\ee' edit-command-line
+
+        ${lib.optionalString (config.dro1dSystems.tools.fzf.enable)
+          ''source <(fzf --zsh)''
+        }
       '';
     };
 
@@ -76,6 +84,10 @@ in
         fish_vi_key_bindings
 
         bind \ee edit_command_buffer
+
+        ${lib.optionalString (config.dro1dSystems.tools.fzf.enable)
+          ''fzf --fish | source''
+        }
       '';
     };
 
