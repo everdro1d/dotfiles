@@ -260,8 +260,9 @@ in
     timezone = "America/Regina"; # replace with config read when waybar updates to match new tzdata: ${config.time.timeZone}
     tooltip-format = ''
       <big>|D {:%Y-%m-%d  |
-        |T %H:%M:%S}    |</big>
-        <tt><small>{calendar}</small></tt>'';
+      |T %H:%M:%S}    |</big>
+      <tt><small>{calendar}</small></tt>
+    '';
 
     calendar = {
       mode = "year";
