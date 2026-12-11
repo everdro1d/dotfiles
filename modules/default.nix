@@ -9,5 +9,7 @@
     ./services
     ./system
     ./tools
+
+    ./overlays.nix
   ];
 }
