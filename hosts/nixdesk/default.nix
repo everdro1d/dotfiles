@@ -13,6 +13,7 @@
     };
 
     users.users.everdro1d = {
+      autoLogin = true;
       identity.email = "everdro1d-github@pm.me";
       trusted = true;
       extraGroups = [ "render" "input" "audio" "video" ];
