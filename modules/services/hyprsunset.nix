@@ -1,6 +1,6 @@
 { config, lib, pkgs, ... }:
 let
-  inherit (lib) mkIf mkEnableOption mapAttrs;
+  inherit (lib) mkIf mkEnableOption mkOption types mapAttrs;
 
   cfg = config.dro1dSystems.services.hyprsunset;
   users = config.dro1dSystems.users.users;
@@ -8,6 +8,20 @@ in
 {
   options.dro1dSystems.services.hyprsunset = {
     enable = mkEnableOption "Enable and setup hyprsunset.";
+
+    profile = mkOption {
+      type = types.listOf types.attrs;
+      default = [
+        {
+          time = "06:00";
+          temperature = 6000;
+        }
+        {
+          time = "18:00";
+          temperature = 3000;
+        }
+      ];
+    };
   };
 
   config = mkIf cfg.enable {
@@ -26,17 +40,7 @@ in
           enable = true;
           settings = {
             max-gamma = 100;
-
-            profile = [
-              {
-                time = "06:00";
-                temperature = 6000;
-              }
-              {
-                time = "20:00";
-                temperature = 3000;
-              }
-            ];
+            profile = cfg.profile;
           };
 
           systemdTarget = "graphical-session.target";

@@ -32,6 +32,18 @@
       };
     };
 
+    services = {
+      hyprsunset.profile = [
+        {
+          time = "09:00";
+          temperature = 6000;
+        }
+        {
+          time = "17:00";
+          temperature = 3000;
+        }
+      ];
+    };
   };
 
 # --- PKGS ---
