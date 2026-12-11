@@ -33,7 +33,9 @@ in
   "custom/hyprpaper-randomizer-cycle" = {
     format = "";
     tooltip = false;
-    on-click = "hyprpaper-randomizer --cache-cycle --fit-mode cover --multi --use-vertical ${light-arg}";
+    on-click = "hyprpaper-randomizer --lock";
+    on-click-middle = "pgrep '^(hyprpaper)$' && systemctl --user stop hyprpaper.service || systemctl --user start hyprpaper.service";
+    on-scroll-up = "hyprpaper-randomizer --cache-cycle --fit-mode cover --multi --use-vertical ${light-arg}";
     on-click-right = '' notify-send 'Active Cache' $(hyprpaper-randomizer --cache-list | grep "*" | cut -d " " -f2) '';
   };
 
