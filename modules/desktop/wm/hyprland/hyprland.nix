@@ -232,10 +232,6 @@ in
                     ''hl.exec_cmd("echo -n $(cat ~/.keyring-pass) | gnome-keyring-daemon --replace --unlock --components=secrets")''
                   }
 
-                  ${lib.optionalString con.desktop.setup.pointerCursor.enable
-                    ''hl.exec_cmd("sleep 0.2 && hyprctl setcursor ${con.desktop.setup.pointerCursor.name} ${con.desktop.setup.pointerCursor.size}")''
-                  }
-
                   ${lib.optionalString con.tools.clipse.enable
                     ''hl.exec_cmd("clipse -listen")''
                   }

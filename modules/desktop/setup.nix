@@ -36,9 +36,14 @@ in
 
     home-manager.users = mapAttrs (username: u: {
       home.pointerCursor = mkIf cfg.pointerCursor.enable {
+        enable = true;
         name = cfg.pointerCursor.name; #"Vimix-cursors";
         size = cfg.pointerCursor.size; #20;
         package = cfg.pointerCursor.package; #pkgs.vimix-cursors;
+
+        hyprcursor.enable = true;
+        gtk.enable = true;
+        x11.enable = true;
       };
     }) users;
   };
