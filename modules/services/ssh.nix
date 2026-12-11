@@ -73,7 +73,11 @@ in
       "${cfg.whitelistedInterface}".allowedTCPPorts = [ 22 ];
     };
 
-    home-manager.users = mapAttrs (username: u: {
+    home-manager.users = mapAttrs (username: u: { lib, ... }: {
+      home.activation.createSshSocketDir = lib.hm.dag.entryAfter ["writeBoundary"] ''
+        run mkdir -p "$HOME/.ssh/sockets"
+      '';
+
       programs.ssh = {
         enable = true;
         enableDefaultConfig = false;
