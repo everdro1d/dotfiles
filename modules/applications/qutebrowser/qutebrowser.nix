@@ -37,11 +37,6 @@ in
         '';
 
         file = {
-          ".config/qutebrowser/userscripts/qute-proton-pass" = {
-            text = builtins.readFile (./scripts/qute-proton-pass.sh);
-            executable = true;
-          };
-
           ".config/qutebrowser/userscripts/open-proton-pass" = {
             text = builtins.readFile (./scripts/open-proton-pass.sh);
             executable = true;
@@ -160,11 +155,7 @@ in
             "^" = "move-to-start-of-line";
           };
 
-          insert = {
-            "<Ctrl-b>" = "spawn --userscript qute-proton-pass";
-            "<Ctrl-p>" = "spawn --userscript qute-proton-pass -p";
-            "<Ctrl-u>" = "spawn --userscript qute-proton-pass -u";
-          };
+          insert = { };
         };
 
         settings = {
