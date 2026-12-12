@@ -161,6 +161,11 @@ in
         };
 
         settings = {
+          url = {
+            start_pages = [ "${SEARXNG_URL}" ];
+            default_page = "${SEARXNG_URL}";
+          };
+
           content = {
             autoplay = false;
             pdfjs = true;
