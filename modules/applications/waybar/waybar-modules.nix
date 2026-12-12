@@ -2,6 +2,8 @@
 # https://www.nerdfonts.com/cheat-sheet
 # symbol lookup
 let
+  inherit (config.nix-styles) colors;
+
   darkFileContent = lib.strings.trim (builtins.readFile (self + /.is-dark));
   light-arg = if (config.dro1dSystems.desktop.wallpapers.allowAll) then "" else if (darkFileContent == "light") then "--light" else "--dark";
 in
@@ -270,11 +272,11 @@ in
       weeks-pos = "right";
 
       format = {
-        months = "<span color='#DDD8BB'><b>{}</b></span>";
-        days = "<span color='#827F7A'><b>{}</b></span>";
-        weeks = "<span color='#614A82'><b>W{}</b></span>";
-        weekdays = "<span color='#CC6D00'><b>{}</b></span>";
-        today = "<span color='#DDD8BB' background='#C84053'><b><u>{}</u></b></span>";
+        months = "<span color='${colors.hex.foreground}'><b>{}</b></span>";
+        days = "<span color='${colors.hex.active-tab-foreground}'><b>{}</b></span>";
+        weeks = "<span color='${colors.hex.color5}'><b>W{}</b></span>";
+        weekdays = "<span color='${colors.hex.color16}'><b>{}</b></span>";
+        today = "<span color='${colors.hex.foreground}' background='${colors.hex.color1}'><b><u>{}</u></b></span>";
       };
     };
 
