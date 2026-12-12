@@ -12,6 +12,10 @@ let
   hostNames = lib.attrNames (lib.filterAttrs (hostName: type:
     type == "directory" && builtins.pathExists "${hostsDir}/${hostName}/default.nix"
   ) (builtins.readDir hostsDir));
+
+  # devShells need this to be specified, update list when a different system gets added
+  systems = [ "x86_64-linux" ];
+  forAllSystems = lib.genAttrs systems;
 in {
   nixosConfigurations = lib.genAttrs hostNames (hostName:
     let
@@ -31,5 +35,15 @@ in {
         (hostsDir + "/${hostName}/hardware-configuration.nix")
       ];
     }
+  );
+
+  devShells = forAllSystems (system:
+    let
+      pkgs = import nixpkgs {
+        inherit system;
+        overlays = [ (import ./pkgs) ];
+        config.allowUnfree = true;
+      };
+    in import ./shells { inherit pkgs; }
   );
 }
