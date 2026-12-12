@@ -17,6 +17,12 @@ let
   # devShells need this to be specified, update list when a different system gets added
   systems = [ "x86_64-linux" ];
   forAllSystems = lib.genAttrs systems;
+
+  # template autodiscovery
+  templatesDir = ./templates;
+  templateNames = lib.attrNames (lib.filterAttrs (name: type:
+    type == "directory"
+  ) (builtins.readDir templatesDir));
 in {
   nixosConfigurations = lib.genAttrs hostNames (hostName:
     let
@@ -47,4 +53,9 @@ in {
       };
     in import ./shells { inherit pkgs; }
   );
+
+  templates = lib.genAttrs templateNames (name: {
+    path = templatesDir + "/${name}";
+    description = "${name} flake template";
+  });
 }
