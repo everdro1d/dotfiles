@@ -3,7 +3,9 @@ let
   inherit (lib) mkIf mkEnableOption mkMerge mapAttrs optionalString;
   inherit (config.nix-styles) colors;
 
-  LINKDING_URL="https://linkding.axolotl-beardie.ts.net";
+  TAILSCALE_NAME="axolotl-beardie";
+  LINKDING_URL="https://linkding.${TAILSCALE_NAME}.ts.net";
+  SEARXNG_URL="https://searxng.${TAILSCALE_NAME}.ts.net";
 
   cfg = config.dro1dSystems.applications.qutebrowser;
   users = config.dro1dSystems.users.users;
@@ -485,11 +487,15 @@ in
             map (file: pkgs.writeText file (builtins.readFile (dir + "/${file}"))) jsFiles;
 
         searchEngines = {
-          "DEFAULT" = "https://www.google.com/search?hl=en&q={}";
+          "DEFAULT" = "https://searxng.${TAILSCALE_NAME}.ts.net/search?q={}";
+
+          "!nix" = "https://nixsearch.thekoppe.com/?q={}";
           "!npkg" = "https://search.nixos.org/packages?channel=unstable&query={}";
           "!nw" = "https://wiki.nixos.org/w/index.php?search={}";
           "!hm" = "https://nix-community.github.io/home-manager/options/home-manager/index.html?search={}";
+
           "!g" = "https://www.google.com/search?hl=en&q={}";
+          "!gem" = "https://www.google.com/search?udm=50&q={}";
           "!ddg" = "https://duckduckgo.com/?q={}";
         };
 
