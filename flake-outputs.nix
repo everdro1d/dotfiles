@@ -7,8 +7,9 @@
 @inputs:
 let
   lib = nixpkgs.lib;
-  hostsDir = ./hosts;
 
+  # host autodiscovery
+  hostsDir = ./hosts;
   hostNames = lib.attrNames (lib.filterAttrs (hostName: type:
     type == "directory" && builtins.pathExists "${hostsDir}/${hostName}/default.nix"
   ) (builtins.readDir hostsDir));
