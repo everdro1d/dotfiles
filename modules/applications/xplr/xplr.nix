@@ -100,6 +100,56 @@ in
           require("context-switch").setup()
 
           require("zentable").setup()
+
+          xplr.fn.custom.preview_pane = {}
+          xplr.fn.custom.preview_pane.render = function(ctx)
+            local n = ctx.app.focused_node
+            if n then
+              local fallback = xplr.util.to_yaml(xplr.util.node(n.relative_path))
+              if n.is_dir then
+                return {
+                  CustomOutput = {
+                    ui = { title = { format = " dir " } },
+                    command = { "tree", "-x", "-C", "-L", "2", n.relative_path },
+                    fallback = fallback,
+                  },
+                }
+              elseif n.mime_essence and n.mime_essence:match("^image/") then
+                return {
+                  CustomGraphics = {
+                    ui = { title = { format = " img " .. n.relative_path .. " " } },
+                    path = n.relative_path,
+                    fallback = fallback,
+                  },
+                }
+              elseif n.is_file then
+                return {
+                  CustomOutput = {
+                    ui = { title = { format = " file " } },
+                    command = {
+                      "bat",
+                      "-f",
+                      "--binary=as-text",
+                      string.format("--line-range=:%s", ctx.layout_size.height),
+                      string.format("--terminal-width=%s", ctx.layout_size.width),
+                      n.relative_path,
+                    },
+                    fallback = fallback,
+                  },
+                }
+              else
+                return {
+                  CustomParagraph = { ui = { title = { format = " unknown " } }, body = fallback },
+                }
+              end
+            end
+            return { CustomParagraph = { ui = { title = { format = " err " } }, body = "" } }
+          end
+
+          local preview_pane = { Dynamic = "custom.preview_pane.render" }
+
+          xplr.config.layouts.builtin.default =
+            xplr.util.layout_replace(xplr.config.layouts.builtin.default, "HelpMenu", preview_pane)
         '';
       };
     }) users;
