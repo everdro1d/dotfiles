@@ -47,7 +47,7 @@ in
 
     home-manager = {
       sharedModules = [
-        inputs.neovim-dotfiles.homeFiles.nvimConfig
+        inputs.neovim-dotfiles.homeManagerModules.default
       ];
 
       users = mapAttrs (username: u: {

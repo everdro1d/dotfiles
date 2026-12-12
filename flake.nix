@@ -15,13 +15,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # --- LIBS ---
-
-    rust-overlay = {
-      url = "github:oxalica/rust-overlay";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # --- APPS ---
 
     hyprdynamicmonitors = {
@@ -35,7 +28,6 @@
     hyprmon-templates = {
       url = "github:everdro1d/tiny-projects?ref=hyprmon-templates";
       inputs = {
-        flake-utils.follows = "flake-utils";
         nixpkgs.follows = "nixpkgs";
       };
     };
@@ -50,38 +42,24 @@
 
     hyprpaper-randomizer = {
       url = "github:everdro1d/hyprpaper-randomizer";
-      inputs = {
-        flake-utils.follows = "flake-utils";
-        nixpkgs.follows = "nixpkgs";
-      };
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     dro1d-anyrun-plugins = {
       url = "github:everdro1d/anyrun-plugins";
-      inputs = {
-        flake-utils.follows = "flake-utils";
-        nixpkgs.follows = "nixpkgs";
-        rust-overlay.follows = "rust-overlay";
-      };
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     notify-history-tui = {
       url = "github:everdro1d/notify-history-tui";
-      inputs = {
-        flake-utils.follows = "flake-utils";
-        nixpkgs.follows = "nixpkgs";
-        rust-overlay.follows = "rust-overlay";
-      };
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     neovim-dotfiles.url = "github:everdro1d/neovim-dotfiles";
 
     wuthering-grub2-themes = {
       url = "github:everdro1d/wuthering-grub2-themes-nix";
-      inputs = {
-        flake-utils.follows = "flake-utils";
-        nixpkgs.follows = "nixpkgs";
-      };
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nix-styles.url = "github:everdro1d/nix-styles";
