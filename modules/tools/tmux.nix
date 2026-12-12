@@ -123,6 +123,8 @@ in
           set -g window-status-activity-style "fg=${colors.hex.foreground},bg=${colors.hex.background},none"
           set -g window-status-separator ""
           set -g window-status-style "fg=${colors.hex.foreground},bg=${colors.hex.background},none"
+          # define default tab colors (overwritten by format below), and disable the default underscore option tmux +3.8
+          set -g window-status-current-style "fg=${colors.hex.foreground},bg=${colors.hex.active-tab-background},nounderscore"
 
           # Statusline - current window
           set -g window-status-current-format "#[fg=${colors.hex.color4},bg=${colors.hex.active-tab-background}]#I: #[fg=${colors.hex.color1},bg=${colors.hex.active-tab-background}](✓) #[fg=${active-fg},bg=${colors.hex.active-tab-background}]#(echo '#{pane_current_path}' | rev | cut -d'/' -f-2 | rev) "
