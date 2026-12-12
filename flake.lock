@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797059590,
-        "narHash": "sha256-Lt8KXSqti5rsx4RrG0JFkktm2tseWrwuze49+US/anE=",
+        "lastModified": 1797064386,
+        "narHash": "sha256-WG6FMrU7JsrVV1UOi0SKhFedulrOEZ9UOwVEQ3RJOFw=",
         "owner": "everdro1d",
         "repo": "anyrun-plugins",
-        "rev": "0785911cda827142368f1091028b78b96f511a82",
+        "rev": "d03a8d6c262f8761d6b6653a1b73e7dc3cabe36c",
         "type": "github"
       },
       "original": {
@@ -68,11 +68,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796790674,
-        "narHash": "sha256-QaGnMLLsQ5OAAZmbvCPVN3gzJbgQKctlXnc/ObujPvY=",
+        "lastModified": 1797038586,
+        "narHash": "sha256-BAeblF1vhRSieACIPO/f7nRQf3Sg+SjUnzUfTohkbkg=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "24e60be4c1e46ad242ef55631be1eabcb5f4065e",
+        "rev": "0b24159c6be524bdfa9f757e679c3d3f35cae85e",
         "type": "github"
       },
       "original": {
@@ -147,11 +147,11 @@
     },
     "neovim-dotfiles": {
       "locked": {
-        "lastModified": 1797062758,
-        "narHash": "sha256-ULeMpnJ4d6pW4SixPUeQDEShjV8xwJJNkbhRSQvEoe4=",
+        "lastModified": 1797065251,
+        "narHash": "sha256-WAswtu9sOpvogb4wtBfoPlZ/f6IE2mMdPwUyF8GCrrs=",
         "owner": "everdro1d",
         "repo": "neovim-dotfiles",
-        "rev": "05f4ca448b4fabb7ed2083736d3c3ad4aeea7724",
+        "rev": "256dddeeb35c228f0b92c63b19ff4d4d6b5beb87",
         "type": "github"
       },
       "original": {
