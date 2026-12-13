@@ -49,6 +49,9 @@
         }
       ];
     };
+
+    # allow both light and dark mode wallpapers in both modes
+    desktop.wallpapers.allowAll = true;
   };
 
 # --- PKGS ---
