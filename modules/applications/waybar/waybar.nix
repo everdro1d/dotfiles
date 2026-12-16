@@ -32,7 +32,7 @@ in
         enable = true;
         style = let
           module-bg = if (config.nix-styles.isDark) then colors.inner.rgb.color0 else colors.inner.rgb.active-tab-background;
-          font-size = if (config.dro1dSystems.isPortable) then "13" else "11";
+          font-size = if (config.dro1dSystems.isPortable) then "12" else "11";
         in ''
           #waybar {
               font-size: ${font-size}px;
