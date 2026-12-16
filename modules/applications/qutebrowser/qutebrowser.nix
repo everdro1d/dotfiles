@@ -515,7 +515,7 @@ in
         is_windows = platform.system() == "Windows"
 
         if is_windows:
-            config.set("downloads.location.directory", "~\Downloads")
+            config.set("downloads.location.directory", "~\\Downloads")
             config.set("editor.command", [ "nvim-qt", "{file}" ])
         else:
             ${optionalString (!config.dro1dSystems.home.setup.useStandardNames) ''
