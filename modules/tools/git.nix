@@ -116,6 +116,7 @@ in
           "out/"
           "result/"
           "target/"
+          "__pycache__"
           "**/.DS_Store"
         ];
       };
