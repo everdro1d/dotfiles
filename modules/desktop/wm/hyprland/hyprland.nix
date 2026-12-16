@@ -277,6 +277,11 @@ in
                   ${lib.optionalString con.applications.synology-drive.enable
                     ''hl.exec_cmd("QT_STYLE_OVERRIDE=Fusion QT_QPA_PLATFORM=xcb synology-drive autostart")''
                   }
+
+                  ${lib.optionalString con.applications.qutebrowser.enable
+                    # autostart qutebrowser to avoid long cold start times
+                    ''hl.exec_cmd("qutebrowser --nowindow")''
+                  }
               end)
             '';
             autoLoad = true;
