@@ -115,6 +115,7 @@ in
           "build/"
           "out/"
           "result/"
+          "target/"
           "**/.DS_Store"
         ];
       };
