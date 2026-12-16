@@ -52,6 +52,19 @@ in
       };
     };
 
+    tty = {
+      size = mkOption {
+        type = types.enum [ "12" "14" "16" "18" "20" "22" "24" "28" "32" ];
+        default = if config.dro1dSystems.isPortable then "24" else "20";
+        description = "Font size.";
+      };
+
+      bold = mkOption {
+        type = types.bool;
+        default = true;
+      };
+    };
+
     extraFontPackages = mkOption {
       type = types.listOf types.package;
       default = [];
@@ -71,6 +84,12 @@ in
       ]
       ++ cfg.extraFontPackages
       );
+    };
+
+    console = {
+      earlySetup = true;
+      packages = [ pkgs.terminus_font ];
+      font = "ter-1${ cfg.tty.size }${ if cfg.tty.bold then "b" else "n" }";
     };
 
     home-manager.users = mapAttrs (username: u: {
