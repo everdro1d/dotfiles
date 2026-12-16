@@ -494,6 +494,9 @@ in
         searchEngines = {
           "DEFAULT" = "https://searxng.${TAILSCALE_NAME}.ts.net/search?q={}";
 
+          # tailscale
+          "ts" = "https://{}.${TAILSCALE_NAME}.ts.net";
+
           "!nix" = "https://nixsearch.thekoppe.com/?q={}";
           "!npkg" = "https://search.nixos.org/packages?channel=unstable&query={}";
           "!nw" = "https://wiki.nixos.org/w/index.php?search={}";
