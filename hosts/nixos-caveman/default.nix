@@ -18,6 +18,7 @@
       autoLogin = true;
       identity.email = "everdro1d-github@pm.me";
       trusted = true;
+      extraGroups = [ "render" "input" "audio" "video" ];
     };
 
     bootloader.grub = {
@@ -50,6 +51,8 @@
 # --- PKGS ---
   environment.systemPackages = with pkgs; [
     jq
+
+    yt-dlp
 
     spotify
   ];
