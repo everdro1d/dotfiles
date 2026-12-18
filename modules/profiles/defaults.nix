@@ -39,7 +39,10 @@ in
       services = {
         tailscale.enable = true;
         ssh.enable = true;
-        proton-vpn.enable = true;
+        proton-vpn = {
+          enable = true;
+          gui.enable = true;
+        };
 
         mounting.enable = true;
       };
