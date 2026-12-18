@@ -23,6 +23,10 @@ in
         };
       };
 
+      packages = {
+        jq.enable = true;
+      };
+
       # libraries.java.enable = true;
     };
   };

@@ -50,8 +50,6 @@
 
 # --- PKGS ---
   environment.systemPackages = with pkgs; [
-    jq
-
     yt-dlp
 
     spotify
