@@ -1,5 +1,20 @@
 {
   "nodes": {
+    "browserStartpage": {
+      "locked": {
+        "lastModified": 1797640524,
+        "narHash": "sha256-UvZJ/LoNphAm7PaNiACOpQFKHlzPsO7jaTui3kpWkQM=",
+        "owner": "everdro1d",
+        "repo": "startpage",
+        "rev": "4a33b69e6fcb7b04c4aa033e108467c4b06632a4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "everdro1d",
+        "repo": "startpage",
+        "type": "github"
+      }
+    },
     "dro1d-anyrun-plugins": {
       "inputs": {
         "nixpkgs": [
@@ -229,6 +244,7 @@
     },
     "root": {
       "inputs": {
+        "browserStartpage": "browserStartpage",
         "dro1d-anyrun-plugins": "dro1d-anyrun-plugins",
         "flake-utils": "flake-utils",
         "gazelle": "gazelle",

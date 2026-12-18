@@ -64,6 +64,8 @@
 
     nix-styles.url = "github:everdro1d/nix-styles";
 
+    browserStartpage.url = "github:everdro1d/startpage";
+
   };
 
   # --- --- --- ---
