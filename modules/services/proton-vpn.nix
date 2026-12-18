@@ -1,6 +1,6 @@
 { config, lib, pkgs, ... }:
 let
-  inherit (lib) mkIf mkEnableOption;
+  inherit (lib) mkIf mkEnableOption mkOption types;
   cfg = config.dro1dSystems.services.proton-vpn;
 in
 {
@@ -9,6 +9,11 @@ in
 
     gui = {
       enable = mkEnableOption "Enable proton-vpn-cli.";
+      autoStart = mkOption {
+        type = types.bool;
+        default = false;
+        description = "Open proton vpn on startup.";
+      };
     };
   };
 
