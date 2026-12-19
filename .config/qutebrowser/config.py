@@ -75,7 +75,7 @@ config.set("completion.scrollbar.width", 10)
 config.set("completion.web_history.max_items", 10)
 config.set("confirm_quit", ["multiple-tabs", "downloads"])
 config.set("content.autoplay", False)
-config.set("content.blocking.adblock.lists", ["https://easylist.to/easylist/easylist.txt", "https://easylist.to/easylist/easyprivacy.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/legacy.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/filters.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/filters-2020.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/filters-2021.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/filters-2022.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/filters-2023.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/filters-2024.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/filters-2025.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/filters-2026.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/badware.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/privacy.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/badlists.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/annoyances.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/annoyances-cookies.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/annoyances-others.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/badlists.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/quick-fixes.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/resource-abuse.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/unbreak.txt"])
+config.set("content.blocking.adblock.lists", ["https://easylist.to/easylist/easylist.txt", "https://easylist.to/easylist/easyprivacy.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/legacy.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/filters.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/filters-general.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/filters-mobile.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/filters-2020.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/filters-2021.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/filters-2022.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/filters-2023.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/filters-2024.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/filters-2025.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/filters-2026.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/badware.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/privacy.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/privacy-removeparam.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/badlists.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/annoyances.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/annoyances-cookies.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/annoyances-others.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/badlists.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/quick-fixes.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/resource-abuse.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/unbreak.txt", "https://github.com/uBlockOrigin/uAssets/raw/master/filters/lan-block.txt"])
 config.set("content.blocking.enabled", True)
 config.set("content.blocking.method", "adblock")
 config.set("content.blocking.whitelist", [])
@@ -99,6 +99,7 @@ config.set("hints.chars", "aoeuidhtns")
 config.set("input.insert_mode.auto_load", True)
 config.set("messages.timeout", 5000)
 config.set("tabs.indicator.width", 2)
+config.set("tabs.mode_on_change", "restore")
 config.set("tabs.select_on_remove", "last-used")
 config.set("tabs.show", "multiple")
 config.set("zoom.default", "100%")
@@ -108,10 +109,13 @@ c.aliases['w'] = "session-save"
 c.aliases['wq'] = "quit --save"
 c.url.searchengines['!ddg'] = "https://duckduckgo.com/?q={}"
 c.url.searchengines['!g'] = "https://www.google.com/search?hl=en&q={}"
+c.url.searchengines['!gem'] = "https://www.google.com/search?udm=50&q={}"
 c.url.searchengines['!hm'] = "https://nix-community.github.io/home-manager/options/home-manager/index.html?search={}"
+c.url.searchengines['!nix'] = "https://nixsearch.thekoppe.com/?q={}"
 c.url.searchengines['!npkg'] = "https://search.nixos.org/packages?channel=unstable&query={}"
 c.url.searchengines['!nw'] = "https://wiki.nixos.org/w/index.php?search={}"
-c.url.searchengines['DEFAULT'] = "https://www.google.com/search?hl=en&q={}"
+c.url.searchengines['DEFAULT'] = "https://searxng.axolotl-beardie.ts.net/search?q={}"
+c.url.searchengines['ts'] = "https://{}.axolotl-beardie.ts.net"
 config.bind("N", "scroll up", mode="caret")
 config.bind("S", "scroll right", mode="caret")
 config.bind("T", "scroll down", mode="caret")
@@ -119,9 +123,7 @@ config.bind("^", "move-to-start-of-line", mode="caret")
 config.bind("n", "move-to-prev-line", mode="caret")
 config.bind("s", "move-to-next-char", mode="caret")
 config.bind("t", "move-to-next-line", mode="caret")
-config.bind("<Ctrl-b>", "spawn --userscript qute-proton-pass", mode="insert")
-config.bind("<Ctrl-p>", "spawn --userscript qute-proton-pass -p", mode="insert")
-config.bind("<Ctrl-u>", "spawn --userscript qute-proton-pass -u", mode="insert")
+
 config.bind(",T", "hint userscript all translate --text", mode="normal")
 config.bind(",au", "adblock-update", mode="normal")
 config.bind(",po", "spawn --userscript open-proton-pass", mode="normal")
@@ -164,9 +166,19 @@ config.bind("s", "scroll right", mode="normal")
 config.bind("t", "scroll down", mode="normal")
 config.bind("u", "hint", mode="normal")
 config.bind("yu", "hint links yank", mode="normal")
+config.bind("<Alt-/>", "cmd-set-text /", mode="passthrough")
+config.bind("<Alt-:>", "cmd-set-text :", mode="passthrough")
+config.bind("<Alt-O>", "cmd-set-text -s :open -t", mode="passthrough")
+config.bind("<Alt-o>", "cmd-set-text -s :open", mode="passthrough")
 
 # bind with replacement
 config.bind("?", f"open -t {(config.configdir / 'help.html').as_uri()}")
+
+# auto enter passthrough mode on startpage
+config.set("input.mode_override", "passthrough", (config.configdir / 'startpage/index.html').as_uri())
+config.set("url.default_page", (config.configdir / "startpage/index.html").as_uri())
+config.set("url.start_pages", [(config.configdir / "startpage/index.html").as_uri()])
+
 
 # check windows specific options
 import platform
@@ -174,16 +186,22 @@ import platform
 is_windows = platform.system() == "Windows"
 
 if is_windows:
-    config.set("downloads.location.directory", "~\Downloads")
+    config.set("downloads.location.directory", "~\\Downloads")
     config.set("editor.command", [ "nvim-qt", "{file}" ])
 else:
     config.set("downloads.location.directory", "$HOME/download")
+
+    
+
     config.set("editor.command", [ "kitty", "--class", "floatingMedium", "-e", "nvim", "-f", "{file}" ])
 
     config.set("fileselect.handler", "external")
-    config.set("fileselect.folder.command", [ "xplr-picker", "0", "1", "1", "/home/everdro1d/download", "{}" ])
-    config.set("fileselect.multiple_files.command", [ "xplr-picker", "1", "0", "1", "/home/everdro1d/download", "{}" ])
-    config.set("fileselect.single_file.command", [ "xplr-picker", "0", "0", "1", "/home/everdro1d/download", "{}" ])
+config.set("fileselect.folder.command", [ "xplr-picker", "0", "1", "1", "/home/everdro1d/download", "{}" ])
+config.set("fileselect.multiple_files.command", [ "xplr-picker", "1", "0", "1", "/home/everdro1d/download", "{}" ])
+config.set("fileselect.single_file.command", [ "xplr-picker", "0", "0", "1", "/home/everdro1d/download", "{}" ])
+
+
+
 
 config.set("content.javascript.clipboard", "access", "*.google.com")
 config.set("content.autoplay", True, "*.youtube.com")
