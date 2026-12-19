@@ -17,13 +17,22 @@ in {
     };
 
     users.users.${identity.online.username} = {
-      autoLogin = true;
+      autoLogin = false;
       identity = {
         name = identity.online.fullName;
         email = identity.online.email;
         pubKeys = identity.online.pubKeys;
       };
       trusted = true;
+      extraGroups = [ "render" "input" "audio" "video" ];
+    };
+
+    users.users.${identity.personal.username} = {
+      identity = {
+        name = identity.personal.fullName;
+        email = identity.personal.email;
+        pubKeys = identity.personal.pubKeys;
+      };
       extraGroups = [ "render" "input" "audio" "video" ];
     };
 
