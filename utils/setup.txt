@@ -1,3 +1,9 @@
+Ensure Exists:
+- nix-secrets at /etc/nixos/nix-secrets
+  - chown by main/admin user and chmod 700 or 770
+
+Rebuild
+
 Login to:
 - Proton Pass (gui & cli)
     - pass-cli settings set default-vault --vault-name VAULT_NAME
@@ -10,3 +16,4 @@ Follow-up:
 
 Misc:
 - create ~/.keyring-pass to unlock the keyring if using autologin
+  - TODO: replace with agenix impl.

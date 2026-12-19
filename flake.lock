@@ -175,6 +175,21 @@
         "type": "github"
       }
     },
+    "nix-secrets": {
+      "locked": {
+        "lastModified": 1797664879,
+        "narHash": "sha256-acJw5L7VshpCWrmSmv7CQZqeL+K7JsRyyT3DjaFM1nE=",
+        "ref": "refs/heads/master",
+        "rev": "899bbd378e965717149297a85ed750ec00bc3939",
+        "revCount": 1,
+        "type": "git",
+        "url": "file:///etc/nixos/nix-secrets"
+      },
+      "original": {
+        "type": "git",
+        "url": "file:///etc/nixos/nix-secrets"
+      }
+    },
     "nix-styles": {
       "locked": {
         "lastModified": 1778887735,
@@ -253,6 +268,7 @@
         "hyprmon-templates": "hyprmon-templates",
         "hyprpaper-randomizer": "hyprpaper-randomizer",
         "neovim-dotfiles": "neovim-dotfiles",
+        "nix-secrets": "nix-secrets",
         "nix-styles": "nix-styles",
         "nixos": "nixos",
         "nixpkgs": "nixpkgs",

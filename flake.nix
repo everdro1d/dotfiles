@@ -15,6 +15,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    nix-secrets = {
+      url = "git+file:///etc/nixos/nix-secrets";
+      # inputs.nixpkgs.follows = "nixpkgs"; # waiting for agenix#468 (PR)
+      flake = true;
+    };
+
     # --- APPS ---
 
     hyprdynamicmonitors = {
