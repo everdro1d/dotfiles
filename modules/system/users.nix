@@ -18,7 +18,7 @@ in
           autoLogin = mkOption {
             type = types.bool;
             default = false;
-            description = "Whether to autologin this user via getty. NOTE! Only one user can have this set.";
+            description = "Whether to autologin this user. NOTE! Only one user can have this set.";
           };
 
           allowRemoteLogin = mkOption {
@@ -80,9 +80,7 @@ in
     };
   };
 
-  config = let
-    autoLoginUser = lib.findFirst (u: cfg.users.${u}.autoLogin) null (lib.attrNames cfg.users);
-  in {
+  config =  {
     assertions = [
       {
         assertion = (lib.count (u: u.autoLogin) (lib.attrValues cfg.users)) <= 1;
@@ -90,7 +88,12 @@ in
       }
     ];
 
-    services.getty.autologinUser = mkIf (autoLoginUser != null) autoLoginUser;
+    dro1dSystems.loginManagers.autoLogin = let
+      autoLoginUser = lib.findFirst (u: cfg.users.${u}.autoLogin) null (lib.attrNames cfg.users);
+    in mkIf (autoLoginUser != null) {
+      enable = true;
+      user = autoLoginUser;
+    };
 
     users.users = mapAttrs (username: u: {
       isNormalUser = true;

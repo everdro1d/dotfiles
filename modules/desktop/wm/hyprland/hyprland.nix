@@ -44,7 +44,7 @@ in
       ++ lib.optional cfg.uwsm.enable pkgs.uwsm
       ;
 
-      shellInit = mkIf cfg.uwsm.enable ''
+      shellInit = mkIf (cfg.uwsm.enable && con.loginManagers.backend == "none") ''
         # add tmux check to stop attempting opening compositor on tmux launch
         if [ -z "$TMUX" ] && uwsm check may-start; then
           exec uwsm start hyprland.desktop
@@ -224,7 +224,11 @@ in
             autoLoad = true;
           };
 
-          "startup" = {
+          "startup" = let
+            lockOnStart = con.tools.hyprlock.enable && con.loginManagers.backend == "none";
+            paperEnabled = con.services.hyprpaper.enable;
+            randomizerEnabled = con.services.hyprpaper.randomizer.enable;
+          in {
             content = ''
               hl.on("hyprland.start", function()
 
@@ -244,20 +248,16 @@ in
                     ''hl.exec_cmd("hyprdynamicmonitors run")''
                   }
 
-                  ${lib.optionalString (con.services.hyprpaper.enable && !con.tools.hyprlock.enable)
-                    ''hl.exec_cmd("${pkgs.hyprpaper}/bin/hyprpaper")''
-                  }
-
-                  ${lib.optionalString (con.services.hyprpaper.enable && con.tools.hyprlock.enable)
-                    ''hl.exec_cmd("until systemctl --user is-active --quiet hyprpaper; do sleep 0.1; done sleep 0.1; ${pkgs.hyprlock}/bin/hyprlock")''
-                  }
-
-                  ${lib.optionalString (con.services.hyprpaper.randomizer.enable && con.tools.hyprlock.enable)
-                    ''hl.exec_cmd("until systemctl --user is-active --quiet hyprpaper; do sleep 0.1; done && hyprpaper-randomizer ${light-arg} --multi --use-vertical --fit-mode cover; sleep 0.1; ${pkgs.hyprlock}/bin/hyprlock")''
-                  }
-
-                  ${lib.optionalString (!con.services.hyprpaper.enable && con.tools.hyprlock.enable)
-                    ''hl.exec_cmd("${pkgs.hyprlock}/bin/hyprlock")''
+                  ${
+                    if !lockOnStart then
+                      lib.optionalString paperEnabled ''hl.exec_cmd("${pkgs.hyprpaper}/bin/hyprpaper")''
+                    else if paperEnabled then
+                      let
+                        randomizerCmd = lib.optionalString randomizerEnabled "hyprpaper-randomizer ${light-arg} --multi --use-vertical --fit-mode cover; ";
+                      in
+                      ''hl.exec_cmd("until systemctl --user is-active --quiet hyprpaper; do sleep 0.15; done && ${randomizerCmd}sleep 0.1; ${pkgs.hyprlock}/bin/hyprlock")''
+                    else
+                      ''hl.exec_cmd("${pkgs.hyprlock}/bin/hyprlock")''
                   }
 
                   ${lib.optionalString con.applications.waybar.enable

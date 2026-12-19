@@ -8,6 +8,7 @@ in
     ./wm
 
     ./fonts.nix
+    ./loginManagers.nix
     ./setup.nix
   ];
 
