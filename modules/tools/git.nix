@@ -5,6 +5,13 @@ let
 
   cfg = config.dro1dSystems.tools.git;
   users = config.dro1dSystems.users.users;
+
+  allowedSigners = pkgs.writeText "allowed_signers" (
+    lib.concatMapStringsSep "\n" (u:
+      lib.concatMapStringsSep "\n" (key: "${u.identity.email} ${key}") u.identity.keys
+    ) (lib.filter (u: u.identity.keys != []) (lib.attrValues users))
+  );
+
 in
 {
   options.dro1dSystems.tools.git = mkOption {
@@ -18,6 +25,11 @@ in
         };
 
         defaultPullRebase = mkOption {
+          type = types.bool;
+          default = true;
+        };
+
+        signByDefault = mkOption {
           type = types.bool;
           default = true;
         };
@@ -70,17 +82,24 @@ in
         enable = true;
         lfs.enable = true;
 
+        signing = {
+          format = "ssh";
+          key = "~/.ssh/id_ed25519.pub";
+          signByDefault = cfg.signByDefault;
+        };
+
         settings = {
           user = {
             name = u.identity.username;
             email = u.identity.email;
           };
 
+          core.sshCommand = "ssh -i ~/.ssh/id_ed25519";
+          gpg.ssh.allowedSignersFile = "${allowedSigners}";
+
           init.defaultBranch = cfg.defaultBranch;
           push.autoSetupRemote = true;
           pull.rebase = cfg.defaultPullRebase;
-
-          core.sshCommand = "ssh -i ~/.ssh/id_ed25519";
 
           alias = {
             br = "branch";
