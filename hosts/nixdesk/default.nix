@@ -14,6 +14,8 @@ in {
       games.enable = true;
     };
 
+    loginManagers.backend = "ly";
+
     users.users.${identity.online.username} = {
       autoLogin = true;
       identity = {
