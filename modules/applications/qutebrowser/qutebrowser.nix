@@ -241,7 +241,7 @@ in
                 do_not_track = true;
                 # Use firefox UA due to failure to sign into google services
                 # - Global as google checks UA from multiple sources
-                user_agent = "Mozilla/5.0 ({os_info}; rv:151.0) Gecko/20100101 Firefox/151.0";
+                user_agent = "Mozilla/5.0 ({os_info}; rv:162.0) Gecko/20100101 Firefox/162.0";
               };
             };
 
