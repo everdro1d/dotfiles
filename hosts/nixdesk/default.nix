@@ -1,5 +1,7 @@
-{ pkgs, ... }:
-{
+{ inputs, pkgs, ... }:
+let
+  inherit(inputs.nix-secrets.private) identity;
+in {
   dro1dSystems = {
     profiles = {
       defaults.enable = true;
@@ -12,9 +14,13 @@
       games.enable = true;
     };
 
-    users.users.everdro1d = {
+    users.users.${identity.online.username} = {
       autoLogin = true;
-      identity.email = "everdro1d-github@pm.me";
+      identity = {
+        name = identity.online.fullName;
+        email = identity.online.email;
+        pubKeys = identity.online.pubKeys;
+      };
       trusted = true;
       extraGroups = [ "render" "input" "audio" "video" ];
     };
