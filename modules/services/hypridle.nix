@@ -24,11 +24,13 @@ in
       services.hypridle = {
         enable = true;
 
-        settings = {
+        settings = let
+          lock_cmd = "pidof hyprlock || hyprlock";
+        in {
           general = {
-            lock_cmd = "pidof hyprlock || hyprlock";
-            before_sleep_cmd = "loginctl lock-session";
-            after_sleep_cmd = "hyprctl dispatch dpms on";
+            lock_cmd = lock_cmd;
+            before_sleep_cmd = lock_cmd;
+            after_sleep_cmd = "hyprctl dispatch 'hl.dsp.dpms({ action = \"on\" })'";
           };
 
           listener = if (config.dro1dSystems.isPortable) then [
@@ -44,7 +46,7 @@ in
             }
             {
               timeout = 300;
-              on-timeout = "loginctl lock-session";
+              on-timeout = lock_cmd;
             }
             {
               timeout = 480;
@@ -54,7 +56,7 @@ in
             # non-portable, just lock the screen after a while
             {
               timeout = 500;
-              on-timeout = "loginctl lock-session";
+              on-timeout = lock_cmd;
             }
           ];
         };
