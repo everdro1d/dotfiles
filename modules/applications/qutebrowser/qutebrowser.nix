@@ -30,18 +30,21 @@ in
         browserStartpage.browserName = "qutebrowser";
 
         home = {
-          # direct link for local bookmarks - live update to dotfiles
+          # define base urls in dotfiles and copy to each user if the files dont yet exist
           activation.linkFiles = lib.hm.dag.entryAfter ["writeBoundary"] ''
-            # ensure dirs exsist before attempting ln
-            run mkdir -p $HOME/.config/qutebrowser/bookmarks/
+            QUTE_DIR="$HOME/.config/qutebrowser"
+            # ensure exists
+            run mkdir -p "$QUTE_DIR/bookmarks"
 
-            run ln -sf $VERBOSE_ARG \
-                $FLAKE/modules/applications/qutebrowser/bookmarks/urls \
-                $HOME/.config/qutebrowser/bookmarks/urls
+            if [ ! -f "$QUTE_DIR/bookmarks/urls" ]; then
+              run cp ${./bookmarks/urls} "$QUTE_DIR/bookmarks/urls"
+              run chmod 644 "$QUTE_DIR/bookmarks/urls"
+            fi
 
-            run ln -sf $VERBOSE_ARG \
-                $FLAKE/modules/applications/qutebrowser/quickmarks \
-                $HOME/.config/qutebrowser/quickmarks
+            if [ ! -f "$QUTE_DIR/quickmarks" ]; then
+              run cp ${./quickmarks} "$QUTE_DIR/quickmarks"
+              run chmod 644 "$QUTE_DIR/quickmarks"
+            fi
           '';
 
           file = {
