@@ -53,7 +53,7 @@ in
           identity = mkOption {
             type = types.submodule ({ ... }: {
               options = {
-                username = mkOption {
+                name = mkOption {
                   type = types.str;
                   default = name;
                   description = "User identity name (used for: git, etc.).";
@@ -64,7 +64,7 @@ in
                   description = "User identity email (used for: git, etc.).";
                 };
 
-                keys = mkOption {
+                pubKeys = mkOption {
                   type = types.listOf types.singleLineStr;
                   default = [];
                   description = "Public keys to add to the user's allowed_signers file or other outgoing connections.";

@@ -8,8 +8,8 @@ let
 
   allowedSigners = pkgs.writeText "allowed_signers" (
     lib.concatMapStringsSep "\n" (u:
-      lib.concatMapStringsSep "\n" (key: "${u.identity.email} ${key}") u.identity.keys
-    ) (lib.filter (u: u.identity.keys != []) (lib.attrValues users))
+      lib.concatMapStringsSep "\n" (key: "${u.identity.email} ${key}") u.identity.pubKeys
+    ) (lib.filter (u: u.identity.pubKeys != []) (lib.attrValues users))
   );
 
 in
@@ -90,7 +90,7 @@ in
 
         settings = {
           user = {
-            name = u.identity.username;
+            name = u.identity.name;
             email = u.identity.email;
           };
 
