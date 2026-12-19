@@ -20,6 +20,16 @@ in
             default = false;
           };
 
+          allowRemoteLogin = mkOption {
+            type = types.bool;
+            default = false;
+          };
+
+          loginKeys = mkOption {
+            type = types.listOf types.singleLineStr;
+            default = [];
+          };
+
           trusted = mkOption {
             type = types.bool;
             default = false;
@@ -88,7 +98,7 @@ in
         ++ u.extraGroups
         ++ cfg.defaults.extraGroups;
 
-      openssh.authorizedKeys.keys = u.identity.keys;
+      openssh.authorizedKeys.keys = mkIf u.allowRemoteLogin u.loginKeys;
 
     }) cfg.users;
   };
