@@ -36,6 +36,8 @@ in
         pkgs.wireplumber
         pkgs.playerctl
 
+        pkgs.brightnessctl
+
         pkgs.nwg-look
 
         pkgs.hyprpicker
