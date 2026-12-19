@@ -272,3 +272,11 @@ hl.window_rule({
   move = "((monitor_w*0.70)-3) (25)",
 })
 -- ------------------------
+
+hl.window_rule({
+  name = "inkycap",
+  match = {
+    class = "^(inkycap)$",
+  },
+  opaque = true,
+})
