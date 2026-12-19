@@ -28,6 +28,12 @@ in
           description = "Optionally define an interface to whitelist for connecting.";
         };
 
+        autoGenerateKey = mkOption {
+          type = types.bool;
+          default = true;
+          description = "Generate an ed25519 ssh key for the user if no such key exists yet.";
+        };
+
       };
     });
     default = {};
@@ -73,10 +79,20 @@ in
       "${cfg.whitelistedInterface}".allowedTCPPorts = [ 22 ];
     };
 
-    home-manager.users = mapAttrs (username: u: { lib, ... }: {
-      home.activation.createSshSocketDir = lib.hm.dag.entryAfter ["writeBoundary"] ''
-        run mkdir -p "$HOME/.ssh/sockets"
-      '';
+    home-manager.users = mapAttrs (username: u: { lib, pkgs, ... }: {
+      home.activation = {
+        createSshSocketDir = lib.hm.dag.entryAfter ["writeBoundary"] ''
+          run mkdir -p "$HOME/.ssh/sockets"
+        '';
+
+        generateSshKey = mkIf cfg.autoGenerateKey (lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+          if [ ! -f "$HOME/.ssh/id_ed25519" ]; then
+            mkdir -p "$HOME/.ssh"
+            chmod 700 "$HOME/.ssh"
+            ${pkgs.openssh}/bin/ssh-keygen -t ed25519 -N "" -C "${username}@${config.networking.hostName}" -f "$HOME/.ssh/id_ed25519"
+          fi
+        '');
+      };
 
       programs.ssh = {
         enable = true;
