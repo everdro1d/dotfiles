@@ -251,6 +251,7 @@ in
               show = "multiple";
               indicator.width = 2;
               select_on_remove = "last-used";
+              mode_on_change = "restore";
             };
 
             hints = {
