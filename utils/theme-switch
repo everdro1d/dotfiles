@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-THEME_FILE="$NIX_DOTFILES/.is-dark"
+THEME_FILE="$FLAKE/.is-dark"
 CURRENT=$(cat "$THEME_FILE")
 
 if [ "$CURRENT" == "dark" ]; then
