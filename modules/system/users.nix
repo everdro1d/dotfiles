@@ -18,21 +18,25 @@ in
           autoLogin = mkOption {
             type = types.bool;
             default = false;
+            description = "Whether to autologin this user via getty. NOTE! Only one user can have this set.";
           };
 
           allowRemoteLogin = mkOption {
             type = types.bool;
             default = false;
+            description = "Allow ssh logins to this user.";
           };
 
           loginKeys = mkOption {
             type = types.listOf types.singleLineStr;
             default = [];
+            description = "Public keys to add to the user's authorized keys file.";
           };
 
           trusted = mkOption {
             type = types.bool;
             default = false;
+            description = "Administrator Rights - ex: groups wheel and networkmanager";
           };
 
           description = mkOption {
@@ -43,6 +47,7 @@ in
           extraGroups = mkOption {
             type = types.listOf types.singleLineStr;
             default = [];
+            description = "A list of extra groups the user should be added to.";
           };
 
           identity = mkOption {
@@ -62,7 +67,7 @@ in
                 keys = mkOption {
                   type = types.listOf types.singleLineStr;
                   default = [];
-                  description = "Public keys to add to the user's authorized keys file.";
+                  description = "Public keys to add to the user's allowed_signers file or other outgoing connections.";
                 };
               };
             });
