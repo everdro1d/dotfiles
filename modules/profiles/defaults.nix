@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ config, lib, pkgs, ... }:
 let
   inherit (lib) mkIf mkEnableOption mapAttrs;
 
@@ -36,6 +36,10 @@ in
       packages = {
         vlc.enable = true;
       };
+
+      fonts.extraFontPackages = with pkgs; [
+        corefonts
+      ];
 
       services = {
         tailscale.enable = true;
