@@ -14,7 +14,7 @@ in {
       games.enable = true;
     };
 
-    loginManagers.backend = "ly";
+    loginManagers.backend = "tuigreet";
 
     users.users = {
       ${identity.online.username} = {

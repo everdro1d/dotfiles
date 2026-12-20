@@ -5,7 +5,7 @@ in
 {
   options.dro1dSystems.loginManagers = {
     backend = lib.mkOption {
-      type = lib.types.enum [ "none" "tuigreet" "ly" ];
+      type = lib.types.enum [ "none" "tuigreet" ];
       default = "none";
       description = "Active login manager backend.";
     };
@@ -16,20 +16,6 @@ in
         type = lib.types.str;
         default = "";
         description = "Username to automatically log in on boot.";
-      };
-    };
-
-    ly = {
-      animation = lib.mkOption {
-        type = lib.types.enum [ "none" "doom" "matrix" "colormix" "durdraw" ];
-        default = "none";
-        description = "Background animation mode for ly.";
-      };
-
-      durFile = lib.mkOption {
-        type = lib.types.nullOr lib.types.path;
-        default = null;
-        description = "Path to a custom .dur ASCII/ANSI art file in the Nix store.";
       };
     };
 
@@ -116,27 +102,5 @@ in
         };
       }
     ))
-
-    (lib.mkIf (cfg.backend == "ly") {
-      services.displayManager = {
-        ly = {
-          enable = true;
-          settings = {
-            load = true;
-            save = true;
-            asterisk = "*";
-            animation = cfg.ly.animation;
-          }
-          // lib.optionalAttrs (cfg.ly.durFile != null) {
-            dur_file_path = "${cfg.ly.durFile}";
-          };
-        };
-
-        autoLogin = lib.mkIf (cfg.autoLogin.enable && cfg.autoLogin.user != "") {
-          enable = true;
-          user = cfg.autoLogin.user;
-        };
-      };
-    })
   ];
 }
