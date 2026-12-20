@@ -56,16 +56,21 @@ in
 
     programs = {
       hyprland.enable = true;
+      hyprland.withUWSM = false;
 
       uwsm = mkIf cfg.uwsm.enable {
         enable = true;
         waylandCompositors = let
-          cmd = "${lib.optionalString con.tools.hyprdynamicmonitors.enable "${pkgs.hyprdynamicmonitors}/bin/hyprdynamicmonitors prepare; "}/run/current-system/sw/bin/start-hyprland";
+          startScript = pkgs.writeShellScript "start-hyprland-uwsm" ''
+            ${lib.optionalString con.tools.hyprdynamicmonitors.enable "${pkgs.hyprdynamicmonitors}/bin/hyprdynamicmonitors prepare"}
+            exec /run/current-system/sw/bin/start-hyprland
+          '';
+
         in {
           hyprland = {
             prettyName = "Hyprland";
             comment = "Hyprland compositor managed by UWSM";
-            binPath = cmd;
+            binPath = startScript;
           };
         };
       };
