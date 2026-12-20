@@ -1,4 +1,4 @@
-{ config, lib, pkgs, hostName, ... }:
+{ config, lib, pkgs, ... }:
 let
   cfg = config.dro1dSystems.loginManagers;
 in
@@ -22,7 +22,7 @@ in
     tuigreet = {
       greeting = lib.mkOption {
         type = lib.types.str;
-        default = "Login to: ${hostName}";
+        default = "${config.system.nixos.distroName} ${config.system.nixos.release} (${config.system.nixos.codeName})";
         description = "Greeting banner shown at the top of tuigreet.";
       };
 
@@ -35,7 +35,7 @@ in
 
       defaultSessionCommand = lib.mkOption {
         type = lib.types.str;
-        default = if (config.dro1dSystems.desktop.wm.hyprland.enable && config.dro1dSystems.desktop.wm.hyprland.uwsm.enable) then "uwsm start hyprland.desktop" else "";
+        default = "";
         description = "--cmd arg and greetd autoLogin default session.";
       };
     };
@@ -49,10 +49,58 @@ in
     (lib.mkIf (cfg.backend == "tuigreet") (
       let
         tuigreetConfig = (pkgs.formats.toml { }).generate "tuigreet.toml" (
-          lib.optionalAttrs (cfg.tuigreet.primaryOutput != null) {
+          {
+            display = {
+              show_time = true;
+              greeting = cfg.tuigreet.greeting;
+              align_greeting = "center";
+              issue = false;
+            };
+
+            remember = {
+              username = true;
+              session = false;
+              user_session = true;
+            };
+
+            user_menu = {
+              enabled = true;
+              min_uid = 1000;
+              max_uid = 30000; # clamp at 30k as nix builders start at 30001
+            };
+
+            secret = {
+              mode = "characters";  # "hidden" or "characters"
+              characters = "*";
+            };
+
+            session = {
+              sessions_dirs = [
+                "${config.services.displayManager.sessionData.desktops}/share/wayland-sessions"
+              ];
+              xsessions_dirs = [
+                "${config.services.displayManager.sessionData.desktops}/share/xsessions"
+              ];
+              environments = [];
+            };
+
+            theme = {
+              border    = "magenta";
+              text      = "brightblue";
+              time      = "brightblue";
+              container = "black";
+              title     = "magenta";
+              greet     = "brightblue";
+              prompt    = "white";
+              input     = "green";
+              action    = "magenta";
+              button    = "white";
+            };
+          }
+          // lib.optionalAttrs (cfg.tuigreet.primaryOutput != null) {
             outputs = [
               {
-                name = cfg.tuigreet.primaryOutput;
+                connector = cfg.tuigreet.primaryOutput;
                 primary = true;
               }
             ];
@@ -60,16 +108,8 @@ in
         );
 
         tuigreetArgs = lib.concatStringsSep " " [
-          "--config ${tuigreetConfig}"
-          "--time"
-          "--asterisks"
-          "--user-menu"
-          "--remember"
-          "--remember-user-session"
-          "--greeting ${lib.escapeShellArg cfg.tuigreet.greeting}"
-          "--sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions"
-          "--xsessions ${config.services.displayManager.sessionData.desktops}/share/xsessions"
-          "--cmd '${cfg.tuigreet.defaultSessionCommand}'" # default session
+          "--config '${tuigreetConfig}'"
+          (lib.optionalString (cfg.tuigreet.defaultSessionCommand != "") "--cmd ${cfg.tuigreet.defaultSessionCommand}")
         ];
       in
       {
