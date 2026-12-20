@@ -28,6 +28,10 @@ in
     };
 
     environment = {
+      sessionVariables = {
+        XDG_CURRENT_DESKTOP = "Hyprland";
+        XDG_SESSION_DESKTOP = "Hyprland";
+      };
       systemPackages = [
         pkgs.grim
         pkgs.slurp
@@ -76,7 +80,6 @@ in
       };
 
       dconf.enable = mkIf cfg.uwsm.enable true;
-
     };
 
     home-manager.users = mapAttrs (username: u: { config, ... }: {
