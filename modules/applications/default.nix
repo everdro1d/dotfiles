@@ -9,6 +9,7 @@
 
     ./firefox.nix
     ./gazelle.nix
+    ./localsend.nix
     ./neovim.nix
     ./notify-history-tui.nix
     ./proton-pass.nix

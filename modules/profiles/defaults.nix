@@ -17,6 +17,7 @@ in
       applications = {
         qimgv.enable = true;
         qutebrowser.enable = true;
+        localsend.enable = true;
         proton-pass = {
           enable = true;
           cli.enable = true;
