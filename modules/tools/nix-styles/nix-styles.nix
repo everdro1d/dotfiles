@@ -1,6 +1,8 @@
 { self, inputs, config, lib, pkgs, ... }:
 let
   inherit (lib) mkOption types mapAttrs;
+  inherit (config.nix-styles) colors;
+
   cfg = config.dro1dSystems.nix-styles;
   users = config.dro1dSystems.users.users;
 
@@ -85,5 +87,24 @@ in
 
       }) users;
     };
+
+    console.colors = map (lib.removePrefix "#") [
+      colors.hex.background # 0: default background color
+      colors.hex.color1     # 1: red
+      colors.hex.color2     # 2: green
+      colors.hex.color3     # 3: yellow
+      colors.hex.color4     # 4: blue
+      colors.hex.color5     # 5: magenta
+      colors.hex.color6     # 6: cyan
+      colors.hex.foreground # 7: default text color
+      colors.hex.color8     # 8: brightblack
+      colors.hex.color9     # 9: brightred
+      colors.hex.color10    # 10: brightgreen
+      colors.hex.color11    # 11: brightyellow
+      colors.hex.color12    # 12: brightblue
+      colors.hex.color13    # 13: brightmagenta
+      colors.hex.color14    # 14: brightcyan
+      colors.hex.color15    # 15: brightwhite
+    ];
   };
 }
