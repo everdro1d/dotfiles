@@ -17,7 +17,8 @@ in {
       FLAKE = flakePath;
     };
     shellAliases = {
-      rebuild-flake = "sudo nixos-rebuild switch --flake $FLAKE/#${hostName}";
+      rebuild-switch = "sudo nixos-rebuild switch --flake $FLAKE/#${hostName}";
+      rebuild-boot = "sudo nixos-rebuild boot --flake $FLAKE/#${hostName}";
     };
   };
 
