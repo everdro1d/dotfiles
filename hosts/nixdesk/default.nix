@@ -16,15 +16,23 @@ in {
 
     loginManagers.backend = "ly";
 
-    users.users.${identity.online.username} = {
-      autoLogin = true;
-      identity = {
-        name = identity.online.fullName;
-        email = identity.online.email;
-        pubKeys = identity.online.pubKeys;
+    users.users = {
+      ${identity.online.username} = {
+        identity = {
+          name = identity.online.fullName;
+          email = identity.online.email;
+          pubKeys = identity.online.pubKeys;
+        };
+        trusted = true;
       };
-      trusted = true;
-      extraGroups = [ "render" "input" "audio" "video" ];
+
+      ${identity.personal.username} = {
+        identity = {
+          name = identity.personal.fullName;
+          email = identity.personal.email;
+          pubKeys = identity.personal.pubKeys;
+        };
+      };
     };
 
     bootloader.grub = {
