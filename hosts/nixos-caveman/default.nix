@@ -66,8 +66,6 @@ in {
 
 # --- PKGS ---
   environment.systemPackages = with pkgs; [
-    inkycap
-
     yt-dlp
 
     spotify
