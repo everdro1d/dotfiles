@@ -32,6 +32,7 @@ in {
 
       modules = [
         (./modules)
+        inputs.nix-secrets.nixosModules.default
 
         home-manager.nixosModules.home-manager {
           # see system/home-manager module for other cfgs
