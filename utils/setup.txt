@@ -1,6 +1,17 @@
+Setup Guide:
+- need:
+  - /etc/nixos/nix-secrets
+  - /dev/shm/master.txt (or backup.txt)
+  - /var/lib/nix-secrets/identities.txt (should autogen on first rebuild)
+
 Ensure Exists:
 - nix-secrets at /etc/nixos/nix-secrets
   - chown by main/admin user and chmod 700 or 770
+  - add host key to recipient aliases
+  - rekey (ensure backup/master key exists when setting up a new host)
+  - > nix-secrets rekey -a -i /dev/shm/master.txt -F $FLAKE#newhost
+  - rm the master key (/dev/shm/ is stored in memory not disk)
+  - commit & update input in dotfiles
 
 Rebuild
 
@@ -16,4 +27,4 @@ Follow-up:
 
 Misc:
 - create ~/.keyring-pass to unlock the keyring if using autologin
-  - TODO: replace with agenix impl.
+  - TODO: replace with secrets impl.
