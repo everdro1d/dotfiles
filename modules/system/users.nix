@@ -12,6 +12,20 @@ in
       };
     };
 
+    root = {
+      allowRemoteLogin = mkOption {
+        type = types.bool;
+        default = false;
+        description = "Allow ssh login for the root user.";
+      };
+
+      loginKeys = mkOption {
+        type = types.listOf types.singleLineStr;
+        default = [];
+        description = "Public keys to add to the root user authorized keys file.";
+      };
+    };
+
     users = mkOption {
       type = types.attrsOf (types.submodule ({ name, ... }: {
         options = {
@@ -110,6 +124,7 @@ in
 
       users = {
         root = {
+          openssh.authorizedKeys.keys = mkIf cfg.root.allowRemoteLogin cfg.root.loginKeys;
 
           hashedPasswordFile = config.security.nix-secrets.secrets."users/root/password".path;
         };

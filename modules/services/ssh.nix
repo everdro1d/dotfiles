@@ -63,7 +63,7 @@ in
         PasswordAuthentication = false;
         KbdInteractiveAuthentication = false;
 
-        PermitRootLogin = "no";
+        PermitRootLogin = if config.dro1dSystems.users.root.allowRemoteLogin then "yes" else "no";
         MaxAuthTries = 3;
 
         AllowAgentForwarding = "no";
