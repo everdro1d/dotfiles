@@ -15,7 +15,10 @@ in
       libsecret
     ];
 
-    security.pam.services.login.enableGnomeKeyring = true;
+    security.pam.services = {
+      login.enableGnomeKeyring = true;
+      hyprlock.enableGnomeKeyring = mkIf config.dro1dSystems.tools.hyprlock.enable true;
+    };
     services.gnome = {
       gnome-keyring.enable = true;
       gcr-ssh-agent.enable = false;

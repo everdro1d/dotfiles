@@ -242,10 +242,6 @@ in
             content = ''
               hl.on("hyprland.start", function()
 
-                  ${lib.optionalString con.services.gnome-keyring.enable
-                    ''hl.exec_cmd("echo -n $(cat ~/.keyring-pass) | gnome-keyring-daemon --replace --unlock --components=secrets")''
-                  }
-
                   ${lib.optionalString con.tools.clipse.enable
                     ''hl.exec_cmd("clipse -listen")''
                   }
