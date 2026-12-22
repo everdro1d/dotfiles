@@ -94,7 +94,7 @@ in
     environment = {
       sessionVariables = {
         BLOCKSIZE = "human";
-        LESS = "-R --mouse --wheel -F -X";
+        LESS = "-R --mouse -F -X";
       };
 
       shellAliases = {
