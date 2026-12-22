@@ -105,6 +105,8 @@ in
       user = autoLoginUser;
     };
 
+    users.mutableUsers = false;
+
     users.users = mapAttrs (username: u: {
       isNormalUser = true;
 
