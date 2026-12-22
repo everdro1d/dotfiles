@@ -24,7 +24,3 @@ Login to:
 
 Follow-up:
 - Init hyprpaper-randomizer cache(s)
-
-Misc:
-- create ~/.keyring-pass to unlock the keyring if using autologin
-  - TODO: replace with secrets impl.
