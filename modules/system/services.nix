@@ -5,7 +5,7 @@ let
 in
 {
   options.dro1dSystems.users.services = mkOption {
-    type = types.attrsOf (types.submodule ({ ... }: {
+    type = with types; attrsOf (submodule ({ ... }: {
       options = {
 
         description = mkOption {

@@ -1,6 +1,6 @@
 { config, lib, pkgs, ... }:
 let
-  inherit (lib) mkIf mkOption mkEnableOption mapAttrs types;
+  inherit (lib) mkIf mkOption mkEnableOption mapAttrs types optionalAttrs optionalString;
 
   cfg = config.dro1dSystems.applications.xplr;
   users = config.dro1dSystems.users.users;
@@ -54,14 +54,14 @@ in
             hash = "sha256-iomaBYc3Bj/JIGIGzjcKOyZXUmZedCPvDkC1cyyrhQo=";
           };
 
-        } // lib.optionalAttrs config.dro1dSystems.desktop.isWayland {
+        } // optionalAttrs config.dro1dSystems.desktop.isWayland {
           wl-clipboard = pkgs.fetchFromGitHub {
             owner = "sayanarijit";
             repo = "wl-clipboard.xplr";
             rev = "a3ffc87460c5c7f560bffea689487ae14b36d9c3";
             hash = "sha256-I4rh5Zks9hiXozBiPDuRdHwW5I7ppzEpQNtirY0Lcks=";
           };
-        } // lib.optionalAttrs config.dro1dSystems.tools.fzf.enable {
+        } // optionalAttrs config.dro1dSystems.tools.fzf.enable {
           fzf = pkgs.fetchFromGitHub {
             owner = "sayanarijit";
             repo = "fzf.xplr";
@@ -71,7 +71,7 @@ in
         };
 
         extraConfig = ''
-          ${lib.optionalString config.dro1dSystems.desktop.isWayland ''
+          ${optionalString config.dro1dSystems.desktop.isWayland ''
             require("wl-clipboard").setup {
               copy_command = "wl-copy -t text/uri-list",
               paste_command = "wl-paste",
@@ -79,7 +79,7 @@ in
             }
           ''}
 
-          ${lib.optionalString config.dro1dSystems.tools.fzf.enable ''
+          ${optionalString config.dro1dSystems.tools.fzf.enable ''
             require("fzf").setup {
               mode = "default",
               key = "ctrl-f",

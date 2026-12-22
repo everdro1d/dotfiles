@@ -1,52 +1,54 @@
 { config, lib, pkgs, ... }:
 let
+  inherit (lib) types mkEnableOption mkOption mkIf mkMerge optionalAttrs;
+
   cfg = config.dro1dSystems.loginManagers;
 in
 {
   options.dro1dSystems.loginManagers = {
-    backend = lib.mkOption {
-      type = lib.types.enum [ "none" "tuigreet" ];
+    backend = mkOption {
+      type = types.enum [ "none" "tuigreet" ];
       default = "none";
       description = "Active login manager backend.";
     };
 
     autoLogin = {
-      enable = lib.mkEnableOption "automatic login on boot";
-      user = lib.mkOption {
-        type = lib.types.str;
+      enable = mkEnableOption "automatic login on boot";
+      user = mkOption {
+        type = types.str;
         default = "";
         description = "Username to automatically log in on boot.";
       };
     };
 
     tuigreet = {
-      greeting = lib.mkOption {
-        type = lib.types.str;
+      greeting = mkOption {
+        type = types.str;
         default = "${config.system.nixos.distroName} ${config.system.nixos.release} (${config.system.nixos.codeName})";
         description = "Greeting banner shown at the top of tuigreet.";
       };
 
-      primaryOutput = lib.mkOption {
-        type = lib.types.nullOr lib.types.str;
+      primaryOutput = mkOption {
+        type = with types; nullOr str;
         default = null;
         example = "eDP-1";
         description = "DRM connector name to size tuigreet's TTY resolution to.";
       };
 
-      defaultSessionCommand = lib.mkOption {
-        type = lib.types.str;
+      defaultSessionCommand = mkOption {
+        type = types.str;
         default = "";
         description = "--cmd arg and greetd autoLogin default session.";
       };
     };
   };
 
-  config = lib.mkMerge [
-    (lib.mkIf (cfg.backend == "none") {
+  config = mkMerge [
+    (mkIf (cfg.backend == "none") {
       services.getty.autologinUser = cfg.autoLogin.user;
     })
 
-    (lib.mkIf (cfg.backend == "tuigreet") (
+    (mkIf (cfg.backend == "tuigreet") (
       let
         tuigreetConfig = (pkgs.formats.toml { }).generate "tuigreet.toml" (
           {
@@ -97,7 +99,7 @@ in
               button    = "white";
             };
           }
-          // lib.optionalAttrs (cfg.tuigreet.primaryOutput != null) {
+          // optionalAttrs (cfg.tuigreet.primaryOutput != null) {
             outputs = [
               {
                 connector = cfg.tuigreet.primaryOutput;
@@ -121,7 +123,7 @@ in
               command = "${lib.getExe pkgs.tuigreet} ${tuigreetArgs}";
             };
           }
-          // lib.optionalAttrs (cfg.autoLogin.enable && cfg.autoLogin.user != "") {
+          // optionalAttrs (cfg.autoLogin.enable && cfg.autoLogin.user != "") {
             initial_session = {
               user = cfg.autoLogin.user;
               command = cfg.tuigreet.defaultSessionCommand;

@@ -10,7 +10,7 @@ in
     enable = mkEnableOption "Enable and setup hyprsunset.";
 
     profile = mkOption {
-      type = types.listOf types.attrs;
+      type = with types; listOf attrs;
       default = [
         {
           time = "06:00";

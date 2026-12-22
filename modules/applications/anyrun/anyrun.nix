@@ -1,6 +1,6 @@
 { inputs, config, lib, pkgs, ... }:
 let
-  inherit (lib) mkIf mkEnableOption mapAttrs;
+  inherit (lib) mkIf mkEnableOption mapAttrs optionals optionalAttrs;
   inherit (config.nix-styles) colors;
 
   cfg = config.dro1dSystems.applications.anyrun;
@@ -40,10 +40,10 @@ in
             "${pkgs.anyrun}/lib/libnix_run.so"
 
           ]
-          ++ lib.optionals config.dro1dSystems.applications.qutebrowser.enable [
+          ++ optionals config.dro1dSystems.applications.qutebrowser.enable [
             "${inputs.dro1d-anyrun-plugins.packages.${pkgs.stdenv.hostPlatform.system}.bookmarks-launcher}/lib/libbookmarks_launcher.so"
           ]
-          ++ lib.optionals config.dro1dSystems.tools.tmux.enable [
+          ++ optionals config.dro1dSystems.tools.tmux.enable [
            "${inputs.dro1d-anyrun-plugins.packages.${pkgs.stdenv.hostPlatform.system}.tmuxinator-launcher}/lib/libtmuxinator_launcher.so"
           ];
         };
@@ -105,7 +105,7 @@ in
               max_entries: 3,
             )
           '';
-        } // lib.optionalAttrs config.dro1dSystems.applications.qutebrowser.enable {
+        } // optionalAttrs config.dro1dSystems.applications.qutebrowser.enable {
           "bookmarks-launcher.ron".text = ''
             Config(
               prefix: ":b",
@@ -114,7 +114,7 @@ in
               bookmarks_file: "~/.config/qutebrowser/bookmarks/urls"
             )
           '';
-        } // lib.optionalAttrs config.dro1dSystems.tools.tmux.enable {
+        } // optionalAttrs config.dro1dSystems.tools.tmux.enable {
           "tmuxinator-launcher.ron".text = ''
             Config(
               prefix: ":t",

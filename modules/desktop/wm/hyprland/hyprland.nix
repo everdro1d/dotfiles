@@ -1,6 +1,6 @@
 { self, hostName, config, lib, pkgs, ... }:
 let
-  inherit (lib) mkIf mkEnableOption mapAttrs;
+  inherit (lib) mkIf mkEnableOption mapAttrs optional optionalString;
   inherit (config.nix-styles) colors;
 
   cfg = config.dro1dSystems.desktop.wm.hyprland;
@@ -47,7 +47,7 @@ in
         pkgs.hyprpicker
         pkgs.hyprpolkitagent
       ]
-      ++ lib.optional cfg.uwsm.enable pkgs.uwsm
+      ++ optional cfg.uwsm.enable pkgs.uwsm
       ;
 
       shellInit = mkIf (cfg.uwsm.enable && con.loginManagers.backend == "none") ''
@@ -66,7 +66,7 @@ in
         enable = true;
         waylandCompositors = let
           startScript = pkgs.writeShellScript "start-hyprland-uwsm" ''
-            ${lib.optionalString con.tools.hyprdynamicmonitors.enable "${pkgs.hyprdynamicmonitors}/bin/hyprdynamicmonitors prepare"}
+            ${optionalString con.tools.hyprdynamicmonitors.enable "${pkgs.hyprdynamicmonitors}/bin/hyprdynamicmonitors prepare"}
             exec /run/current-system/sw/bin/start-hyprland
           '';
 
@@ -192,28 +192,28 @@ in
               ${builtins.readFile ./lua/hypr-binds.lua}
 
               -- Apps ---------------------------
-              ${lib.optionalString con.applications.anyrun.enable
+              ${optionalString con.applications.anyrun.enable
                 ''hl.bind(mod .. " + R", hl.dsp.exec_cmd("anyrun"))''
               }
-              ${lib.optionalString con.applications.waybar.enable
+              ${optionalString con.applications.waybar.enable
                 ''hl.bind(mod .. " + W", hl.dsp.exec_cmd("pgrep 'waybar' && pkill 'waybar' || waybar"))''
               }
-              ${lib.optionalString con.tools.wlogout.enable
+              ${optionalString con.tools.wlogout.enable
                 ''hl.bind(mod .. " + P", hl.dsp.exec_cmd("wlogout-wrapper"))''
               }
-              ${lib.optionalString con.applications.qutebrowser.enable
+              ${optionalString con.applications.qutebrowser.enable
                 ''hl.bind(mod .. " + B", hl.dsp.exec_cmd("qutebrowser"))''
               }
-              ${lib.optionalString con.tools.clipse.enable
+              ${optionalString con.tools.clipse.enable
                 ''hl.bind(mod .. " + SHIFT + V", hl.dsp.exec_cmd("kitty --class clipse -e 'clipse'"))''
               }
-              ${lib.optionalString con.applications.notify-history-tui.enable
+              ${optionalString con.applications.notify-history-tui.enable
                 ''hl.bind(mod .. " + SHIFT + N", hl.dsp.exec_cmd("pgrep '^(notify-history)$' && pkill '^(notify-history)$' || kitty --class 'notify-history' -e notify-history"))''
               }
               -- --------------------------------
 
               -- Wallpaper Mgmt -----------------
-              ${lib.optionalString con.services.hyprpaper.randomizer.enable ''
+              ${optionalString con.services.hyprpaper.randomizer.enable ''
                 hl.bind(mod .. " + PERIOD",         hl.dsp.exec_cmd("hyprpaper-randomizer --fit-mode cover --multi --use-vertical ${light-arg}"))
                 hl.bind(mod .. " + SHIFT + PERIOD", hl.dsp.exec_cmd("hyprpaper-randomizer --back"))
               ''}
@@ -242,49 +242,49 @@ in
             content = ''
               hl.on("hyprland.start", function()
 
-                  ${lib.optionalString con.tools.clipse.enable
+                  ${optionalString con.tools.clipse.enable
                     ''hl.exec_cmd("clipse -listen")''
                   }
 
-                  ${lib.optionalString con.applications.anyrun.enable
+                  ${optionalString con.applications.anyrun.enable
                     ''hl.exec_cmd("anyrun daemon")''
                   }
 
-                  ${lib.optionalString con.tools.hyprdynamicmonitors.enable
+                  ${optionalString con.tools.hyprdynamicmonitors.enable
                     ''hl.exec_cmd("hyprdynamicmonitors run")''
                   }
 
                   ${
                     if !lockOnStart then
-                      lib.optionalString paperEnabled ''hl.exec_cmd("${pkgs.hyprpaper}/bin/hyprpaper")''
+                      optionalString paperEnabled ''hl.exec_cmd("${pkgs.hyprpaper}/bin/hyprpaper")''
                     else if paperEnabled then
                       let
-                        randomizerCmd = lib.optionalString randomizerEnabled "hyprpaper-randomizer ${light-arg} --multi --use-vertical --fit-mode cover; ";
+                        randomizerCmd = optionalString randomizerEnabled "hyprpaper-randomizer ${light-arg} --multi --use-vertical --fit-mode cover; ";
                       in
                       ''hl.exec_cmd("until systemctl --user is-active --quiet hyprpaper; do sleep 0.15; done && ${randomizerCmd}sleep 0.1; ${pkgs.hyprlock}/bin/hyprlock")''
                     else
                       ''hl.exec_cmd("${pkgs.hyprlock}/bin/hyprlock")''
                   }
 
-                  ${lib.optionalString con.applications.waybar.enable
+                  ${optionalString con.applications.waybar.enable
                     ''hl.exec_cmd("pgrep 'waybar' || waybar")''
                   }
 
                   hl.exec_cmd("systemctl --user start hyprpolkitagent")
 
-                  ${lib.optionalString con.services.tailscale.enable
+                  ${optionalString con.services.tailscale.enable
                     ''hl.exec_cmd("tailscale systray")''
                   }
 
-                  ${lib.optionalString (con.services.proton-vpn.enable && con.services.proton-vpn.gui.enable && con.services.proton-vpn.gui.autoStart)
+                  ${optionalString (con.services.proton-vpn.enable && con.services.proton-vpn.gui.enable && con.services.proton-vpn.gui.autoStart)
                     ''hl.exec_cmd("protonvpn-app --start-minimized")''
                   }
 
-                  ${lib.optionalString con.applications.synology-drive.enable
+                  ${optionalString con.applications.synology-drive.enable
                     ''hl.exec_cmd("QT_STYLE_OVERRIDE=Fusion QT_QPA_PLATFORM=xcb synology-drive autostart")''
                   }
 
-                  ${lib.optionalString con.applications.qutebrowser.enable
+                  ${optionalString con.applications.qutebrowser.enable
                     # autostart qutebrowser to avoid long cold start times
                     ''hl.exec_cmd("qutebrowser --nowindow")''
                   }
@@ -296,7 +296,7 @@ in
         };
 
         extraConfig = ''
-          ${lib.optionalString con.tools.hyprdynamicmonitors.enable
+          ${optionalString con.tools.hyprdynamicmonitors.enable
             ''require("monitors")''
           }
         '';

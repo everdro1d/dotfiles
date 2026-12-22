@@ -66,7 +66,7 @@ in
     };
 
     extraFontPackages = mkOption {
-      type = types.listOf types.package;
+      type = with types; listOf package;
       default = [];
       description = "A list of extra fonts.packages to install.";
     };

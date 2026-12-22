@@ -1,15 +1,15 @@
 { self, config, lib, pkgs, ... }:
 let
-  inherit (lib) mkIf types mkOption mapAttrs mkEnableOption;
+  inherit (lib) mkIf types mkOption mapAttrs mkEnableOption concatMapStringsSep filter attrValues optionals;
   inherit (config.nix-styles) colors;
 
   cfg = config.dro1dSystems.tools.git;
   users = config.dro1dSystems.users.users;
 
   allowedSigners = pkgs.writeText "allowed_signers" (
-    lib.concatMapStringsSep "\n" (u:
-      lib.concatMapStringsSep "\n" (key: "${u.identity.email} ${key}") u.identity.pubKeys
-    ) (lib.filter (u: u.identity.pubKeys != []) (lib.attrValues users))
+    concatMapStringsSep "\n" (u:
+      concatMapStringsSep "\n" (key: "${u.identity.email} ${key}") u.identity.pubKeys
+    ) (filter (u: u.identity.pubKeys != []) (attrValues users))
   );
 
 in
@@ -59,8 +59,8 @@ in
         pkgs.git-filter-repo
 
         (pkgs.writeScriptBin "git-dl" (builtins.readFile (self + /utils/git-dl.sh)))
-      ] ++ lib.optionals (cfg.cli.github.enable) [ pkgs.gh ]
-        ++ lib.optionals (cfg.tui.lazygit.enable) [ pkgs.lazygit ];
+      ] ++ optionals (cfg.cli.github.enable) [ pkgs.gh ]
+        ++ optionals (cfg.tui.lazygit.enable) [ pkgs.lazygit ];
 
       shellAliases = {
         lg = mkIf cfg.tui.lazygit.enable "lazygit";

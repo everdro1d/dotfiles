@@ -13,7 +13,7 @@ in {
     };
 
     devices = mkOption {
-      type = types.nullOr (types.listOf types.singleLineStr);
+      type = with types; nullOr (listOf singleLineStr);
       default = null;
       description = "The device where GRUB should be installed. For BIOS, specify the raw disk.";
     };
@@ -25,7 +25,7 @@ in {
     };
 
     defaultEntry = mkOption {
-      type = types.either types.int types.str;
+      type = with types; either int str;
       default = "0";
       apply = builtins.toString;
       description = ''

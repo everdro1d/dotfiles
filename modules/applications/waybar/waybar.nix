@@ -11,7 +11,7 @@ in
     enable = mkEnableOption "Enable and setup waybar";
 
     barLayout = mkOption {
-      type = types.attrsOf types.anything;
+      type = with types; attrsOf anything;
       default = null;
       description = "Layout for bar config - appends to 'programs.waybar.settings.main'.";
     };

@@ -7,7 +7,7 @@ in
   options.dro1dSystems.users = {
     defaults = {
       extraGroups = mkOption {
-        type = types.listOf types.singleLineStr;
+        type = with types; listOf singleLineStr;
         default = [];
       };
     };
@@ -20,7 +20,7 @@ in
       };
 
       loginKeys = mkOption {
-        type = types.listOf types.singleLineStr;
+        type = with types; listOf singleLineStr;
         default = [];
         description = "Public keys to add to the root user authorized keys file.";
       };
@@ -42,7 +42,7 @@ in
           };
 
           loginKeys = mkOption {
-            type = types.listOf types.singleLineStr;
+            type = with types; listOf singleLineStr;
             default = [];
             description = "Public keys to add to the user's authorized keys file.";
           };
@@ -59,7 +59,7 @@ in
           };
 
           extraGroups = mkOption {
-            type = types.listOf types.singleLineStr;
+            type = with types; listOf singleLineStr;
             default = [];
             description = "A list of extra groups the user should be added to.";
           };
@@ -79,7 +79,7 @@ in
                 };
 
                 pubKeys = mkOption {
-                  type = types.listOf types.singleLineStr;
+                  type = with types; listOf singleLineStr;
                   default = [];
                   description = "Public keys to add to the user's allowed_signers file or other outgoing connections.";
                 };

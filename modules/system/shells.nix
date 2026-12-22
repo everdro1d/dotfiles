@@ -1,6 +1,6 @@
 { config, lib, pkgs, ... }:
 let
-  inherit (lib) mkIf types mkOption mkEnableOption optionals;
+  inherit (lib) mkIf types mkOption mkEnableOption optionals optionalString;
   cfg = config.dro1dSystems.shells;
 in
 {
@@ -43,7 +43,7 @@ in
 
         shopt -s histappend checkwinsize globstar cdspell cmdhist
 
-        ${lib.optionalString (config.dro1dSystems.tools.fzf.enable)
+        ${optionalString (config.dro1dSystems.tools.fzf.enable)
           ''eval "$(fzf --bash)"''
         }
       '';
@@ -71,7 +71,7 @@ in
         zle -N edit-command-line
         bindkey '\ee' edit-command-line
 
-        ${lib.optionalString (config.dro1dSystems.tools.fzf.enable)
+        ${optionalString (config.dro1dSystems.tools.fzf.enable)
           ''source <(fzf --zsh)''
         }
       '';
@@ -85,7 +85,7 @@ in
 
         bind \ee edit_command_buffer
 
-        ${lib.optionalString (config.dro1dSystems.tools.fzf.enable)
+        ${optionalString (config.dro1dSystems.tools.fzf.enable)
           ''fzf --fish | source''
         }
       '';

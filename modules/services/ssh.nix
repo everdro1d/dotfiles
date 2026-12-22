@@ -23,7 +23,7 @@ in
         };
 
         whitelistedInterface = mkOption {
-          type = types.nullOr types.str;
+          type = with types; nullOr str;
           default = null;
           description = "Optionally define an interface to whitelist for connecting.";
         };

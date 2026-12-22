@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, ... }:
 let
   inherit (lib) mkIf mkOption mkEnableOption mapAttrs types;
   inherit (config) nix-styles;
@@ -12,25 +12,25 @@ in
     enable = mkEnableOption "Enable gtk.";
 
     theme = {
-      package = lib.mkOption {
-        type = lib.types.package;
+      package = mkOption {
+        type = types.package;
         description = "Package providing the GTK theme.";
       };
 
-      name = lib.mkOption {
-        type = lib.types.str;
+      name = mkOption {
+        type = types.str;
         description = "Name of the GTK theme.";
       };
     };
 
     iconTheme = {
-      package = lib.mkOption {
-        type = lib.types.package;
+      package = mkOption {
+        type = types.package;
         description = "Package providing the icon theme.";
       };
 
-      name = lib.mkOption {
-        type = lib.types.str;
+      name = mkOption {
+        type = types.str;
         description = "Name of the icon theme.";
       };
     };
