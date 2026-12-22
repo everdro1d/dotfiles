@@ -176,18 +176,45 @@
       }
     },
     "nix-secrets": {
+      "inputs": {
+        "nix-secrets": "nix-secrets_2",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
       "locked": {
-        "lastModified": 1797666764,
-        "narHash": "sha256-AoZ0XIXlr0R7UUgf0/lTvO4MpR+blx6KDY0U5aLLUk0=",
+        "lastModified": 1797919134,
+        "narHash": "sha256-3Y2xkmhiBJSohyVbsbP0gNi44hDD7ed0llCCO2jMmm8=",
         "ref": "refs/heads/master",
-        "rev": "d20e04f63b32d62a62180c75df74ecc259df6817",
-        "revCount": 1,
+        "rev": "74f5ef324ae832f6a0a426c0541b7094ec7d43e1",
+        "revCount": 16,
         "type": "git",
         "url": "file:///etc/nixos/nix-secrets"
       },
       "original": {
         "type": "git",
         "url": "file:///etc/nixos/nix-secrets"
+      }
+    },
+    "nix-secrets_2": {
+      "inputs": {
+        "nixpkgs": [
+          "nix-secrets",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797669279,
+        "narHash": "sha256-SNC/EQEOoc4WZL8T+H1Gam3t5uKOcoFQZtNUN6p5hNQ=",
+        "owner": "unnamed-systems",
+        "repo": "nix-secrets",
+        "rev": "7f59b79da8cba39b8b61d0e96d222ad1d721924d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "unnamed-systems",
+        "repo": "nix-secrets",
+        "type": "github"
       }
     },
     "nix-styles": {
