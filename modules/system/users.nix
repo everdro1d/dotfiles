@@ -105,22 +105,29 @@ in
       user = autoLoginUser;
     };
 
-    users.mutableUsers = false;
+    users = {
+      mutableUsers = false;
 
-    users.users = mapAttrs (username: u: {
-      isNormalUser = true;
+      users = {
+        root = {
 
-      description = u.description;
+          hashedPasswordFile = config.security.nix-secrets.secrets."users/root/password".path;
+        };
+      } // mapAttrs (username: u: {
+        isNormalUser = true;
 
-      extraGroups =
-        []
-        ++ (optionals u.trusted [ "wheel" "networkmanager" ])
-        ++ u.extraGroups
-        ++ cfg.defaults.extraGroups;
+        description = u.description;
 
-      openssh.authorizedKeys.keys = mkIf u.allowRemoteLogin u.loginKeys;
+        extraGroups =
+          []
+          ++ (optionals u.trusted [ "wheel" "networkmanager" ])
+          ++ u.extraGroups
+          ++ cfg.defaults.extraGroups;
 
-      hashedPasswordFile = u.hashedPasswordFile;
-    }) cfg.users;
+        openssh.authorizedKeys.keys = mkIf u.allowRemoteLogin u.loginKeys;
+
+        hashedPasswordFile = u.hashedPasswordFile;
+      }) cfg.users;
+    };
   };
 }
