@@ -1,6 +1,7 @@
-{ inputs, pkgs, ... }:
+{ inputs, config, pkgs, ... }:
 let
   inherit(inputs.nix-secrets.private) identity;
+  inherit(config.security.nix-secrets) secrets;
 in {
   dro1dSystems = {
     isPortable = true;
@@ -26,6 +27,7 @@ in {
           pubKeys = identity.online.pubKeys;
         };
         trusted = true;
+        hashedPasswordFile = secrets."users/${identity.online.username}/password".path;
       };
 
       ${identity.personal.username} = {
@@ -34,6 +36,7 @@ in {
           email = identity.personal.email;
           pubKeys = identity.personal.pubKeys;
         };
+        hashedPasswordFile = secrets."users/${identity.personal.username}/password".path;
       };
     };
 
