@@ -145,7 +145,7 @@ in
 
         settings = {
           git = {
-
+            overrideGpg = true; # allow rename via interactive rebase
             branchLogCmd = "git log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit {{branchName}} --";
           };
 
