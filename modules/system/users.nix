@@ -73,6 +73,16 @@ in
             });
             default = {};
           };
+
+          hashedPasswordFile = mkOption {
+            type = with types; nullOr str;
+            default = null;
+            description = ''
+              The file should contain exactly one line, the salted password hash
+              produced by `mkpasswd`. Use `:set binary noeol` in nvim.
+            '';
+          };
+
         };
       }));
       default = {};
@@ -108,6 +118,7 @@ in
 
       openssh.authorizedKeys.keys = mkIf u.allowRemoteLogin u.loginKeys;
 
+      hashedPasswordFile = u.hashedPasswordFile;
     }) cfg.users;
   };
 }
