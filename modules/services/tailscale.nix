@@ -20,8 +20,9 @@ in
     };
 
     networking = {
-      nameservers = [ "100.100.100.100" ];
-      search = [ "axolotl-beardie.ts.net" ];
+      # since override is enabled dont set these statically
+      # nameservers = [ "100.100.100.100" "fd7a:115c:a1e0::53" ];
+      # search = [ "axolotl-beardie.ts.net" ];
 
       firewall = {
         trustedInterfaces = [ config.services.tailscale.interfaceName ];
@@ -29,6 +30,29 @@ in
         # allows direct P2P conn.
         allowedUDPPorts = [ config.services.tailscale.port ];
       };
+
+      networkmanager.dispatcherScripts = mkIf config.dro1dSystems.services.proton-vpn.enable [
+        {
+          source = pkgs.writeText "proton-tailscale-toggle" ''
+            INTERFACE="$1"
+            ACTION="$2"
+
+            if [ "$INTERFACE" = "proton0" ]; then
+              case "$ACTION" in
+                up)
+                  ${pkgs.tailscale}/bin/tailscale down
+                  ${pkgs.systemd}/bin/resolvectl flush-caches
+                  ;;
+                down)
+                  ${pkgs.tailscale}/bin/tailscale up
+                  ${pkgs.systemd}/bin/resolvectl flush-caches
+                  ;;
+              esac
+            fi
+          '';
+          type = "basic";
+        }
+      ];
     };
 
     systemd = {
