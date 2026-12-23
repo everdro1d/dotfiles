@@ -29,6 +29,7 @@ in
         clipse.enable = true;
         fzf.enable = true;
         bat.enable = true;
+        zoxide.enable = true;
 
         kitty.enable = true;
       };
