@@ -193,10 +193,7 @@ let
   docs-md = pkgs.runCommand "dotfiles-options-md" { } ''
     mkdir -p $out/src
 
-    cat > $out/src/README.md << 'EOF'
-    # dro1dSystems Options
-    Auto-generated NixOS configuration reference.
-    EOF
+    install -m 644 ${./utils/setup.md} $out/src/README.md
 
     cat > $out/src/SUMMARY.md << 'EOF'
     # Summary
