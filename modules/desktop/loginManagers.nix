@@ -2,10 +2,10 @@
 let
   inherit (lib) types mkEnableOption mkOption mkIf mkMerge optionalAttrs;
 
-  cfg = config.dro1dSystems.loginManagers;
+  cfg = config.dro1dSystems.desktop.loginManagers;
 in
 {
-  options.dro1dSystems.loginManagers = {
+  options.dro1dSystems.desktop.loginManagers = {
     backend = mkOption {
       type = types.enum [ "none" "tuigreet" ];
       default = "none";

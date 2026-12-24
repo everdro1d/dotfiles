@@ -112,7 +112,7 @@ in
       }
     ];
 
-    dro1dSystems.loginManagers.autoLogin = let
+    dro1dSystems.desktop.loginManagers.autoLogin = let
       autoLoginUser = lib.findFirst (u: cfg.users.${u}.autoLogin) null (lib.attrNames cfg.users);
     in mkIf (autoLoginUser != null) {
       enable = true;

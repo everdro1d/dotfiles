@@ -53,7 +53,7 @@ in
       ++ optional cfg.uwsm.enable pkgs.uwsm
       ;
 
-      shellInit = mkIf (cfg.uwsm.enable && con.loginManagers.backend == "none") ''
+      shellInit = mkIf (cfg.uwsm.enable && con.desktop.loginManagers.backend == "none") ''
         # add tmux check to stop attempting opening compositor on tmux launch
         if [ -z "$TMUX" ] && uwsm check may-start; then
           exec uwsm start hyprland.desktop
@@ -238,7 +238,7 @@ in
           };
 
           "startup" = let
-            lockOnStart = con.tools.hyprlock.enable && con.loginManagers.backend == "none";
+            lockOnStart = con.tools.hyprlock.enable && con.desktop.loginManagers.backend == "none";
             paperEnabled = con.services.hyprpaper.enable;
             randomizerEnabled = con.services.hyprpaper.randomizer.enable;
           in {
