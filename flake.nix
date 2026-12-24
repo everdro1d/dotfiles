@@ -75,5 +75,5 @@
   };
 
   # --- --- --- ---
-  outputs = inputs: import ./flake-outputs.nix inputs;
+  outputs = inputs: import ./outputs.nix inputs;
 }
