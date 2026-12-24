@@ -38,9 +38,12 @@ in
         vlc.enable = mkDefault true;
       };
 
-      desktop.fonts.extraFontPackages = with pkgs; [
-        corefonts
-      ];
+      desktop = {
+        setup.transparency.enable = mkDefault true;
+        fonts.extraFontPackages = with pkgs; [
+          corefonts
+        ];
+      };
 
       services = {
         tailscale.enable = mkDefault true;
