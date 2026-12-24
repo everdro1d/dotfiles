@@ -43,6 +43,10 @@ in
 
         shopt -s histappend checkwinsize globstar cdspell cmdhist
 
+        mkcd() {
+          mkdir -p -- "$1" && cd -- "$1"
+        }
+
         ${optionalString (config.dro1dSystems.tools.fzf.enable)
           ''eval "$(fzf --bash)"''
         }
@@ -71,6 +75,10 @@ in
         zle -N edit-command-line
         bindkey '\ee' edit-command-line
 
+        mkcd() {
+          mkdir -p -- "$1" && cd -- "$1"
+        }
+
         ${optionalString (config.dro1dSystems.tools.fzf.enable)
           ''source <(fzf --zsh)''
         }
@@ -89,6 +97,12 @@ in
           ''fzf --fish | source''
         }
       '';
+
+      shellFunctions = {
+        mkcd = {
+          body = "mkdir -p -- $argv[1]; and cd -- $argv[1]";
+        };
+      };
     };
 
     environment = {
