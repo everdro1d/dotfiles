@@ -1,6 +1,6 @@
 { config, lib, ... }:
 let
-  inherit (lib) mkIf mkEnableOption;
+  inherit (lib) mkIf mkEnableOption mkDefault;
 
   cfg = config.dro1dSystems.profiles.monitoring;
 in
@@ -10,12 +10,12 @@ in
   config = mkIf cfg.enable {
     dro1dSystems = {
       tools = {
-        bandwhich.enable = true;
-        btop.enable = true;
+        bandwhich.enable = mkDefault true;
+        btop.enable = mkDefault true;
       };
 
       packages = {
-        htop.enable = true;
+        htop.enable = mkDefault true;
       };
     };
   };

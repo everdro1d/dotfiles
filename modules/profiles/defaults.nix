@@ -1,6 +1,6 @@
 { config, lib, pkgs, ... }:
 let
-  inherit (lib) mkIf mkEnableOption mapAttrs;
+  inherit (lib) mkIf mkEnableOption mkDefault;
 
   cfg = config.dro1dSystems.profiles.defaults;
   users = config.dro1dSystems.system.users.users;
@@ -10,32 +10,32 @@ in
 
   config = mkIf cfg.enable {
     dro1dSystems = {
-      home.setup.enable = true; # create and link default dirs
+      home.setup.enable = mkDefault true; # create and link default dirs
 
-      system.shells.enable = true;
+      system.shells.enable = mkDefault true;
 
       applications = {
-        qimgv.enable = true;
-        qutebrowser.enable = true;
-        localsend.enable = true;
+        qimgv.enable = mkDefault true;
+        qutebrowser.enable = mkDefault true;
+        localsend.enable = mkDefault true;
         proton-pass = {
-          enable = true;
-          cli.enable = true;
+          enable = mkDefault true;
+          cli.enable = mkDefault true;
         };
-        synology-drive.enable = true;
+        synology-drive.enable = mkDefault true;
       };
 
       tools = {
-        clipse.enable = true;
-        fzf.enable = true;
-        bat.enable = true;
-        zoxide.enable = true;
+        clipse.enable = mkDefault true;
+        fzf.enable = mkDefault true;
+        bat.enable = mkDefault true;
+        zoxide.enable = mkDefault true;
 
-        kitty.enable = true;
+        kitty.enable = mkDefault true;
       };
 
       packages = {
-        vlc.enable = true;
+        vlc.enable = mkDefault true;
       };
 
       desktop.fonts.extraFontPackages = with pkgs; [
@@ -43,22 +43,22 @@ in
       ];
 
       services = {
-        tailscale.enable = true;
-        ssh.enable = true;
+        tailscale.enable = mkDefault true;
+        ssh.enable = mkDefault true;
         proton-vpn = {
-          enable = true;
-          gui.enable = true;
+          enable = mkDefault true;
+          gui.enable = mkDefault true;
         };
 
-        mounting.enable = true;
+        mounting.enable = mkDefault true;
       };
 
       hardware = {
-        bluetooth.enable = true;
+        bluetooth.enable = mkDefault true;
         powerManagement = mkIf config.dro1dSystems.system.isPortable {
-          enable = true;
-          notify = true;
-          chargingLimit = true;
+          enable = mkDefault true;
+          notify = mkDefault true;
+          chargingLimit = mkDefault true;
         };
       };
 

@@ -1,6 +1,6 @@
 { config, lib, pkgs, ... }:
 let
-  inherit (lib) mkIf mkEnableOption;
+  inherit (lib) mkIf mkEnableOption mkDefault;
 
   cfg = config.dro1dSystems.profiles.hyprland;
 in
@@ -10,72 +10,72 @@ in
   config = mkIf cfg.enable {
     dro1dSystems = {
       desktop.wm.hyprland = {
-        enable = true;
+        enable = mkDefault true;
         uwsm = {
-          enable = true;
-          autoStart = true;
+          enable = mkDefault true;
+          autoStart = mkDefault true;
         };
       };
 
       desktop.setup = {
-        enable = true;
+        enable = mkDefault true;
         pointerCursor = {
-          enable = true;
-          package = pkgs.vimix-cursors;
-          name = "Vimix-cursors";
-          size = 20;
+          enable = mkDefault true;
+          package = mkDefault pkgs.vimix-cursors;
+          name = mkDefault "Vimix-cursors";
+          size = mkDefault 20;
         };
       };
 
       hardware = {
-        bluetooth.tui.enable = true;
+        bluetooth.tui.enable = mkDefault true;
       };
 
       applications = {
-        anyrun.enable = true;
-        waybar.enable = true;
+        anyrun.enable = mkDefault true;
+        waybar.enable = mkDefault true;
         xplr = {
-          enable = true;
-          isDefaultFileChooser = true;
+          enable = mkDefault true;
+          isDefaultFileChooser = mkDefault true;
         };
-        gazelle.enable = true;
-        notify-history-tui.enable = true;
+        gazelle.enable = mkDefault true;
+        notify-history-tui.enable = mkDefault true;
       };
 
       tools = {
-        hyprlock.enable = true;
-        wlogout.enable = true;
-        hyprdynamicmonitors.enable = true;
+        hyprlock.enable = mkDefault true;
+        wlogout.enable = mkDefault true;
+        hyprdynamicmonitors.enable = mkDefault true;
       };
 
       packages = {
-        wiremix.enable = true;
+        wiremix.enable = mkDefault true;
       };
 
       services = {
-        hypridle.enable = true;
+        hypridle.enable = mkDefault true;
         hyprpaper = {
-          enable = true;
-          randomizer.enable = true;
+          enable = mkDefault true;
+          randomizer.enable = mkDefault true;
         };
-        hyprsunset.enable = true;
+        hyprsunset.enable = mkDefault true;
 
-        mako.enable = true;
+        mako.enable = mkDefault true;
 
-        mounting.tui.enable = true; # enabled in defaults profile
+        mounting.tui.enable = mkDefault true; # enabled in defaults profile
       };
 
       libraries.gtk = {
-        enable = true;
+        enable = mkDefault true;
 
         theme = {
-          package = pkgs.kanagawa-gtk-theme;
-          name = "Kanagawa-B";
+          package = mkDefault pkgs.kanagawa-gtk-theme;
+          name = mkDefault "Kanagawa-B";
         };
 
         iconTheme = {
-          package = pkgs.kanagawa-icon-theme;
-          name = "oomox-Kanagawa";
+          package = mkDefault pkgs.kanagawa-icon-theme;
+          name = mkDefault "oomox-Kanagawa";
         };
 
         enableXDGPortal = true;
