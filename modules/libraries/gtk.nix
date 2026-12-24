@@ -4,7 +4,7 @@ let
   inherit (config) nix-styles;
 
   cfg = config.dro1dSystems.libraries.gtk;
-  con = config.dro1dSystems;
+  con = config.dro1dSystems.desktop;
   users = config.dro1dSystems.system.users.users;
 in
 {
@@ -63,9 +63,9 @@ in
         colorScheme = if (nix-styles.isDark) then "dark" else "light";
 
         cursorTheme = {
-          package = con.desktop.setup.pointerCursor.package;
-          name = con.desktop.setup.pointerCursor.name;
-          size = con.desktop.setup.pointerCursor.size;
+          package = con.setup.pointerCursor.package;
+          name = con.setup.pointerCursor.name;
+          size = con.setup.pointerCursor.size;
         };
 
         theme = {
