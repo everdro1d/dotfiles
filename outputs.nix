@@ -24,6 +24,12 @@ let
   templateNames = attrNames (filterAttrs (name: type:
     type == "directory"
   ) (builtins.readDir templatesDir));
+
+  mkPkgs = system: import nixpkgs {
+    inherit system;
+    overlays = [ (import ./pkgs) ];
+    config.allowUnfree = true;
+  };
 in {
   nixosConfigurations = genAttrs hostNames (hostName:
     let
@@ -49,17 +55,19 @@ in {
   );
 
   devShells = forAllSystems (system:
-    let
-      pkgs = import nixpkgs {
-        inherit system;
-        overlays = [ (import ./pkgs) ];
-        config.allowUnfree = true;
-      };
-    in import ./shells { inherit pkgs; }
+    import ./shells { pkgs = mkPkgs system; }
   );
 
   templates = genAttrs templateNames (name: {
     path = templatesDir + "/${name}";
     description = "${name} flake template";
   });
+
+  # documentation `nix build .#docs`
+  packages = forAllSystems (system:
+    import ./docs.nix {
+      pkgs = mkPkgs system;
+      inherit lib inputs self;
+    }
+  );
 }
