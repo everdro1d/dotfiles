@@ -16,7 +16,6 @@
 
   options.dro1dSystems = {
     home = {};
-    users = {};
 
     system.isPortable = lib.mkOption {
       type = lib.types.bool;
