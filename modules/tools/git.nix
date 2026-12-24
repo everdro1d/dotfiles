@@ -116,6 +116,10 @@ in
             # aliases for submodule
             update = "submodule update --init --recursive";
             foreach = "submodule foreach";
+
+            # big bois
+            stage-lines = ''!f() { [ -z "$1" ] && echo "Usage: git stage-lines <regex> [pathspec...]" >&2 && return 1; pat="$1"; shift; git diff -U0 -- "$@" | awk -v pat="$pat" '/^diff --git/ { header = $0; printed_header = 0; next } /^(index|---|\+\+\+)/ { header = header "\n" $0; next } /^@@/ { match($0, /\+([0-9]+)/, m); new_line = m[1]; next } /^\+/ { if (substr($0, 2) ~ pat) { if (!printed_header) { print header; printed_header = 1 }; print "@@ -" new_line ",0 +" new_line ",1 @@"; print $0 }; new_line++; next } /^-/ { if (substr($0, 2) ~ pat) { if (!printed_header) { print header; printed_header = 1 }; print "@@ -" new_line ",1 +" new_line ",0 @@"; print $0 }; next }' | git apply --cached --unidiff-zero --allow-empty; }; f'';
+            unstage-lines = ''!f() { [ -z "$1" ] && echo "Usage: git unstage-lines <regex> [pathspec...]" >&2 && return 1; pat="$1"; shift; git diff --cached -U0 -- "$@" | awk -v pat="$pat" '/^diff --git/ { header = $0; printed_header = 0; next } /^(index|---|\+\+\+)/ { header = header "\n" $0; next } /^@@/ { match($0, /\+([0-9]+)/, m); new_line = m[1]; next } /^\+/ { if (substr($0, 2) ~ pat) { if (!printed_header) { print header; printed_header = 1 }; print "@@ -" new_line ",0 +" new_line ",1 @@"; print $0 }; new_line++; next } /^-/ { if (substr($0, 2) ~ pat) { if (!printed_header) { print header; printed_header = 1 }; print "@@ -" new_line ",1 +" new_line ",0 @@"; print $0 }; next }' | git apply --cached --reverse --unidiff-zero --allow-empty; }; f'';
           };
         };
 
