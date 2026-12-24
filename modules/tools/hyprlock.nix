@@ -1,10 +1,11 @@
 { config, lib, pkgs, ... }:
 let
   inherit (lib) mkIf mkEnableOption mapAttrs;
+  inherit (config.dro1dSystems.desktop) fonts;
 
   cfg = config.dro1dSystems.tools.hyprlock;
-in
   users = config.dro1dSystems.system.users.users;
+in
 {
   options.dro1dSystems.tools.hyprlock = {
     enable = mkEnableOption "Enable and setup hyprlock.";
@@ -67,7 +68,7 @@ in
                 text = ''cmd[update:1000] echo "$(date +'%H:%M:%S')"'';
 
                 font_size = 115;
-                font_family = config.dro1dSystems.fonts.default.name;
+                font_family = fonts.default.name;
 
                 shadow_passes = shadow_passes;
                 shadow_color = shadow_color;
@@ -83,7 +84,7 @@ in
                 text = ''cmd[update:1000] echo "- $(date +'%A, %B %d') -" '';
 
                 font_size = 18;
-                font_family = config.dro1dSystems.fonts.default.name;
+                font_family = fonts.default.name;
 
                 shadow_passes = shadow_passes;
                 shadow_color = shadow_color;
@@ -99,7 +100,7 @@ in
                 text = "  $USER";
 
                 font_size = 16;
-                font_family = config.dro1dSystems.fonts.default.name;
+                font_family = fonts.default.name;
 
                 color = "rgba(${colors.inner.rgb.foreground},0.8)";
 
@@ -120,7 +121,7 @@ in
                 hide_input = false;
                 fade_on_empty = false;
 
-                font_family = config.dro1dSystems.fonts.default.name;
+                font_family = fonts.default.name;
 
                 font_color = colors.rgb.foreground;
                 outer_color = "rgba(${colors.inner.rgb.color5},0.8) rgba(${colors.inner.rgb.color5},0.4) 45deg";

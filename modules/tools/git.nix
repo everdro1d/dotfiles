@@ -2,10 +2,11 @@
 let
   inherit (lib) mkIf types mkOption mapAttrs mkEnableOption concatMapStringsSep filter attrValues optionals;
   inherit (config.nix-styles) colors;
+  inherit (config.dro1dSystems.desktop) fonts;
 
   cfg = config.dro1dSystems.tools.git;
-
   users = config.dro1dSystems.system.users.users;
+
   allowedSigners = pkgs.writeText "allowed_signers" (
     concatMapStringsSep "\n" (u:
       concatMapStringsSep "\n" (key: "${u.identity.email} ${key}") u.identity.pubKeys
@@ -159,9 +160,9 @@ in
             expandFocusedSidePanel = true;
             expandedSidePanelWeight = 3;
 
-            nerdFontsVersion = if (config.dro1dSystems.fonts.terminal.isNerdFont) then "3" else "";
-            showIcons = config.dro1dSystems.fonts.terminal.isNerdFont;
-            showFileIcons = config.dro1dSystems.fonts.terminal.isNerdFont;
+            nerdFontsVersion = if (fonts.terminal.isNerdFont) then "3" else "";
+            showIcons = fonts.terminal.isNerdFont;
+            showFileIcons = fonts.terminal.isNerdFont;
 
             theme = {
               lightTheme = !config.nix-styles.isDark;

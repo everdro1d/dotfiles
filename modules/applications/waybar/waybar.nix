@@ -36,7 +36,7 @@ in
         in ''
           #waybar {
               font-size: ${font-size}px;
-              font-family: '${config.dro1dSystems.fonts.default.name}',monospace;
+              font-family: '${config.dro1dSystems.desktop.fonts.default.name}',monospace;
           }
 
           @define-color bar-background rgba(${colors.inner.rgb.background},0.8); /* bar background - bak:rgba(43, 46, 55, 0.6) */

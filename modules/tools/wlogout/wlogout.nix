@@ -80,8 +80,8 @@ in
           @define-color background-selected rgba(${colors.inner.rgb.selection-background},0.9);
 
           window {
-            font-family: ${config.dro1dSystems.fonts.default.name}, monospace;
-            font-size: ${toString (config.dro1dSystems.fonts.default.size * 2)};
+            font-family: ${config.dro1dSystems.desktop.fonts.default.name}, monospace;
+            font-size: ${toString (config.dro1dSystems.desktop.fonts.default.size * 2)};
             color: @foreground;
             background-color: @background-darker;
           }

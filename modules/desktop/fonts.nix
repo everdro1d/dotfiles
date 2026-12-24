@@ -2,11 +2,11 @@
 let
   inherit (lib) mkOption mapAttrs types;
 
-  cfg = config.dro1dSystems.fonts;
+  cfg = config.dro1dSystems.desktop.fonts;
   users = config.dro1dSystems.system.users.users;
 in
 {
-  options.dro1dSystems.fonts = {
+  options.dro1dSystems.desktop.fonts = {
     default = {
       package = mkOption {
         type = types.package;

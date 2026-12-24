@@ -26,8 +26,8 @@ in
       programs.kitty = {
         enable = true;
         font = {
-          name = config.dro1dSystems.fonts.terminal.name;
-          size = config.dro1dSystems.fonts.terminal.size;
+          name = config.dro1dSystems.desktop.fonts.terminal.name;
+          size = config.dro1dSystems.desktop.fonts.terminal.size;
         };
 
         themeFile = cfg.themeFile;

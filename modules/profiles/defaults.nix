@@ -38,7 +38,7 @@ in
         vlc.enable = true;
       };
 
-      fonts.extraFontPackages = with pkgs; [
+      desktop.fonts.extraFontPackages = with pkgs; [
         corefonts
       ];
 
