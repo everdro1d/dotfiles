@@ -38,18 +38,18 @@ in {
           hashedPasswordFile = secrets."users/${identity.personal.username}/password".path;
         };
       };
-    };
 
-    bootloader.grub = {
-      enable = true;
-      useOSProber = true;
-      defaultEntry = 2;
-
-      theme = {
+      bootloader.grub = {
         enable = true;
-        name = "younuo";
-        gfxScreenSize = "1920x1080,auto";
-        resolution = "1080p";
+        useOSProber = true;
+        defaultEntry = 2;
+
+        theme = {
+          enable = true;
+          name = "younuo";
+          gfxScreenSize = "1920x1080,auto";
+          resolution = "1080p";
+        };
       };
     };
 

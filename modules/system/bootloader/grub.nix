@@ -1,9 +1,9 @@
 { inputs, config, lib, pkgs, ... }:
 let
   inherit (lib) mkIf types mkOption mkEnableOption;
-  cfg = config.dro1dSystems.bootloader.grub;
+  cfg = config.dro1dSystems.system.bootloader.grub;
 in {
-  options.dro1dSystems.bootloader.grub = {
+  options.dro1dSystems.system.bootloader.grub = {
     enable = mkEnableOption "GRUB bootloader configuration";
 
     isEfi = mkOption {

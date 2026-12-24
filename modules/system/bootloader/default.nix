@@ -3,5 +3,5 @@
     ./grub.nix
   ];
 
-  options.dro1dSystems.bootloader = {};
+  options.dro1dSystems.system.bootloader = {};
 }
