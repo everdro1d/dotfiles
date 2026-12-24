@@ -210,19 +210,105 @@ let
     '') tree.pages}
   '';
 
+  nsCfg = eval.config.nix-styles;
+  lightHex = nsCfg.themes.${nsCfg.lightTheme}.colors;
+  darkHex = nsCfg.themes.${nsCfg.darkTheme}.colors;
+  defaultBookTheme = if nsCfg.isDark then "ayu" else "light";
+
+  mkThemeCss = { selector, hex, isLight ? false }:
+  let
+    surfaceBg = if isLight then hex.active-tab-background else hex.color0;
+    sidebarActiveFg = if isLight then hex.color16 else hex.color11;
+  in ''
+    ${selector} {
+      /* Main canvas vs deeper sidebar/code surfaces */
+      --bg: ${hex.background} !important;
+      --fg: ${hex.foreground} !important;
+      --sidebar-bg: ${surfaceBg} !important;
+      --sidebar-fg: ${hex.foreground} !important;
+      --sidebar-active: ${sidebarActiveFg} !important;
+      --sidebar-spacer: ${hex.selection-background} !important;
+      --sidebar-header-border-color: ${sidebarActiveFg} !important;
+      --scrollbar: ${hex.color8} !important;
+
+      /* Links, inline code, and interactive icons */
+      --links: ${hex.color4} !important;
+      --inline-code-color: ${hex.color10} !important;
+      --icons: ${hex.color13} !important;
+      --icons-hover: ${hex.color16} !important;
+
+      /* Cards, blockquotes, dividers, and theme/search popups */
+      --quote-bg: ${surfaceBg} !important;
+      --quote-border: ${hex.color5} !important;
+      --table-border-color: ${hex.selection-background} !important;
+      --table-alternate-bg: ${hex.color0} !important;
+      --theme-popup-bg: ${surfaceBg} !important;
+      --theme-popup-border: ${hex.selection-background} !important;
+      --theme-hover: ${hex.selection-background} !important;
+
+      /* Search bar & results */
+      --searchbar-bg: ${surfaceBg} !important;
+      --searchbar-fg: ${hex.foreground} !important;
+      --searchbar-border-color: ${hex.selection-background} !important;
+      --searchresults-header-fg: ${hex.color11} !important;
+      --searchresults-border-color: ${hex.selection-background} !important;
+      --searchresults-li-bg: ${hex.color0} !important;
+      --search-mark-bg: ${hex.selection-background} !important;
+    }
+
+    /* Headings hierarchy */
+    ${selector} .content main h1 {
+      color: ${hex.color4};
+      border-bottom: 1px solid ${hex.selection-background};
+      padding-bottom: 0.35em;
+    }
+
+    ${selector} .content main h2 code {
+      color: ${hex.color11};
+      background-color: ${hex.color0};
+      padding: 0.15em 0.45em;
+      border-radius: 5px;
+      border: 1px solid ${hex.selection-background};
+    }
+
+    ${selector} .content main li > strong {
+      color: ${hex.color5};
+    }
+
+    ${selector} code {
+      background-color: ${surfaceBg} !important;
+      border: 1px solid ${hex.selection-background};
+      border-radius: 6px;
+    }
+
+    ${selector} .content main hr {
+      border: none;
+      border-top: 1px solid ${hex.selection-background};
+      margin: 2em 0;
+    }
+  '';
+
+  customCss = pkgs.writeText "custom.css" ''
+    ${mkThemeCss { selector = ".light"; hex = lightHex; isLight = true; }}
+    ${mkThemeCss { selector = ".ayu"; hex = darkHex; isLight = false; }}
+  '';
+
   docs = pkgs.runCommand "dotfiles-docs-site" {
     nativeBuildInputs = [ pkgs.mdbook ];
   } ''
     cp -r ${docs-md}/src ./src
+    mkdir -p ./theme
+    cp ${customCss} ./theme/custom.css
 
-    cat > book.toml << 'EOF'
+    cat > book.toml << EOF
     [book]
     title = "dro1dSystems Docs"
     src = "src"
 
     [output.html]
-    default-theme = "ayu"
+    default-theme = "${defaultBookTheme}"
     preferred-dark-theme = "ayu"
+    additional-css = ["theme/custom.css"]
     fold.enable = true
     fold.level = 0
     EOF
