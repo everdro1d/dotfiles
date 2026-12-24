@@ -306,6 +306,8 @@ let
     src = "src"
 
     [output.html]
+    git-repository-icon = "fab-github"
+    git-repository-url = "${repoUrl}"
     site-url = "/dotfiles/"
     default-theme = "${defaultBookTheme}"
     preferred-dark-theme = "ayu"
