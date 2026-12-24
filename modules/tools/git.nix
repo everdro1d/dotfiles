@@ -15,45 +15,38 @@ let
 
 in
 {
-  options.dro1dSystems.tools.git = mkOption {
-    type = types.submodule ({ ... }: {
-      options = {
-        enable = mkEnableOption "Enable git.";
+  options.dro1dSystems.tools.git = {
+    enable = mkEnableOption "Enable git.";
 
-        defaultBranch = mkOption {
-          type = types.str;
-          default = "master";
-          description = "Name of the default branch.";
-        };
+    defaultBranch = mkOption {
+      type = types.str;
+      default = "master";
+      description = "Name of the default branch.";
+    };
 
-        defaultPullRebase = mkOption {
-          type = types.bool;
-          default = true;
-          description = "Whether git should rebase by default on pull.";
-        };
+    defaultPullRebase = mkOption {
+      type = types.bool;
+      default = true;
+      description = "Whether git should rebase by default on pull.";
+    };
 
-        signByDefault = mkOption {
-          type = types.bool;
-          default = true;
-          description = "Whether git should sign commits by default.";
-        };
+    signByDefault = mkOption {
+      type = types.bool;
+      default = true;
+      description = "Whether git should sign commits by default.";
+    };
 
-        tui = {
-          lazygit = {
-            enable = mkEnableOption "Enable LazyGit - Git TUI.";
-          };
-        };
-
-        cli = {
-          github = {
-            enable = mkEnableOption "Enable the official GitHub CLI.";
-          };
-        };
-
+    tui = {
+      lazygit = {
+        enable = mkEnableOption "Enable LazyGit - Git TUI.";
       };
-    });
-    default = {};
-    description = "Configure git config.";
+    };
+
+    cli = {
+      github = {
+        enable = mkEnableOption "Enable the official GitHub CLI.";
+      };
+    };
   };
 
   config = mkIf cfg.enable {

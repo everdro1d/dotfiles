@@ -9,37 +9,30 @@ let
   '';
 in
 {
-  options.dro1dSystems.services.mounting = mkOption {
-    type = types.submodule ({ ... }: {
-      options = {
+  options.dro1dSystems.services.mounting = {
+    enable = mkEnableOption "Automate mounting and proper power management for devices.";
 
-        enable = mkEnableOption "Automate mounting and proper power management for devices.";
+    harden = mkOption {
+      type = types.bool;
+      default = false;
+      description = "Enable USB-specific security hardening.";
+    };
 
-        harden = mkOption {
-          type = types.bool;
-          default = false;
-          description = "Enable USB-specific security hardening.";
-        };
+    powerManagement = mkOption {
+      type = types.bool;
+      default = false;
+      description = "Enable aggressive power savings for connected storage.";
+    };
 
-        powerManagement = mkOption {
-          type = types.bool;
-          default = false;
-          description = "Enable aggressive power savings for connected storage.";
-        };
+    mountPath = mkOption {
+      type = types.str;
+      default = "/run/media";
+      description = "The base directory where devices are automatically mounted.";
+    };
 
-        mountPath = mkOption {
-          type = types.str;
-          default = "/run/media";
-          description = "The base directory where devices are automatically mounted.";
-        };
-
-        tui = {
-          enable = mkEnableOption "Enable bashmount - mounting tui.";
-        };
-      };
-    });
-    default = {};
-    description = "Mounting automation, security, and power management.";
+    tui = {
+      enable = mkEnableOption "Enable bashmount - mounting tui.";
+    };
   };
 
   config = mkIf cfg.enable {

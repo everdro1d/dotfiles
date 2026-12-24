@@ -7,35 +7,28 @@ let
   users = config.dro1dSystems.system.users.users;
 in
 {
-  options.dro1dSystems.services.mako = mkOption {
-    type = types.submodule ({ ... }: {
-      options = {
-        enable = mkEnableOption "Enable mako.";
+  options.dro1dSystems.services.mako = {
+    enable = mkEnableOption "Enable mako.";
 
-        anchor = mkOption {
-          type = types.enum [
-            "top-right"
-            "top-center"
-            "top-left"
-            "bottom-right"
-            "bottom-center"
-            "bottom-left"
-            "center-right"
-            "center-left"
-            "center"
-          ];
-          default = "top-right";
-          description = "Where on-screen mako should display notifications.";
-        };
+    anchor = mkOption {
+      type = types.enum [
+        "top-right"
+        "top-center"
+        "top-left"
+        "bottom-right"
+        "bottom-center"
+        "bottom-left"
+        "center-right"
+        "center-left"
+        "center"
+      ];
+      default = "top-right";
+      description = "Where on-screen mako should display notifications.";
+    };
 
-        icons = {
-          enable = mkEnableOption "Enable icons";
-        };
-
-      };
-    });
-    default = {};
-    description = "Configure mako.";
+    icons = {
+      enable = mkEnableOption "Enable icons";
+    };
   };
 
   config = mkIf cfg.enable {

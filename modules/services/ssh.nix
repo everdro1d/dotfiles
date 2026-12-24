@@ -5,39 +5,32 @@ let
   users = config.dro1dSystems.system.users.users;
 in
 {
-  options.dro1dSystems.services.ssh = mkOption {
-    type = types.submodule ({ ... }: {
-      options = {
-        enable = mkEnableOption "Enable ssh.";
+  options.dro1dSystems.services.ssh = {
+    enable = mkEnableOption "Enable ssh.";
 
-        allowGlobal = mkOption {
-          type = types.bool;
-          default = false;
-          description = "Open firewall on port 22 for all connections. Either this or Tailscale must be enabled.";
-        };
+    allowGlobal = mkOption {
+      type = types.bool;
+      default = false;
+      description = "Open firewall on port 22 for all connections. Either this or Tailscale must be enabled.";
+    };
 
-        startWhenNeeded = mkOption {
-          type = types.bool;
-          default = true;
-          description = "Only activate the agent when it is called upon.";
-        };
+    startWhenNeeded = mkOption {
+      type = types.bool;
+      default = true;
+      description = "Only activate the agent when it is called upon.";
+    };
 
-        whitelistedInterface = mkOption {
-          type = with types; nullOr str;
-          default = null;
-          description = "Optionally define an interface to whitelist for connecting.";
-        };
+    whitelistedInterface = mkOption {
+      type = with types; nullOr str;
+      default = null;
+      description = "Optionally define an interface to whitelist for connecting.";
+    };
 
-        autoGenerateKey = mkOption {
-          type = types.bool;
-          default = true;
-          description = "Generate an ed25519 ssh key for the user if no such key exists yet.";
-        };
-
-      };
-    });
-    default = {};
-    description = "Configure ssh.";
+    autoGenerateKey = mkOption {
+      type = types.bool;
+      default = true;
+      description = "Generate an ed25519 ssh key for the user if no such key exists yet.";
+    };
   };
 
   config = mkIf cfg.enable {
