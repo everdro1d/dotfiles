@@ -1,4 +1,4 @@
-{ self, hostName, config, lib, pkgs, ... }:
+{ self, config, lib, pkgs, ... }:
 let
   inherit (lib) mkIf mkEnableOption mapAttrs optional optionalString;
   inherit (config.nix-styles) colors;
@@ -6,6 +6,9 @@ let
   cfg = config.dro1dSystems.desktop.wm.hyprland;
   con = config.dro1dSystems;
   users = config.dro1dSystems.users.users;
+  # use internal var here as the consumer is under home-manager
+  # and competes for config (uwsm/env requires config.home)
+  hostName = config.networking.hostName;
 
   darkFileContent = lib.strings.trim (builtins.readFile (self + /.is-dark));
   light-arg = if (config.dro1dSystems.desktop.wallpapers.allowAll) then "" else if (darkFileContent == "light") then "--light" else "--dark";

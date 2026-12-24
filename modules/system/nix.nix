@@ -1,4 +1,4 @@
-{ config, lib, hostName, ... }:
+{ config, lib, ... }:
 let
   inherit (lib) findFirst mapAttrsToList getName;
   users = config.dro1dSystems.users.users;
@@ -17,8 +17,8 @@ in {
       FLAKE = flakePath;
     };
     shellAliases = {
-      rebuild-switch = "sudo nixos-rebuild switch --flake $FLAKE/#${hostName}";
-      rebuild-boot = "sudo nixos-rebuild boot --flake $FLAKE/#${hostName}";
+      rebuild-switch = "sudo nixos-rebuild switch --flake $FLAKE/#${config.networking.hostName}";
+      rebuild-boot = "sudo nixos-rebuild boot --flake $FLAKE/#${config.networking.hostName}";
     };
   };
 

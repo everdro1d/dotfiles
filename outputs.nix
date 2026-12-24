@@ -27,11 +27,13 @@ let
 in {
   nixosConfigurations = genAttrs hostNames (hostName:
     let
-      specialArgs = { inherit inputs self hostName; };
+      specialArgs = { inherit inputs self; };
     in lib.nixosSystem {
       inherit specialArgs;
 
       modules = [
+        { networking.hostName = hostName; }
+
         (./modules)
         inputs.nix-secrets.nixosModules.default
 

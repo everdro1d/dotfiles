@@ -1,4 +1,4 @@
-{ self, hostName, config, lib, pkgs, ... }:
+{ self, config, lib, pkgs, ... }:
 let
   inherit (lib) mkIf mkEnableOption;
   cfg = config.dro1dSystems.networking;
@@ -12,7 +12,6 @@ in
 
   config = {
     networking = {
-      hostName        = "${hostName}";
       enableIPv6      = true;
       nftables.enable = true;
 
