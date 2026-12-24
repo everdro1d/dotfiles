@@ -9,9 +9,16 @@ in
   config = mkIf cfg.enable {
 
     # install globally to utilize taildrop
-    environment.systemPackages = with pkgs; [
-      tailscale
-    ];
+    environment = {
+      systemPackages = with pkgs; [
+        tailscale
+      ];
+
+      shellAliases = {
+        "tsend" = "tailscale file cp";
+        "tget" = "tailscale file get";
+      };
+    };
 
     # see https://wiki.nixos.org/wiki/Tailscale
     services.tailscale = {
