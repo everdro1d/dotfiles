@@ -21,10 +21,6 @@ in
     home-manager.users = mapAttrs (username: u: {
       programs.zoxide = {
         enable = true;
-
-        options = [
-          "--cmd cd"
-        ];
       };
     }) users;
   };
