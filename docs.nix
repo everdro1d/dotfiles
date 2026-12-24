@@ -306,6 +306,7 @@ let
     src = "src"
 
     [output.html]
+    site-url = "/dotfiles/"
     default-theme = "${defaultBookTheme}"
     preferred-dark-theme = "ayu"
     additional-css = ["theme/custom.css"]
