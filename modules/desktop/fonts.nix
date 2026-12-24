@@ -23,7 +23,7 @@ in
       name = mkOption {
         type = types.str;
         default = "JetBrains Mono Nerd Font";
-        description = "Font name in package";
+        description = "Font name in package.";
       };
     };
 
@@ -31,7 +31,7 @@ in
       package = mkOption {
         type = types.package;
         default = cfg.default.package;
-        description = "Font package (fonts.packages)";
+        description = "Font package (fonts.packages).";
       };
 
       size = mkOption {
@@ -43,12 +43,13 @@ in
       name = mkOption {
         type = types.str;
         default = cfg.default.name;
-        description = "Font name in package";
+        description = "Font name in package.";
       };
 
       isNerdFont = mkOption {
         type = types.bool;
         default = lib.hasPrefix "nerd-fonts-" (cfg.terminal.package.pname or "");
+        description = "Whether the chosen font is a NerdFont.";
       };
     };
 
@@ -62,6 +63,7 @@ in
       bold = mkOption {
         type = types.bool;
         default = true;
+        description = "Whether to bold the tty font.";
       };
     };
 

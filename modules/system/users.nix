@@ -9,6 +9,8 @@ in
       extraGroups = mkOption {
         type = with types; listOf singleLineStr;
         default = [];
+        example = [ "audio" "video" "input" "render" ];
+        description = "Extra groups all users should be added to.";
       };
     };
 
@@ -56,6 +58,7 @@ in
           description = mkOption {
             type = types.str;
             default = name;
+            description = "Description of the user and additional context.";
           };
 
           extraGroups = mkOption {
@@ -86,6 +89,7 @@ in
               };
             });
             default = {};
+            description = "User's identity settings (used for: git, etc.).";
           };
 
           hashedPasswordFile = mkOption {

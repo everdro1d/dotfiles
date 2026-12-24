@@ -21,6 +21,7 @@ in
           temperature = 3000;
         }
       ];
+      description = "Time based rules to change display color temperature.";
     };
   };
 

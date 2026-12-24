@@ -39,6 +39,7 @@ in
       };
     });
     default = {};
+    description = "Mounting automation, security, and power management.";
   };
 
   config = mkIf cfg.enable {

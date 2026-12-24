@@ -23,16 +23,19 @@ in
         defaultBranch = mkOption {
           type = types.str;
           default = "master";
+          description = "Name of the default branch.";
         };
 
         defaultPullRebase = mkOption {
           type = types.bool;
           default = true;
+          description = "Whether git should rebase by default on pull.";
         };
 
         signByDefault = mkOption {
           type = types.bool;
           default = true;
+          description = "Whether git should sign commits by default.";
         };
 
         tui = {

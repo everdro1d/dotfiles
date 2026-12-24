@@ -11,6 +11,7 @@ in
         description = mkOption {
           type = types.str;
           default = "";
+          description = "A description of the user (purpose, etc.).";
         };
 
         group = mkOption {

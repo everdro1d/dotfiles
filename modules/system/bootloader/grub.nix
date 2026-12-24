@@ -56,6 +56,7 @@ in {
           "mornye"
         ];
         default = "mornye";
+        description = "The name of the selected theme as it appears in the original.";
       };
 
       gfxScreenSize = mkOption {

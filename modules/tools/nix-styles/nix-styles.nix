@@ -34,11 +34,14 @@ in
         lightTheme = mkOption {
           type = types.str;
           default = "kanagawa-lotus";
+          # these might actually go off the attribute names
+          description = "The name of the light theme file nix-styles should apply.";
         };
 
         darkTheme = mkOption {
           type = types.str;
           default = "kanagawa-wave";
+          description = "The name of the dark theme file nix-styles should apply.";
         };
 
       };

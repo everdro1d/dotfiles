@@ -25,6 +25,7 @@ in
             "center"
           ];
           default = "top-right";
+          description = "Where on-screen mako should display notifications.";
         };
 
         icons = {
