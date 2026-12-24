@@ -263,7 +263,7 @@ in
               chars = "aoeuidhtns";
             };
 
-            zoom.default = if (config.dro1dSystems.isPortable) then "90%" else "115%";
+            zoom.default = if (config.dro1dSystems.system.isPortable) then "90%" else "115%";
 
             completion = {
               scrollbar.width = 10;

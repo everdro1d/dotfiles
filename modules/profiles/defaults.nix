@@ -55,7 +55,7 @@ in
 
       hardware = {
         bluetooth.enable = true;
-        powerManagement = mkIf config.dro1dSystems.isPortable {
+        powerManagement = mkIf config.dro1dSystems.system.isPortable {
           enable = true;
           notify = true;
           chargingLimit = true;

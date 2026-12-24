@@ -6,7 +6,7 @@ let
 in
 {
   # only portable systems have wifi
-  networking.networkmanager.ensureProfiles = lib.mkIf config.dro1dSystems.isPortable {
+  networking.networkmanager.ensureProfiles = lib.mkIf config.dro1dSystems.system.isPortable {
     environmentFiles = [ secrets."wifi/env".path ];
 
     profiles = {

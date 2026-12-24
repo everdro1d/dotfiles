@@ -100,7 +100,7 @@ in
 
             input = {
               numlock_by_default = true;
-              accel_profile = if (con.isPortable) then "adaptive" else "flat";
+              accel_profile = if (con.system.isPortable) then "adaptive" else "flat";
             };
 
             cursor = {

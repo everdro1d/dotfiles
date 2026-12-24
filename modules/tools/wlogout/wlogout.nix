@@ -5,7 +5,7 @@ let
   cfg = config.dro1dSystems.tools.wlogout;
   users = config.dro1dSystems.system.users.users;
 
-  size = if (config.dro1dSystems.isPortable) then "-T 200 -B 150" else "-T 250 -B 200";
+  size = if (config.dro1dSystems.system.isPortable) then "-T 200 -B 150" else "-T 250 -B 200";
   wlogout-wrapper = pkgs.writeShellScriptBin "wlogout-wrapper" ''
     pgrep -x "wlogout" >/dev/null || exec ${pkgs.wlogout}/bin/wlogout --buttons-per-row 5 -c 0 -r 0 -L 60 -R 60 ${size} -p layer-shell -s -n
   '';

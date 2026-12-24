@@ -33,7 +33,7 @@ in
             after_sleep_cmd = "hyprctl dispatch 'hl.dsp.dpms({ action = \"on\" })'";
           };
 
-          listener = if (config.dro1dSystems.isPortable) then [
+          listener = if (config.dro1dSystems.system.isPortable) then [
             {
               timeout = 150;
               on-timeout = "brightnessctl -s set 10";

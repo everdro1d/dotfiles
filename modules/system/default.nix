@@ -18,7 +18,7 @@
     home = {};
     users = {};
 
-    isPortable = lib.mkOption {
+    system.isPortable = lib.mkOption {
       type = lib.types.bool;
       default = false;
       description = "Whether the current system device is portable (enables power mgmt, etc.).";

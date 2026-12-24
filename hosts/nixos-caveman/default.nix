@@ -4,7 +4,6 @@ let
   inherit(config.security.nix-secrets) secrets;
 in {
   dro1dSystems = {
-    isPortable = true;
 
     profiles = {
       defaults.enable = true;
@@ -20,6 +19,8 @@ in {
     desktop.loginManagers.backend = "tuigreet";
 
     system = {
+      isPortable = true;
+
       users.users = {
         ${identity.online.username} = {
           identity = {

@@ -55,7 +55,7 @@ in
     tty = {
       size = mkOption {
         type = types.enum [ "12" "14" "16" "18" "20" "22" "24" "28" "32" ];
-        default = if config.dro1dSystems.isPortable then "24" else "20";
+        default = if config.dro1dSystems.system.isPortable then "24" else "20";
         description = "Font size.";
       };
 
