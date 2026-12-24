@@ -12,6 +12,7 @@ let
 
   darkFileContent = lib.strings.trim (builtins.readFile (self + /.is-dark));
   light-arg = if (config.dro1dSystems.desktop.wallpapers.allowAll) then "" else if (darkFileContent == "light") then "--light" else "--dark";
+  opactiyOrDefault = val: if config.dro1dSystems.desktop.setup.transparency.enable then val else "1.0";
 in
 {
   options.dro1dSystems.desktop.wm.hyprland = {
@@ -133,9 +134,9 @@ in
               rounding = 2;
               rounding_power = 4;
 
-              active_opacity = "0.9";
-              inactive_opacity = "0.65";
-              fullscreen_opacity = "1.0";
+              active_opacity = opactiyOrDefault "0.9";
+              inactive_opacity = opactiyOrDefault "0.65";
+              fullscreen_opacity = "1.0"; # 1.0 either way so skip
 
               blur = {
                 enabled = true;

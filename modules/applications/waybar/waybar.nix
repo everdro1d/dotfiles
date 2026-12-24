@@ -5,6 +5,8 @@ let
 
   cfg = config.dro1dSystems.applications.waybar;
   users = config.dro1dSystems.system.users.users;
+
+  opactiyOrDefault = val: if config.dro1dSystems.desktop.setup.transparency.enable then val else "1.0";
 in
 {
   options.dro1dSystems.applications.waybar = {
@@ -39,15 +41,15 @@ in
               font-family: '${config.dro1dSystems.desktop.fonts.default.name}',monospace;
           }
 
-          @define-color bar-background rgba(${colors.inner.rgb.background},0.8); /* bar background - bak:rgba(43, 46, 55, 0.6) */
-          @define-color module-background rgba(${module-bg},0.8); /* module background - bak:rgba(59,62,71,0.8) */
+          @define-color bar-background rgba(${colors.inner.rgb.background},${opactiyOrDefault "0.8"}); /* bar background - bak:rgba(43, 46, 55, 0.6) */
+          @define-color module-background rgba(${module-bg},${opactiyOrDefault "0.8"}); /* module background - bak:rgba(59,62,71,0.8) */
 
           @define-color active-workspace-background ${colors.hex.color13}; /* active workspace background */
           @define-color inactive-workspace-background ${colors.hex.inactive-tab-background}; /* inactive workspace background */
 
           @define-color foreground ${colors.hex.foreground}; /* foreground - bak:b8b8b8*/
           @define-color active-workspace-foreground ${colors.hex.active-tab-background}; /* foreground - bak:b8b8b8*/
-          @define-color foreground-dull rgba(${colors.inner.rgb.foreground},0.4); /* foreground secondary */
+          @define-color foreground-dull rgba(${colors.inner.rgb.foreground},${opactiyOrDefault "0.4"}); /* foreground secondary */
 
           @define-color urgent-red-workspace-background ${colors.hex.color1}; /* urgent red */
           @define-color bluetooth-blue-active ${colors.hex.color12}; /* bluetooth blue */

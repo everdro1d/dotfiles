@@ -9,6 +9,8 @@ in
   options.dro1dSystems.desktop.setup = {
     enable = mkEnableOption "Enable desktop setup.";
 
+    transparency.enable = mkEnableOption "enable transparency (opacity settings)";
+
     pointerCursor = {
       enable = mkEnableOption "Enable pointer-cursor.";
 
