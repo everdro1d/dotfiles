@@ -11,7 +11,7 @@ in
     useStandardNames = mkOption {
       type = types.bool;
       default = false;
-      description = "i.e: '~/Downloads' instead of '~/download'";
+      description = "i.e: `~/Downloads` instead of `~/download`";
     };
   };
 
