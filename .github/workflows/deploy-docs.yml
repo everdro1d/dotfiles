@@ -3,9 +3,19 @@ name: Deploy docs to GitHub Pages
 on:
   push:
     branches: [nixos]
+    paths:
+      - "modules/**"
+      - "docs.nix"
+      - "outputs.nix"
+      - "flake.nix"
+      - "flake.lock"
+  schedule:
+    # Check every 6 hours for commits that landed during a cooldown
+    - cron: "0 */6 * * *"
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -15,7 +25,68 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  cooldown:
+    runs-on: ubuntu-latest
+    outputs:
+      should_run: ${{ steps.check.outputs.should_run }}
+    steps:
+      - name: Check deployment cooldown
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COOLDOWN_SECONDS: 1800
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "Manual trigger — bypassing cooldown."
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          LAST_RUN=$(gh run list \
+            --repo "${{ github.repository }}" \
+            --workflow "deploy-docs.yml" \
+            --status success \
+            --limit 1 \
+            --json createdAt \
+            --jq '.[0].createdAt // ""')
+
+          if [ -z "$LAST_RUN" ]; then
+            echo "No previous successful run found."
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          LAST_TS=$(date -d "$LAST_RUN" +%s)
+          NOW_TS=$(date +%s)
+
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            LATEST_COMMIT=$(gh api "repos/${{ github.repository }}/commits/nixos" --jq '.commit.committer.date')
+            COMMIT_TS=$(date -d "$LATEST_COMMIT" +%s)
+
+            if [ "$COMMIT_TS" -le "$LAST_TS" ]; then
+              echo "No new commits since last deployment ($LAST_RUN) — skipping scheduled run."
+              echo "should_run=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+
+            echo "Unpublished commits detected since $LAST_RUN — running catch-up deploy."
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          ELAPSED=$((NOW_TS - LAST_TS))
+          echo "Last successful run: $LAST_RUN ($ELAPSED seconds ago)"
+          if [ "$ELAPSED" -lt "$COOLDOWN_SECONDS" ]; then
+            REMAINING=$((COOLDOWN_SECONDS - ELAPSED))
+            echo "Cooldown active ($REMAINING seconds remaining) — skipping build."
+            echo "should_run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
+    needs: cooldown
+    if: ${{ needs.cooldown.outputs.should_run == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
