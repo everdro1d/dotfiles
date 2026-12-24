@@ -1,10 +1,10 @@
 { config, lib, pkgs, ... }:
 let
   inherit (lib) mkIf types mkOption mkEnableOption optionals optionalString;
-  cfg = config.dro1dSystems.shells;
+  cfg = config.dro1dSystems.system.shells;
 in
 {
-  options.dro1dSystems.shells = {
+  options.dro1dSystems.system.shells = {
     enable = mkEnableOption "Enable default shell configurations.";
 
     defaultShell = mkOption {

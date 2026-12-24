@@ -12,7 +12,7 @@ in
     dro1dSystems = {
       home.setup.enable = true; # create and link default dirs
 
-      shells.enable = true;
+      system.shells.enable = true;
 
       applications = {
         qimgv.enable = true;
