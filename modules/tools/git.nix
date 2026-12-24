@@ -142,6 +142,7 @@ in
           "build/"
           "out/"
           "result/"
+          "result"
           "target/"
           "__pycache__"
           "**/.DS_Store"
