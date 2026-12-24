@@ -5,7 +5,7 @@ let
   inherit (lib) mkIf mkEnableOption mapAttrs;
 
   cfg = config.dro1dSystems.applications.notify-history-tui;
-  users = config.dro1dSystems.users.users;
+  users = config.dro1dSystems.system.users.users;
 in
 {
   options.dro1dSystems.applications.notify-history-tui.enable = mkEnableOption "Enable and setup notify-history-tui";

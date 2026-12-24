@@ -4,8 +4,8 @@ let
   inherit (config.nix-styles) colors;
 
   cfg = config.dro1dSystems.tools.git;
-  users = config.dro1dSystems.users.users;
 
+  users = config.dro1dSystems.system.users.users;
   allowedSigners = pkgs.writeText "allowed_signers" (
     concatMapStringsSep "\n" (u:
       concatMapStringsSep "\n" (key: "${u.identity.email} ${key}") u.identity.pubKeys

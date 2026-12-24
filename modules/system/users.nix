@@ -1,10 +1,10 @@
 { config, lib, ... }:
 let
   inherit (lib) types mkOption mkIf mapAttrs optionals;
-  cfg = config.dro1dSystems.users;
+  cfg = config.dro1dSystems.system.users;
 in
 {
-  options.dro1dSystems.users = {
+  options.dro1dSystems.system.users = {
     defaults = {
       extraGroups = mkOption {
         type = with types; listOf singleLineStr;

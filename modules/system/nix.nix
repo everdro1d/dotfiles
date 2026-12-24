@@ -1,7 +1,7 @@
 { config, lib, ... }:
 let
   inherit (lib) findFirst mapAttrsToList getName;
-  users = config.dro1dSystems.users.users;
+  users = config.dro1dSystems.system.users.users;
   adminUser = findFirst
     (u: u.trusted)
     { name = "root"; } # fallback

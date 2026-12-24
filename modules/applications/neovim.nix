@@ -3,7 +3,7 @@ let
   inherit (lib) mkIf mkEnableOption mapAttrs;
 
   cfg = config.dro1dSystems.applications.neovim;
-  users = config.dro1dSystems.users.users;
+  users = config.dro1dSystems.system.users.users;
 in
 {
   options.dro1dSystems.applications.neovim.enable = mkEnableOption "Enable and setup Neovim";

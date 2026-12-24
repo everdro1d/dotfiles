@@ -4,7 +4,7 @@ let
   inherit (config.nix-styles) colors;
 
   cfg = config.dro1dSystems.tools.fzf;
-  users = config.dro1dSystems.users.users;
+  users = config.dro1dSystems.system.users.users;
 
   useBat = if config.dro1dSystems.tools.bat.enable
            then "bat" else "cat";

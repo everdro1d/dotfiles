@@ -7,7 +7,7 @@ let
   LINKDING_URL="https://linkding.${TAILSCALE_NAME}.ts.net";
 
   cfg = config.dro1dSystems.applications.qutebrowser;
-  users = config.dro1dSystems.users.users;
+  users = config.dro1dSystems.system.users.users;
 in
 {
   options.dro1dSystems.applications.qutebrowser.enable = mkEnableOption "Enable and setup qutebrowser";

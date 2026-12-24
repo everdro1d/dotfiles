@@ -3,7 +3,7 @@ let
   inherit (lib) mkIf mapAttrs;
 
   cfg = config.dro1dSystems.applications.xplr;
-  users = config.dro1dSystems.users.users;
+  users = config.dro1dSystems.system.users.users;
 
   # TODO: Hard dependency on kitty - get a defaultTerminal option at some point
   xplr-picker = pkgs.writeShellScriptBin "xplr-picker" ''

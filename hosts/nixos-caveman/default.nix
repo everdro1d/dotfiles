@@ -19,24 +19,26 @@ in {
 
     desktop.loginManagers.backend = "tuigreet";
 
-    users.users = {
-      ${identity.online.username} = {
-        identity = {
-          name = identity.online.fullName;
-          email = identity.online.email;
-          pubKeys = identity.online.pubKeys;
+    system = {
+      users.users = {
+        ${identity.online.username} = {
+          identity = {
+            name = identity.online.fullName;
+            email = identity.online.email;
+            pubKeys = identity.online.pubKeys;
+          };
+          trusted = true;
+          hashedPasswordFile = secrets."users/${identity.online.username}/password".path;
         };
-        trusted = true;
-        hashedPasswordFile = secrets."users/${identity.online.username}/password".path;
-      };
 
-      ${identity.personal.username} = {
-        identity = {
-          name = identity.personal.fullName;
-          email = identity.personal.email;
-          pubKeys = identity.personal.pubKeys;
+        ${identity.personal.username} = {
+          identity = {
+            name = identity.personal.fullName;
+            email = identity.personal.email;
+            pubKeys = identity.personal.pubKeys;
+          };
+          hashedPasswordFile = secrets."users/${identity.personal.username}/password".path;
         };
-        hashedPasswordFile = secrets."users/${identity.personal.username}/password".path;
       };
     };
 

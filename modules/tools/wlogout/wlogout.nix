@@ -3,7 +3,7 @@ let
   inherit (lib) mkIf mapAttrs mkEnableOption;
 
   cfg = config.dro1dSystems.tools.wlogout;
-  users = config.dro1dSystems.users.users;
+  users = config.dro1dSystems.system.users.users;
 
   size = if (config.dro1dSystems.isPortable) then "-T 200 -B 150" else "-T 250 -B 200";
   wlogout-wrapper = pkgs.writeShellScriptBin "wlogout-wrapper" ''

@@ -5,7 +5,7 @@ let
 
   cfg = config.dro1dSystems.libraries.gtk;
   con = config.dro1dSystems;
-  users = config.dro1dSystems.users.users;
+  users = config.dro1dSystems.system.users.users;
 in
 {
   options.dro1dSystems.libraries.gtk = {

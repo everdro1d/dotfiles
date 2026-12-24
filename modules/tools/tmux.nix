@@ -4,7 +4,7 @@ let
   inherit (config.nix-styles) colors;
 
   cfg = config.dro1dSystems.tools.tmux;
-  users = config.dro1dSystems.users.users;
+  users = config.dro1dSystems.system.users.users;
 in
 {
   options.dro1dSystems.tools.tmux.enable = mkEnableOption "Enable tmux and tmuxinator.";

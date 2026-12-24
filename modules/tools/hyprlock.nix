@@ -3,8 +3,8 @@ let
   inherit (lib) mkIf mkEnableOption mapAttrs;
 
   cfg = config.dro1dSystems.tools.hyprlock;
-  users = config.dro1dSystems.users.users;
 in
+  users = config.dro1dSystems.system.users.users;
 {
   options.dro1dSystems.tools.hyprlock = {
     enable = mkEnableOption "Enable and setup hyprlock.";

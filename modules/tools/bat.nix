@@ -2,7 +2,7 @@
 let
   inherit (lib) mkIf mapAttrs mkEnableOption;
   cfg = config.dro1dSystems.tools.bat;
-  users = config.dro1dSystems.users.users;
+  users = config.dro1dSystems.system.users.users;
 in
 {
   options.dro1dSystems.tools.bat.enable = mkEnableOption "Enable bat.";

@@ -3,7 +3,7 @@ let
   inherit (lib) mkIf mkOption mkEnableOption mapAttrs types;
 
   cfg = config.dro1dSystems.desktop.setup;
-  users = config.dro1dSystems.users.users;
+  users = config.dro1dSystems.system.users.users;
 in
 {
   options.dro1dSystems.desktop.setup = {

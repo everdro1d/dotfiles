@@ -3,7 +3,7 @@ let
   inherit (lib) mkIf mkEnableOption mkOption types mapAttrs;
 
   cfg = config.dro1dSystems.services.hyprsunset;
-  users = config.dro1dSystems.users.users;
+  users = config.dro1dSystems.system.users.users;
 in
 {
   options.dro1dSystems.services.hyprsunset = {

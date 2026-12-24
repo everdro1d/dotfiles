@@ -3,7 +3,7 @@ let
   inherit (lib) mkIf mkEnableOption mapAttrs;
 
   cfg = config.dro1dSystems.services.hyprpaper;
-  users = config.dro1dSystems.users.users;
+  users = config.dro1dSystems.system.users.users;
 
   darkFileContent = lib.strings.trim (builtins.readFile (self + /.is-dark));
   light-arg = if (config.dro1dSystems.desktop.wallpapers.allowAll) then "" else if (darkFileContent == "light") then "--light" else "--dark";

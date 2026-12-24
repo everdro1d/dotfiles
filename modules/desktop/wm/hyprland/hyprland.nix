@@ -5,7 +5,7 @@ let
 
   cfg = config.dro1dSystems.desktop.wm.hyprland;
   con = config.dro1dSystems;
-  users = config.dro1dSystems.users.users;
+  users = config.dro1dSystems.system.users.users;
   # use internal var here as the consumer is under home-manager
   # and competes for config (uwsm/env requires config.home)
   hostName = config.networking.hostName;

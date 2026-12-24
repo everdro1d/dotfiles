@@ -2,7 +2,7 @@
 let
   inherit (lib) mkIf types mkOption mkEnableOption mapAttrs;
   cfg = config.dro1dSystems.home.setup;
-  users = config.dro1dSystems.users.users;
+  users = config.dro1dSystems.system.users.users;
 in
 {
   options.dro1dSystems.home.setup = {

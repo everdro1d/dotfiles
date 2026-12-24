@@ -3,7 +3,7 @@ let
   inherit (lib) mkIf mkEnableOption mapAttrs;
 
   cfg = config.dro1dSystems.profiles.defaults;
-  users = config.dro1dSystems.users.users;
+  users = config.dro1dSystems.system.users.users;
 in
 {
   options.dro1dSystems.profiles.defaults.enable = mkEnableOption "Enable the default profile (sets default options without default profiles).";
@@ -62,7 +62,7 @@ in
         };
       };
 
-      users.defaults.extraGroups = [ "render" "input" "audio" "video" ];
+      system.users.defaults.extraGroups = [ "render" "input" "audio" "video" ];
     };
   };
 }

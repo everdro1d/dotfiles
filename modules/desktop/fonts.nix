@@ -3,7 +3,7 @@ let
   inherit (lib) mkOption mapAttrs types;
 
   cfg = config.dro1dSystems.fonts;
-  users = config.dro1dSystems.users.users;
+  users = config.dro1dSystems.system.users.users;
 in
 {
   options.dro1dSystems.fonts = {

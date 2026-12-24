@@ -2,7 +2,7 @@
 let
   inherit (lib) mkIf mkOption types mkEnableOption mapAttrs optionalAttrs;
   cfg = config.dro1dSystems.services.ssh;
-  users = config.dro1dSystems.users.users;
+  users = config.dro1dSystems.system.users.users;
 in
 {
   options.dro1dSystems.services.ssh = mkOption {
@@ -63,7 +63,7 @@ in
         PasswordAuthentication = false;
         KbdInteractiveAuthentication = false;
 
-        PermitRootLogin = if config.dro1dSystems.users.root.allowRemoteLogin then "yes" else "no";
+        PermitRootLogin = if config.dro1dSystems.system.users.root.allowRemoteLogin then "yes" else "no";
         MaxAuthTries = 3;
 
         AllowAgentForwarding = "no";

@@ -4,7 +4,7 @@ let
   inherit (config.nix-styles) colors;
 
   cfg = config.dro1dSystems.nix-styles;
-  users = config.dro1dSystems.users.users;
+  users = config.dro1dSystems.system.users.users;
 
 
   darkFileContent = lib.strings.trim (builtins.readFile (self + /.is-dark));
