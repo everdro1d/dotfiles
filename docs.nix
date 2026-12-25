@@ -36,6 +36,10 @@ let
     ];
   };
 
+  # extra descriptions to add to certain pages
+  pageDescriptions = {
+    "dro1dSystems.desktop.nix-styles" = "Add themes by defining an attribute set under `nix-styles.themes.<name>`.";
+  };
 
   # eval module namespace directly (drops _module, networking, system stubs)
   rootOptions = eval.options.dro1dSystems;
@@ -56,6 +60,7 @@ let
       stripPrefix = lib.optionalString (parentParts != [ ]) (
         (lib.concatStringsSep "." parentParts) + "."
       );
+      pageDesc = pageDescriptions.${fullPrefixStr} or "";
 
       optionsJsonDrv = (pkgs.nixosOptionsDoc {
         options = opts;
@@ -117,7 +122,7 @@ let
     in
     pkgs.writeText "page-${lib.last path}.md" ''
       # ${fullPrefixStr}
-
+      ${lib.optionalString (pageDesc != "") "\n${pageDesc}\n"}
       ${body}
     '';
 
@@ -146,9 +151,10 @@ let
           subNames = builtins.attrNames (
             lib.filterAttrs (n: v: !(lib.hasPrefix "_" n) && builtins.isAttrs v && !(isOption v)) subNode
           );
+          pageDesc = pageDescriptions.${lib.concatStringsSep "." fullPath} or "";
           fallbackIndexDoc = pkgs.writeText "${name}-index.md" ''
-            # `${lib.concatStringsSep "." fullPath}`
-
+            # ${lib.concatStringsSep "." fullPath}
+            ${lib.optionalString (pageDesc != "") "\n${pageDesc}\n"}
             Sub-modules under `${lib.concatStringsSep "." fullPath}`:
 
             ${lib.concatMapStringsSep "\n" (sub:
