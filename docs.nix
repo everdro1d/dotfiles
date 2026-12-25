@@ -80,6 +80,12 @@ let
         builtins.readFile "${optionsJsonDrv}/share/doc/nixos/options.json"
       );
 
+      escapePlaceholders = str:
+        lib.replaceStrings
+          [ "<name>" ]
+          [ "&lt;name&gt;" ]
+          str;
+
       # format to render option sections
       renderOption = fullName: meta:
         let
@@ -88,9 +94,9 @@ let
             if builtins.isAttrs d then "[${d.name}](${d.url})" else "`${toString d}`"
           ) (meta.declarations or [ ]);
         in ''
-          ## ${shortName}
+          ## ${escapePlaceholders shortName}
 
-          ${meta.description or ""}
+          ${escapePlaceholders (meta.description or "")}
 
           *Full option:* `${fullName}`
 
