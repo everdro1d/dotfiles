@@ -11,6 +11,7 @@ in
       package = mkOption {
         type = types.package;
         default = pkgs.nerd-fonts.jetbrains-mono;
+        defaultText = lib.literalExpression "pkgs.nerd-fonts.jetbrains-mono";
         description = "Font package (fonts.packages)";
       };
 
@@ -31,24 +32,28 @@ in
       package = mkOption {
         type = types.package;
         default = cfg.default.package;
+        defaultText = lib.literalExpression "config.dro1dSystems.desktop.fonts.default.package";
         description = "Font package (fonts.packages).";
       };
 
       size = mkOption {
         type = types.int;
         default = cfg.default.size;
+        defaultText = lib.literalExpression "config.dro1dSystems.desktop.fonts.default.size";
         description = "Font size.";
       };
 
       name = mkOption {
         type = types.str;
         default = cfg.default.name;
+        defaultText = lib.literalExpression "config.dro1dSystems.desktop.fonts.default.name";
         description = "Font name in package.";
       };
 
       isNerdFont = mkOption {
         type = types.bool;
         default = lib.hasPrefix "nerd-fonts-" (cfg.terminal.package.pname or "");
+        defaultText = lib.literalExpression "lib.hasPrefix \"nerd-fonts-\" (config.dro1dSystems.desktop.fonts.terminal.package.pname or \"\")";
         description = "Whether the chosen font is a NerdFont.";
       };
     };
@@ -57,6 +62,7 @@ in
       size = mkOption {
         type = types.enum [ "12" "14" "16" "18" "20" "22" "24" "28" "32" ];
         default = if config.dro1dSystems.system.isPortable then "24" else "20";
+        defaultText = lib.literalExpression "if config.dro1dSystems.system.isPortable then \"24\" else \"20\"";
         description = "Font size.";
       };
 
@@ -70,6 +76,7 @@ in
     extraFontPackages = mkOption {
       type = with types; listOf package;
       default = [];
+      example = lib.literalExpression "[ pkgs.corefonts ]";
       description = "A list of extra fonts.packages to install.";
     };
   };

@@ -11,6 +11,7 @@ in
     jdkPackage = mkOption {
       type = types.package;
       default = pkgs.jdk21;
+      defaultText = lib.literalExpression "pkgs.jdk21";
       description = "Java JDK package to install. (`/run/current-system/sw/lib/openjdk`)";
     };
   };

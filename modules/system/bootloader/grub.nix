@@ -15,6 +15,7 @@ in {
     devices = mkOption {
       type = with types; nullOr (listOf singleLineStr);
       default = null;
+      example = [ "/dev/sda" ];
       description = "The device where GRUB should be installed. For BIOS, specify the raw disk.";
     };
 

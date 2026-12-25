@@ -23,6 +23,7 @@ in
     whitelistedInterface = mkOption {
       type = with types; nullOr str;
       default = null;
+      example = "tailscale0";
       description = "Optionally define an interface to whitelist for connecting.";
     };
 

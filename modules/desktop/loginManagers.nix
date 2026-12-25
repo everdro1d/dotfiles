@@ -17,6 +17,7 @@ in
       user = mkOption {
         type = types.str;
         default = "";
+        example = "everdro1d";
         description = "Username to automatically log in on boot.";
       };
     };
@@ -25,6 +26,8 @@ in
       greeting = mkOption {
         type = types.str;
         default = "${config.system.nixos.distroName} ${config.system.nixos.release} (${config.system.nixos.codeName})";
+        defaultText = lib.literalExpression "${config.system.nixos.distroName} ${config.system.nixos.release} (${config.system.nixos.codeName})";
+        example = "NixOS 27.05 (Axolotl)";
         description = "Greeting banner shown at the top of tuigreet.";
       };
 

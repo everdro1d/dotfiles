@@ -13,6 +13,7 @@ in
       type = types.str;
       default = if (config.nix-styles.isDark) then
         "kanagawa" else "kanagawa_light";
+      defaultText = lib.literalExpression "if (config.nix-styles.isDark) then \"kanagawa\" else \"kanagawa_light\"";
       description = "Name of the built-in theme file that kitty should use.";
     };
   };

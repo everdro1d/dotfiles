@@ -16,6 +16,17 @@ in
       type = with types; attrsOf anything;
       default = null;
       description = "Layout for bar config - appends to 'programs.waybar.settings.main'.";
+      example = {
+        modules-right = [
+          "tray"
+          "clock"
+          "network"
+          "bluetooth"
+          "cpu"
+          "temperature"
+          "memory"
+        ];
+      };
     };
   };
 
