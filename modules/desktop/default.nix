@@ -5,6 +5,7 @@ let
 in
 {
   imports = [
+    ./nix-styles
     ./wm
 
     ./fonts.nix

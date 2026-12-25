@@ -3,7 +3,7 @@ let
   inherit (lib) mkOption types mapAttrs;
   inherit (config.nix-styles) colors;
 
-  cfg = config.dro1dSystems.nix-styles;
+  cfg = config.dro1dSystems.desktop.nix-styles;
   users = config.dro1dSystems.system.users.users;
 
 
@@ -27,7 +27,7 @@ let
     lib.genAttrs [ "hex" "rgb" "hsl"] (format: pkgs.writeText format (mkColorFileContent format));
 in
 {
-  options.dro1dSystems.nix-styles = mkOption {
+  options.dro1dSystems.desktop.nix-styles = mkOption {
     type = types.submodule ({ ... }: {
       options = {
 

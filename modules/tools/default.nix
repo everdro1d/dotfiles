@@ -2,7 +2,6 @@
 {
   imports = [
     ./hyprdynamicmonitors
-    ./nix-styles
     ./terminal-emulators
 
     ./bandwhich.nix
