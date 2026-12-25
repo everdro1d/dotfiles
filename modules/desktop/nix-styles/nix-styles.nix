@@ -27,27 +27,19 @@ let
     lib.genAttrs [ "hex" "rgb" "hsl"] (format: pkgs.writeText format (mkColorFileContent format));
 in
 {
-  options.dro1dSystems.desktop.nix-styles = mkOption {
-    type = types.submodule ({ ... }: {
-      options = {
+  options.dro1dSystems.desktop.nix-styles = {
+    lightTheme = mkOption {
+      type = types.str;
+      default = "kanagawa-lotus";
+      # these might actually go off the attribute names
+      description = "The name of the light theme file nix-styles should apply.";
+    };
 
-        lightTheme = mkOption {
-          type = types.str;
-          default = "kanagawa-lotus";
-          # these might actually go off the attribute names
-          description = "The name of the light theme file nix-styles should apply.";
-        };
-
-        darkTheme = mkOption {
-          type = types.str;
-          default = "kanagawa-wave";
-          description = "The name of the dark theme file nix-styles should apply.";
-        };
-
-      };
-    });
-    default = {};
-    description = "Setup nix-styles.";
+    darkTheme = mkOption {
+      type = types.str;
+      default = "kanagawa-wave";
+      description = "The name of the dark theme file nix-styles should apply.";
+    };
   };
 
   imports = [
