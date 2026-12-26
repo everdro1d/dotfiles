@@ -38,8 +38,9 @@
       };
     };
 
+    # tmp: change back gazelle url when merged (subscribed)
     gazelle = {
-      url = "github:Zeus-Deus/gazelle-tui";
+      url = "github:everdro1d/gazelle-tui?ref=feature/home-manager-theme-options";
       inputs = {
         flake-utils.follows = "flake-utils";
         nixpkgs.follows = "nixpkgs";

@@ -63,15 +63,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1775935854,
-        "narHash": "sha256-7ZaeIW6zgkRNHBggA7SxfmY+t4lGIBErSim2JHmUjvQ=",
-        "owner": "Zeus-Deus",
+        "lastModified": 1798268731,
+        "narHash": "sha256-OK7CL2vgBRdBbqGcTQEP1gkEuOYIqzHICEnmfyPevDE=",
+        "owner": "everdro1d",
         "repo": "gazelle-tui",
-        "rev": "5ad4c67bda67c898c1a144838affa4c760e5db7c",
+        "rev": "df4394da8284c05c3a01a4b43742aca6f222fddd",
         "type": "github"
       },
       "original": {
-        "owner": "Zeus-Deus",
+        "owner": "everdro1d",
+        "ref": "feature/home-manager-theme-options",
         "repo": "gazelle-tui",
         "type": "github"
       }
