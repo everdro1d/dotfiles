@@ -1,6 +1,7 @@
 # Setup Guide
-Everything needed to setup this config. Sanitized secrets flake will be pushed
-to another branch in a while.
+Everything needed to setup this config.
+- Sanitized secrets flake will be pushed to another branch in a while.
+- Server Config: [nix-servers](https://everdro1d.github.io/nix-servers/)
 
 ## Ensure Exists
 - `/etc/nixos/nix-secrets` (chown by main/admin user and chmod 700 or 770)
