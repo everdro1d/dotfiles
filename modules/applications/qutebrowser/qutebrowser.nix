@@ -6,6 +6,9 @@ let
   TAILSCALE_NAME="axolotl-beardie";
   LINKDING_URL="https://linkding.${TAILSCALE_NAME}.ts.net";
 
+  # enable qutebrowser pdfjs if pdfcraft is not enabled
+  enablePDF = !config.dro1dSystems.applications.artcraft.pdfcraft.enable;
+
   cfg = config.dro1dSystems.applications.qutebrowser;
   users = config.dro1dSystems.system.users.users;
 in
@@ -17,7 +20,7 @@ in
       qutebrowser
     ];
 
-    xdg.mime.defaultApplications = {
+    xdg.mime.defaultApplications = mkIf enablePDF {
       "application/pdf" = "org.qutebrowser.qutebrowser.desktop";
     };
 
@@ -179,7 +182,7 @@ in
           settings = {
             content = {
               autoplay = false;
-              pdfjs = true;
+              pdfjs = enablePDF;
 
               #permissions
               desktop_capture = "ask";
