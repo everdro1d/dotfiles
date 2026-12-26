@@ -123,7 +123,7 @@ in
 
         ignores = [
           ".classpath"
-          ".env"
+          "*.env"
           ".flattened-pom.xml"
           ".gradle/"
           ".idea/"
