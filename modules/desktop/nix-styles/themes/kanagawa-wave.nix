@@ -6,6 +6,8 @@
       iconPackage = pkgs.kanagawa-icon-theme;
     };
 
+    kittyThemeFile = "kanagawa";
+
     colors = {
       # Sourced from: https://github.com/kovidgoyal/kitty-themes/blob/master/themes/kanagawa.conf
 

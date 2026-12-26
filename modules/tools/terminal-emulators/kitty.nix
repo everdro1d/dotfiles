@@ -11,9 +11,8 @@ in
 
     themeFile = mkOption {
       type = types.str;
-      default = if (config.nix-styles.isDark) then
-        "kanagawa" else "kanagawa_light";
-      defaultText = lib.literalExpression "if (config.nix-styles.isDark) then \"kanagawa\" else \"kanagawa_light\"";
+      default = config.nix-styles.themes.${config.nix-styles.activeTheme}.kittyThemeFile;
+      defaultText = lib.literalExpression "config.nix-styles.themes.\${config.nix-styles.activeTheme}.kittyThemeFile";
       description = "Name of the built-in theme file that kitty should use.";
     };
   };
