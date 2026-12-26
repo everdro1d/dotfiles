@@ -5,12 +5,12 @@ let
 in
 {
   options.dro1dSystems.system.users.services = mkOption {
-    type = with types; attrsOf (submodule ({ ... }: {
+    type = with types; attrsOf (submodule ({ name, ... }: {
       options = {
 
         description = mkOption {
           type = types.str;
-          default = "";
+          default = name;
           description = "A description of the user (purpose, etc.).";
         };
 
