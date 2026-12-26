@@ -38,7 +38,10 @@ let
 
   # extra descriptions to add to certain pages
   pageDescriptions = {
-    "dro1dSystems.desktop.nix-styles" = "Add themes by defining an attribute set under `nix-styles.themes.<name>`.";
+    "dro1dSystems.desktop.nix-styles" = ''
+      Add themes by defining an attribute set under `nix-styles.themes.<name>`.
+      Reference custom attributes (i.e. anything not "colors") like so: `config.nix-styles.themes.''${config.nix-styles.activeTheme}.gtk.iconPackage`.
+    '';
   };
 
   # eval module namespace directly (drops _module, networking, system stubs)
