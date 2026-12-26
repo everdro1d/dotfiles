@@ -7,6 +7,7 @@
     ./waybar
     ./xplr
 
+    ./artcraft.nix
     ./firefox.nix
     ./gazelle.nix
     ./localsend.nix

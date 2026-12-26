@@ -15,6 +15,7 @@ in
       system.shells.enable = mkDefault true;
 
       applications = {
+        artcraft.pdfcraft.enable = mkDefault true;
         qimgv.enable = mkDefault true;
         qutebrowser.enable = mkDefault true;
         localsend.enable = mkDefault true;
