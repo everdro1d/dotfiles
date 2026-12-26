@@ -2,6 +2,8 @@
 let
   inherit (lib) mkIf mkEnableOption mkDefault;
 
+  defTrue = mkDefault true;
+
   cfg = config.dro1dSystems.profiles.hyprland;
 in
 {
@@ -10,17 +12,17 @@ in
   config = mkIf cfg.enable {
     dro1dSystems = {
       desktop.wm.hyprland = {
-        enable = mkDefault true;
+        enable = defTrue;
         uwsm = {
-          enable = mkDefault true;
-          autoStart = mkDefault true;
+          enable = defTrue;
+          autoStart = defTrue;
         };
       };
 
       desktop.setup = {
-        enable = mkDefault true;
+        enable = defTrue;
         pointerCursor = {
-          enable = mkDefault true;
+          enable = defTrue;
           package = mkDefault pkgs.vimix-cursors;
           name = mkDefault "Vimix-cursors";
           size = mkDefault 20;
@@ -28,45 +30,45 @@ in
       };
 
       hardware = {
-        bluetooth.tui.enable = mkDefault true;
+        bluetooth.tui.enable = defTrue;
       };
 
       applications = {
-        anyrun.enable = mkDefault true;
-        waybar.enable = mkDefault true;
+        anyrun.enable = defTrue;
+        waybar.enable = defTrue;
         xplr = {
-          enable = mkDefault true;
-          isDefaultFileChooser = mkDefault true;
+          enable = defTrue;
+          isDefaultFileChooser = defTrue;
         };
-        gazelle.enable = mkDefault true;
-        notify-history-tui.enable = mkDefault true;
+        gazelle.enable = defTrue;
+        notify-history-tui.enable = defTrue;
       };
 
       tools = {
-        hyprlock.enable = mkDefault true;
-        wlogout.enable = mkDefault true;
-        hyprdynamicmonitors.enable = mkDefault true;
+        hyprlock.enable = defTrue;
+        wlogout.enable = defTrue;
+        hyprdynamicmonitors.enable = defTrue;
       };
 
       packages = {
-        wiremix.enable = mkDefault true;
+        wiremix.enable = defTrue;
       };
 
       services = {
-        hypridle.enable = mkDefault true;
+        hypridle.enable = defTrue;
         hyprpaper = {
-          enable = mkDefault true;
-          randomizer.enable = mkDefault true;
+          enable = defTrue;
+          randomizer.enable = defTrue;
         };
-        hyprsunset.enable = mkDefault true;
+        hyprsunset.enable = defTrue;
 
-        mako.enable = mkDefault true;
+        mako.enable = defTrue;
 
-        mounting.tui.enable = mkDefault true; # enabled in defaults profile
+        mounting.tui.enable = defTrue; # enabled in defaults profile
       };
 
       libraries.gtk = {
-        enable = mkDefault true;
+        enable = defTrue;
 
         theme = {
           package = mkDefault pkgs.kanagawa-gtk-theme;

@@ -2,6 +2,8 @@
 let
   inherit (lib) mkIf mkEnableOption mkDefault;
 
+  defTrue = mkDefault true;
+
   cfg = config.dro1dSystems.profiles.games;
 in
 {
@@ -14,7 +16,7 @@ in
 
     dro1dSystems = {
       applications = {
-        steam.enable = mkDefault true;
+        steam.enable = defTrue;
       };
     };
   };

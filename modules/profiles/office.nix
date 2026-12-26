@@ -2,6 +2,8 @@
 let
   inherit (lib) mkIf mkEnableOption mkDefault;
 
+  defTrue = mkDefault true;
+
   cfg = config.dro1dSystems.profiles.office;
 in
 {
@@ -11,9 +13,9 @@ in
     dro1dSystems = {
       applications = {
         artcraft = {
-          wordcraft.enable = mkDefault true;
-          gridcraft.enable = mkDefault true;
-          deckcraft.enable = mkDefault true;
+          wordcraft.enable = defTrue;
+          gridcraft.enable = defTrue;
+          deckcraft.enable = defTrue;
         };
       };
     };

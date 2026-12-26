@@ -2,6 +2,8 @@
 let
   inherit (lib) mkIf mkEnableOption mkDefault;
 
+  defTrue = mkDefault true;
+
   cfg = config.dro1dSystems.profiles.dev;
 in
 {
@@ -10,24 +12,24 @@ in
   config = mkIf cfg.enable {
     dro1dSystems = {
       applications = {
-        neovim.enable = mkDefault true;
-        jetbrains.idea.enable = mkDefault true;
+        neovim.enable = defTrue;
+        jetbrains.idea.enable = defTrue;
       };
 
       tools = {
-        tmux.enable = mkDefault true;
+        tmux.enable = defTrue;
         git = {
-          enable = mkDefault true;
-          tui.lazygit.enable = mkDefault true;
-          cli.github.enable = mkDefault true;
+          enable = defTrue;
+          tui.lazygit.enable = defTrue;
+          cli.github.enable = defTrue;
         };
       };
 
       packages = {
-        jq.enable = mkDefault true;
+        jq.enable = defTrue;
       };
 
-      # libraries.java.enable = mkDefault true;
+      # libraries.java.enable = defTrue;
     };
   };
 }

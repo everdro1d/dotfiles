@@ -2,6 +2,8 @@
 let
   inherit (lib) mkIf mkEnableOption mkDefault;
 
+  defTrue = mkDefault true;
+
   cfg = config.dro1dSystems.profiles.defaults;
   users = config.dro1dSystems.system.users.users;
 in
@@ -10,59 +12,59 @@ in
 
   config = mkIf cfg.enable {
     dro1dSystems = {
-      home.setup.enable = mkDefault true; # create and link default dirs
+      home.setup.enable = defTrue; # create and link default dirs
 
-      system.shells.enable = mkDefault true;
+      system.shells.enable = defTrue;
 
       applications = {
-        artcraft.pdfcraft.enable = mkDefault true;
-        qimgv.enable = mkDefault true;
-        qutebrowser.enable = mkDefault true;
-        localsend.enable = mkDefault true;
+        artcraft.pdfcraft.enable = defTrue;
+        qimgv.enable = defTrue;
+        qutebrowser.enable = defTrue;
+        localsend.enable = defTrue;
         proton-pass = {
-          enable = mkDefault true;
-          cli.enable = mkDefault true;
+          enable = defTrue;
+          cli.enable = defTrue;
         };
-        synology-drive.enable = mkDefault true;
+        synology-drive.enable = defTrue;
       };
 
       tools = {
-        clipse.enable = mkDefault true;
-        fzf.enable = mkDefault true;
-        bat.enable = mkDefault true;
-        zoxide.enable = mkDefault true;
+        clipse.enable = defTrue;
+        fzf.enable = defTrue;
+        bat.enable = defTrue;
+        zoxide.enable = defTrue;
 
-        kitty.enable = mkDefault true;
+        kitty.enable = defTrue;
       };
 
       packages = {
-        vlc.enable = mkDefault true;
+        vlc.enable = defTrue;
       };
 
       desktop = {
-        setup.transparency.enable = mkDefault true;
+        setup.transparency.enable = defTrue;
         fonts.extraFontPackages = with pkgs; [
           corefonts
         ];
       };
 
       services = {
-        tailscale.enable = mkDefault true;
-        ssh.enable = mkDefault true;
+        tailscale.enable = defTrue;
+        ssh.enable = defTrue;
         proton-vpn = {
-          enable = mkDefault true;
-          gui.enable = mkDefault true;
+          enable = defTrue;
+          gui.enable = defTrue;
         };
 
-        mounting.enable = mkDefault true;
+        mounting.enable = defTrue;
       };
 
       hardware = {
-        bluetooth.enable = mkDefault true;
+        bluetooth.enable = defTrue;
         powerManagement = mkIf config.dro1dSystems.system.isPortable {
-          enable = mkDefault true;
-          notify = mkDefault true;
-          chargingLimit = mkDefault true;
+          enable = defTrue;
+          notify = defTrue;
+          chargingLimit = defTrue;
         };
       };
 

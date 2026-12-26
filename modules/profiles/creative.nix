@@ -2,6 +2,8 @@
 let
   inherit (lib) mkIf mkEnableOption mkDefault;
 
+  defTrue = mkDefault true;
+
   cfg = config.dro1dSystems.profiles.creative;
 in
 {
@@ -11,10 +13,10 @@ in
     dro1dSystems = {
       applications = {
         artcraft = {
-          photocraft.enable = mkDefault true;
-          filmcraft.enable = mkDefault true;
-          soundcraft.enable = mkDefault true;
-          figcraft.enable = mkDefault true;
+          photocraft.enable = defTrue;
+          filmcraft.enable = defTrue;
+          soundcraft.enable = defTrue;
+          figcraft.enable = defTrue;
         };
       };
     };
