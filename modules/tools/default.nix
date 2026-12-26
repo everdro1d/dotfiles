@@ -11,14 +11,8 @@
     ./fzf.nix
     ./git.nix
     ./hyprlock.nix
-    ./packages.nix
     ./tmux.nix
     ./wlogout/wlogout.nix
     ./zoxide.nix
   ];
-
-  options.dro1dSystems = {
-    tools        = {};
-    packages     = {};
-  };
 }

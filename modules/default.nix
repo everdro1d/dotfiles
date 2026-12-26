@@ -10,6 +10,7 @@
     ./system
     ./tools
 
+    ./packages.nix
     ./overlays.nix
   ];
 }
