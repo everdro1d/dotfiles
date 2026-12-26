@@ -14,7 +14,21 @@ in
     ];
 
     xdg.mime.defaultApplications = {
-      "image/*" = "qimgv.desktop";
+      "image/png"                = "qimgv.desktop";
+      "image/jpeg"               = "qimgv.desktop";
+      "image/tiff"               = "qimgv.desktop";
+      "image/webp"               = "qimgv.desktop";
+      "image/gif"                = "qimgv.desktop";
+      "image/bmp"                = "qimgv.desktop";
+      "image/x-tga"              = "qimgv.desktop";
+      "image/x-icon"             = "qimgv.desktop";
+      "image/vnd.microsoft.icon" = "qimgv.desktop";
+      "image/x-portable-anymap"  = "qimgv.desktop";
+      "image/x-portable-bitmap"  = "qimgv.desktop";
+      "image/x-portable-graymap" = "qimgv.desktop";
+      "image/x-portable-pixmap"  = "qimgv.desktop";
+      "image/avif"               = "qimgv.desktop";
+
     };
 
     home-manager.users = mapAttrs (username: u: {
