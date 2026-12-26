@@ -71,12 +71,12 @@ in
         enable = defTrue;
 
         theme = {
-          package = mkDefault pkgs.kanagawa-gtk-theme;
+          package = mkDefault config.nix-styles.themes.${config.nix-styles.activeTheme}.gtk.package;
           name = mkDefault "Kanagawa-B";
         };
 
         iconTheme = {
-          package = mkDefault pkgs.kanagawa-icon-theme;
+          package = mkDefault config.nix-styles.themes.${config.nix-styles.activeTheme}.gtk.iconPackage;
           name = mkDefault "oomox-Kanagawa";
         };
 

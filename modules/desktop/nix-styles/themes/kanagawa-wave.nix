@@ -1,6 +1,11 @@
-{ ... }:
+{ pkgs, ... }:
 {
   nix-styles.themes.kanagawa-wave = {
+    gtk = {
+      package = pkgs.kanagawa-gtk-theme;
+      iconPackage = pkgs.kanagawa-icon-theme;
+    };
+
     colors = {
       # Sourced from: https://github.com/kovidgoyal/kitty-themes/blob/master/themes/kanagawa.conf
 
