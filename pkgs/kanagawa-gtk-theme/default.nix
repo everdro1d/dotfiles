@@ -4,6 +4,7 @@
   fetchFromGitHub,
   gnome-themes-extra,
   sassc,
+  themeName ? "Kanagawa",
   themeVariants ? [ ], # e.g. [ "default" "green" ] or [ "all" ]
   colorVariants ? [ ], # e.g. [ "dark" "light" ]
   sizeVariants ? [ ],  # e.g. [ "standard" "compact" ]
@@ -35,8 +36,11 @@ stdenvNoCC.mkDerivation {
     runHook preInstall
 
     mkdir -p $out/share/themes
+
+    # build normally (lotus and wave) with tweaks and options
     bash themes/install.sh \
       --dest $out/share/themes \
+      --name "${themeName}" \
       ${lib.optionalString (themeVariants != [ ]) "--theme ${builtins.toString themeVariants}"} \
       ${lib.optionalString (colorVariants != [ ]) "--color ${builtins.toString colorVariants}"} \
       ${lib.optionalString (sizeVariants != [ ]) "--size ${builtins.toString sizeVariants}"} \
