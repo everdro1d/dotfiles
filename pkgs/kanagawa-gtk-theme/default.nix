@@ -46,6 +46,17 @@ stdenvNoCC.mkDerivation {
       ${lib.optionalString (sizeVariants != [ ]) "--size ${builtins.toString sizeVariants}"} \
       ${lib.optionalString (tweaks != [ ]) "--tweaks ${builtins.toString tweaks}"}
 
+    # build dragon too when nothing specific is defined
+    ${lib.optionalString (tweaks == [ ] && (colorVariants == [ ] || builtins.elem "dark" colorVariants)) ''
+      bash themes/install.sh \
+        --dest $out/share/themes \
+        --name "${themeName}" \
+        --color dark \
+        --tweaks dragon \
+        ${lib.optionalString (themeVariants != [ ]) "--theme ${builtins.toString themeVariants}"} \
+        ${lib.optionalString (sizeVariants != [ ]) "--size ${builtins.toString sizeVariants}"}
+    ''}
+
     runHook postInstall
   '';
 
