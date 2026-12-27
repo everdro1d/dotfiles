@@ -72,12 +72,12 @@ in
 
         theme = {
           package = mkDefault config.nix-styles.themes.${config.nix-styles.activeTheme}.gtk.package;
-          name = mkDefault "Kanagawa-B";
+          name = mkDefault config.nix-styles.themes.${config.nix-styles.activeTheme}.gtk.packageName;
         };
 
         iconTheme = {
           package = mkDefault config.nix-styles.themes.${config.nix-styles.activeTheme}.gtk.iconPackage;
-          name = mkDefault "oomox-Kanagawa";
+          name = mkDefault config.nix-styles.themes.${config.nix-styles.activeTheme}.gtk.iconName;
         };
 
         enableXDGPortal = true;

@@ -3,7 +3,9 @@
   nix-styles.themes.kanagawa-lotus = {
     gtk = {
       package = pkgs.kanagawa-gtk-theme;
+      packageName = "Kanagawa-Light";
       iconPackage = pkgs.kanagawa-icon-theme;
+      iconName = "oomox-Kanagawa";
     };
 
     kittyThemeFile = "kanagawa_light";

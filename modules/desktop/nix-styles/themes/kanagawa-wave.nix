@@ -3,7 +3,9 @@
   nix-styles.themes.kanagawa-wave = {
     gtk = {
       package = pkgs.kanagawa-gtk-theme;
+      packageName = "Kanagawa-Dark";
       iconPackage = pkgs.kanagawa-icon-theme;
+      iconName = "oomox-Kanagawa";
     };
 
     kittyThemeFile = "kanagawa";
