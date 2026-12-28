@@ -5,7 +5,7 @@
       package = pkgs.rose-pine-gtk-theme;
       packageName = "rose-pine-moon";
       iconPackage = pkgs.rose-pine-gtk-theme;
-      iconName = "rose-pine-moon-icons";
+      iconName = "oomox-rose-pine-moon";
     };
 
     kittyThemeFile = "rose-pine-moon";
