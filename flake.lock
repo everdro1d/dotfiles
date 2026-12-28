@@ -63,16 +63,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1798268731,
-        "narHash": "sha256-OK7CL2vgBRdBbqGcTQEP1gkEuOYIqzHICEnmfyPevDE=",
+        "lastModified": 1798491987,
+        "narHash": "sha256-DtWfjTy3JGBbaCvsjZFOqZowWgySAxDtSOgMCP1DPl4=",
         "owner": "everdro1d",
         "repo": "gazelle-tui",
-        "rev": "df4394da8284c05c3a01a4b43742aca6f222fddd",
+        "rev": "5c7c457d1d8bba4140884a52304f2d18287aaa5f",
         "type": "github"
       },
       "original": {
         "owner": "everdro1d",
-        "ref": "feature/home-manager-theme-options",
+        "ref": "pr/36",
         "repo": "gazelle-tui",
         "type": "github"
       }
