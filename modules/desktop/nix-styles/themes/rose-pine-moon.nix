@@ -10,7 +10,7 @@
 
     kittyThemeFile = "rose-pine-moon";
 
-    colors = {
+    colors = rec {
       # Sourced from: https://github.com/kovidgoyal/kitty-themes/blob/master/themes/rose-pine-moon.conf
 
       #: The basic colors
@@ -29,7 +29,7 @@
       inactive-tab-background = "#232136";
 
       # custom
-      waybar-active-workspace-background = "#c4a7e7";
+      waybar-active-workspace-background = url-color;
 
       #: Base 16 colors
 
@@ -66,8 +66,8 @@
       color15 = "#e0def4";
 
       #: Extras (not included, using default)
-      color16 = "#eb6f92";
-      color17 = "#f6c177";
+      color16 = color1;
+      color17 = color3;
     };
   };
 }

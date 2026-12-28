@@ -10,7 +10,7 @@
 
     kittyThemeFile = "Nord";
 
-    colors = {
+    colors = rec {
       # Sourced from: https://github.com/kovidgoyal/kitty-themes/blob/master/themes/Nord.conf
 
       #: The basic colors
@@ -29,7 +29,7 @@
       inactive-tab-background = "#4c566a";
 
       # custom
-      waybar-active-workspace-background = "#88c0d0";
+      waybar-active-workspace-background = active-tab-background;
 
       #: Base 16 colors
 
@@ -66,8 +66,8 @@
       color15 = "#eceff4";
 
       #: Extras (not included, using default)
-      color16 = "#bf616a";
-      color17 = "#ebcb8b";
+      color16 = color1;
+      color17 = color3;
     };
   };
 }

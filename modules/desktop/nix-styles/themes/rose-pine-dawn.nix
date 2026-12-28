@@ -10,7 +10,7 @@
 
     kittyThemeFile = "rose-pine-dawn";
 
-    colors = {
+    colors = rec {
       # Sourced from: https://github.com/kovidgoyal/kitty-themes/blob/master/themes/rose-pine-dawn.conf
 
       #: The basic colors
@@ -29,7 +29,7 @@
       inactive-tab-background = "#faf4ed";
 
       # custom
-      waybar-active-workspace-background = "#907aa9";
+      waybar-active-workspace-background = url-color;
 
       #: Base 16 colors
 
@@ -66,8 +66,8 @@
       color15 = "#575279";
 
       #: Extras (not included, using default)
-      color16 = "#b4637a";
-      color17 = "#ea9d34";
+      color16 = color1;
+      color17 = color3;
     };
   };
 }

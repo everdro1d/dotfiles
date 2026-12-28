@@ -10,7 +10,7 @@
 
     kittyThemeFile = "kanagawa_light";
 
-    colors = {
+    colors = rec {
       # Sourced from: https://github.com/kovidgoyal/kitty-themes/blob/master/themes/kanagawa_light.conf
 
       #: The basic colors
@@ -29,7 +29,7 @@
       inactive-tab-background = "#d5cea3";
 
       # custom
-      waybar-active-workspace-background = "#624c83";
+      waybar-active-workspace-background = color13;
 
       #: Base 16 colors
 
