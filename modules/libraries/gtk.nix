@@ -60,7 +60,8 @@ in
       gtk = {
         enable = true;
 
-        colorScheme = if (nix-styles.isDark) then "dark" else "light";
+        # treated as manual override - caused problems on some themes
+        # colorScheme = if (nix-styles.isDark) then "dark" else "light";
 
         cursorTheme = {
           package = con.setup.pointerCursor.package;
