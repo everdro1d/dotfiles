@@ -28,6 +28,9 @@
       inactive-tab-foreground = "#727169"; # fujiGray
       inactive-tab-background = "#1f1f28"; # sumiInk1
 
+      # custom
+      waybar-active-workspace-background = "#938aa9";
+
       #: Base 16 colors
 
       #: black

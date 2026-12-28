@@ -28,6 +28,9 @@
       inactive-tab-foreground = "#6e6a86";
       inactive-tab-background = "#232136";
 
+      # custom
+      waybar-active-workspace-background = "#c4a7e7";
+
       #: Base 16 colors
 
       #: black

@@ -55,11 +55,11 @@ in
           @define-color bar-background rgba(${colors.inner.rgb.background},${opactiyOrDefault "0.8"}); /* bar background - bak:rgba(43, 46, 55, 0.6) */
           @define-color module-background rgba(${module-bg},${opactiyOrDefault "0.8"}); /* module background - bak:rgba(59,62,71,0.8) */
 
-          @define-color active-workspace-background ${colors.hex.color13}; /* active workspace background */
+          @define-color active-workspace-background ${colors.hex.waybar-active-workspace-background}; /* active workspace background */
           @define-color inactive-workspace-background ${colors.hex.inactive-tab-background}; /* inactive workspace background */
 
           @define-color foreground ${colors.hex.foreground}; /* foreground - bak:b8b8b8*/
-          @define-color active-workspace-foreground ${colors.hex.active-tab-background}; /* foreground - bak:b8b8b8*/
+          @define-color active-workspace-foreground ${colors.hex.color0}; /* foreground - bak:b8b8b8*/
           @define-color foreground-dull rgba(${colors.inner.rgb.foreground},${opactiyOrDefault "0.4"}); /* foreground secondary */
 
           @define-color urgent-red-workspace-background ${colors.hex.color1}; /* urgent red */
