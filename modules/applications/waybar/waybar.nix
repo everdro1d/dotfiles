@@ -59,7 +59,7 @@ in
           @define-color inactive-workspace-background ${colors.hex.inactive-tab-background}; /* inactive workspace background */
 
           @define-color foreground ${colors.hex.foreground}; /* foreground - bak:b8b8b8*/
-          @define-color active-workspace-foreground ${colors.hex.color0}; /* foreground - bak:b8b8b8*/
+          @define-color active-workspace-foreground ${colors.hex.waybar-active-workspace-foreground}; /* foreground - bak:b8b8b8*/
           @define-color foreground-dull rgba(${colors.inner.rgb.foreground},${opactiyOrDefault "0.4"}); /* foreground secondary */
 
           @define-color urgent-red-workspace-background ${colors.hex.color1}; /* urgent red */

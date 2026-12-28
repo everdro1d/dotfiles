@@ -29,6 +29,7 @@
       inactive-tab-background = "#191724";
 
       # custom
+      waybar-active-workspace-foreground = color0;
       waybar-active-workspace-background = url-color;
 
       #: Base 16 colors
