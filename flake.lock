@@ -163,11 +163,11 @@
     },
     "neovim-dotfiles": {
       "locked": {
-        "lastModified": 1798455397,
-        "narHash": "sha256-UlmNFeX4oC828MM+sDxGLcq3MQ0HIdeixX9j+izYSEg=",
+        "lastModified": 1798508091,
+        "narHash": "sha256-dYMSZ2j/T7Xh3+S1yobe7XD7y4fUlovqorvfu338Oes=",
         "owner": "everdro1d",
         "repo": "neovim-dotfiles",
-        "rev": "c56fc24cb9051c8a41778393de08b3bddf31d2c9",
+        "rev": "017e03de3c6f1c42f6b867f1862cff31ad8df17c",
         "type": "github"
       },
       "original": {
@@ -184,11 +184,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798321293,
-        "narHash": "sha256-kS4kAgDNOcla+uLKBVcf2tXk0vedytrr4EzmDHUSxtk=",
+        "lastModified": 1798502695,
+        "narHash": "sha256-47Oow5/3ZeI5eWb3FC31a7u91pdiUzeOpb2rGfh53PI=",
         "ref": "refs/heads/master",
-        "rev": "475a40e53852180361646e098fd45470fbc8284f",
-        "revCount": 26,
+        "rev": "c45db23e62e07dbea1b42f3ecccf6890e403aac1",
+        "revCount": 29,
         "type": "git",
         "url": "file:///etc/nixos/nix-secrets"
       },
@@ -251,11 +251,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1796739320,
-        "narHash": "sha256-rBwpUr767wnbGsb/7X+EfDzkbY//HPduw1gSK2M5jGI=",
-        "owner": "nixos",
+        "lastModified": 1796943038,
+        "narHash": "sha256-o7ZJKEYaHXy6UcCSH3PvgWtP30u+BiMClo6Gm+jW8vM=",
+        "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "9215894a320ddc5c43b6bae70a5aee66b7fe061a",
+        "rev": "37df0fecb32d6271cee2dca18d3a0431f681404c",
         "type": "github"
       },
       "original": {
