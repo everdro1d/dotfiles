@@ -24,6 +24,9 @@ in
     services.tailscale = {
       enable = true;
       useRoutingFeatures = "client";
+      extraSetFlags = [
+        "--accept-routes"
+      ];
     };
 
     networking = {
