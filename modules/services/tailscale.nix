@@ -1,7 +1,9 @@
-{ config, lib, pkgs, ... }:
+{ inputs, config, lib, pkgs, ... }:
 let
   inherit (lib) mkIf mkEnableOption;
   cfg = config.dro1dSystems.services.tailscale;
+
+  inherit (inputs.nix-secrets.private) certs;
 in
 {
   options.dro1dSystems.services.tailscale.enable = mkEnableOption "Tailscale enable & setup";
@@ -76,5 +78,8 @@ in
     };
 
     boot.initrd.systemd.network.wait-online.enable = false;
+
+    # trust the internal root certificates
+    security.pki.certificateFiles = [ certs.root.path ];
   };
 }
