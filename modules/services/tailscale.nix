@@ -1,7 +1,8 @@
 { inputs, config, lib, pkgs, ... }:
 let
-  inherit (lib) mkIf mkEnableOption;
+  inherit (lib) mkIf mkEnableOption mapAttrs;
   cfg = config.dro1dSystems.services.tailscale;
+  users = config.dro1dSystems.system.users.users;
 
   inherit (inputs.nix-secrets.private) certs;
 in
@@ -81,5 +82,24 @@ in
 
     # trust the internal root certificates
     security.pki.certificateFiles = [ certs.root.path ];
+
+    home-manager.users = mapAttrs (username: u: { lib, pkgs, ... }: {
+      home.activation.importNssCerts = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        NSSDB="$HOME/.pki/nssdb"
+        CERTUTIL="${pkgs.nssTools}/bin/certutil"
+
+        mkdir -p "$NSSDB"
+        if [ ! -f "$NSSDB/cert9.db" ]; then
+          run "$CERTUTIL" -d "sql:$NSSDB" -N --empty-password
+        fi
+
+        ${lib.concatMapStringsSep "\n" (cert: ''
+          CERT_NAME="nixos-$(basename "${cert}")"
+          # Delete existing entry first so updates are idempotent
+          "$CERTUTIL" -d "sql:$NSSDB" -D -n "$CERT_NAME" 2>/dev/null || true
+          run "$CERTUTIL" -d "sql:$NSSDB" -A -t "C,," -n "$CERT_NAME" -i "${cert}"
+        '') [ certs.root.path ] }
+      '';
+    }) users;
   };
 }
