@@ -123,7 +123,7 @@ in
               ls = "log --pretty=format:\"%C(yellow)%h%Cred%d\\\\ %Creset%s%Cblue\\\\ [%cn]\" --decorate";
               ll = "log --pretty=format:\"%C(yellow)%h%Cred%d\\\\ %Creset%s%Cblue\\\\ [%cn]\" --decorate --numstat";
               lg = "log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit";
-              cm = "commit -m";
+              cm = "!sh -c 'if [ \"$(git diff --cached --name-only)\" = \"flake.lock\" ]; then git commit --no-edit; else git commit \"$@\"; fi' -";
               ca = "commit -am";
               dc = "diff --cached";
               amend = "commit --amend -m";
@@ -167,6 +167,22 @@ in
               overrideGpg = true; # allow rename via interactive rebase
               branchLogCmd = "git log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit {{branchName}} --";
             };
+
+            customCommands = [
+              {
+                key = "c"; # override builtin popup in favour of using editor
+                context = "files";
+                description = "Auto-commit flake.lock or commit in $EDITOR";
+                command = ''
+                  if [ "$(git diff --cached --name-only)" = "flake.lock" ]; then
+                    git commit --no-edit
+                  else
+                    git commit
+                  fi
+                '';
+                output = "terminal";
+              }
+            ];
 
             gui = {
               paging.pager = "diff-so-fancy";
