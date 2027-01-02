@@ -1,6 +1,13 @@
 { config, lib, ... }:
 let
-  inherit (lib) mkIf mkOption types mkEnableOption mapAttrs optionalAttrs;
+  inherit (lib)
+    mkIf
+    mkOption
+    types
+    mkEnableOption
+    mapAttrs
+    optionalAttrs
+    ;
   cfg = config.dro1dSystems.services.ssh;
   users = config.dro1dSystems.system.users.users;
 in
@@ -41,7 +48,8 @@ in
         message = "SSH Module Error: Host '${config.networking.hostName}': 'allowGlobal' and 'whitelistedInterface' are mutually exclusive.";
       }
       {
-        assertion = cfg.allowGlobal || config.services.tailscale.enable || (cfg.whitelistedInterface != null);
+        assertion =
+          cfg.allowGlobal || config.services.tailscale.enable || (cfg.whitelistedInterface != null);
         message = "SSH Module Error: Host '${config.networking.hostName}' must have one of: 'allowGlobal' set as true, 'whitelistedInterface' set, or have Tailscale enabled; to configure firewall access.";
       }
     ];
@@ -67,25 +75,29 @@ in
 
     programs.ssh.startAgent = !cfg.startWhenNeeded;
 
-    networking.firewall.interfaces = optionalAttrs (config.services.tailscale.enable) {
-      "${config.services.tailscale.interfaceName}".allowedTCPPorts = [ 22 ];
-    } // optionalAttrs (cfg.whitelistedInterface != null) {
-      "${cfg.whitelistedInterface}".allowedTCPPorts = [ 22 ];
-    };
+    networking.firewall.interfaces =
+      optionalAttrs config.services.tailscale.enable {
+        "${config.services.tailscale.interfaceName}".allowedTCPPorts = [ 22 ];
+      }
+      // optionalAttrs (cfg.whitelistedInterface != null) {
+        "${cfg.whitelistedInterface}".allowedTCPPorts = [ 22 ];
+      };
 
-    home-manager.users = mapAttrs (username: u: { lib, pkgs, ... }: {
+    home-manager.users = mapAttrs (username: _u: { lib, pkgs, ... }: {
       home.activation = {
-        createSshSocketDir = lib.hm.dag.entryAfter ["writeBoundary"] ''
+        createSshSocketDir = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
           run mkdir -p "$HOME/.ssh/sockets"
         '';
 
-        generateSshKey = mkIf cfg.autoGenerateKey (lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-          if [ ! -f "$HOME/.ssh/id_ed25519" ]; then
-            mkdir -p "$HOME/.ssh"
-            chmod 700 "$HOME/.ssh"
-            ${pkgs.openssh}/bin/ssh-keygen -t ed25519 -N "" -C "${username}@${config.networking.hostName}" -f "$HOME/.ssh/id_ed25519"
-          fi
-        '');
+        generateSshKey = mkIf cfg.autoGenerateKey (
+          lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+            if [ ! -f "$HOME/.ssh/id_ed25519" ]; then
+              mkdir -p "$HOME/.ssh"
+              chmod 700 "$HOME/.ssh"
+              ${pkgs.openssh}/bin/ssh-keygen -t ed25519 -N "" -C "${username}@${config.networking.hostName}" -f "$HOME/.ssh/id_ed25519"
+            fi
+          ''
+        );
       };
 
       programs.ssh = {

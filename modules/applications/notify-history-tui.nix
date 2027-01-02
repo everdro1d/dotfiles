@@ -1,4 +1,10 @@
-{ inputs, config, lib, pkgs, ... }:
+{
+  inputs,
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   pkg = inputs.notify-history-tui.packages.${pkgs.stdenv.hostPlatform.system};
   inherit (config.nix-styles) colors;
@@ -8,7 +14,8 @@ let
   users = config.dro1dSystems.system.users.users;
 in
 {
-  options.dro1dSystems.applications.notify-history-tui.enable = mkEnableOption "Enable and setup notify-history-tui";
+  options.dro1dSystems.applications.notify-history-tui.enable =
+    mkEnableOption "Enable and setup notify-history-tui";
 
   config = mkIf cfg.enable {
 
@@ -17,7 +24,7 @@ in
         inputs.notify-history-tui.homeManagerModules.default
       ];
 
-      users = mapAttrs (username: u: {
+      users = mapAttrs (_username: _u: {
         programs.notify-history = {
           enable = true;
           tui.package = pkg.notify-history;

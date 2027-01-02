@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   inherit (lib) mkIf mapAttrs mkEnableOption;
   cfg = config.dro1dSystems.tools.bat;
@@ -14,7 +19,7 @@ in
       ];
     };
 
-    home-manager.users = mapAttrs (username: u: {
+    home-manager.users = mapAttrs (_username: _u: {
       programs.bat = {
         enable = true;
         config = {

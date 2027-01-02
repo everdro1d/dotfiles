@@ -1,15 +1,15 @@
 { config, lib, ... }:
 let
-  inherit (lib) findFirst mapAttrsToList getName;
+  inherit (lib) findFirst mapAttrsToList;
   users = config.dro1dSystems.system.users.users;
-  adminUser = findFirst
-    (u: u.trusted)
-    { name = "root"; } # fallback
-    (mapAttrsToList (name: value: value // { name = name; }) users);
+  adminUser =
+    findFirst (u: u.trusted) { name = "root"; } # fallback
+      (mapAttrsToList (name: value: value // { name = name; }) users);
 
   homeDir = if adminUser.name == "root" then "/root" else "/home/${adminUser.name}";
   flakePath = "${homeDir}/dotfiles";
-in {
+in
+{
 
   environment = {
     variables = { };
@@ -18,13 +18,16 @@ in {
     };
     shellAliases = {
       rebuild-switch = "sudo nixos-rebuild switch --flake $FLAKE/#${config.networking.hostName}";
-      rebuild-boot = "sudo nixos-rebuild boot --flake $FLAKE/#${config.networking.hostName}";
+      rebuild-boot   = "sudo nixos-rebuild boot --flake $FLAKE/#${config.networking.hostName}";
     };
   };
 
   nix = {
     settings = {
-      experimental-features = [ "nix-command" "flakes" ];
+      experimental-features = [
+        "nix-command"
+        "flakes"
+      ];
       auto-optimise-store = true;
 
       keep-outputs = true;
@@ -56,7 +59,7 @@ in {
   nixpkgs = {
     config = {
       allowUnfree = true;
-      permittedInsecurePackages = [];
+      permittedInsecurePackages = [ ];
 
       # redundant when allowUnfree is true.
       #allowUnfreePredicate = pkg: builtins.elem (getName pkg) [];

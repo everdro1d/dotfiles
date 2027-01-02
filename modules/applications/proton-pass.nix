@@ -1,6 +1,16 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
-  inherit (lib) mkIf mkEnableOption mkOption types;
+  inherit (lib)
+    mkIf
+    mkEnableOption
+    mkOption
+    types
+    ;
 
   cfg = config.dro1dSystems.applications.proton-pass;
 in
@@ -23,8 +33,7 @@ in
     environment.systemPackages = [
       pkgs.proton-pass
     ]
-    ++ lib.optional cfg.cli.enable pkgs.proton-pass-cli
-    ;
+    ++ lib.optional cfg.cli.enable pkgs.proton-pass-cli;
 
     environment.sessionVariables.PROTON_PASS_LINUX_KEYRING = mkIf cfg.useGnomeKeyring "dbus";
     dro1dSystems.services.gnome-keyring.enable = mkIf cfg.useGnomeKeyring true;

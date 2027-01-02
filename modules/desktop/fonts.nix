@@ -1,9 +1,14 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
-  inherit (lib) mkOption mapAttrs types;
+  inherit (lib) mkOption types; # mapAttrs
 
   cfg = config.dro1dSystems.desktop.fonts;
-  users = config.dro1dSystems.system.users.users;
+  # users = config.dro1dSystems.system.users.users;
 in
 {
   options.dro1dSystems.desktop.fonts = {
@@ -60,7 +65,17 @@ in
 
     tty = {
       size = mkOption {
-        type = types.enum [ "12" "14" "16" "18" "20" "22" "24" "28" "32" ];
+        type = types.enum [
+          "12"
+          "14"
+          "16"
+          "18"
+          "20"
+          "22"
+          "24"
+          "28"
+          "32"
+        ];
         default = if config.dro1dSystems.system.isPortable then "24" else "20";
         defaultText = lib.literalExpression "if config.dro1dSystems.system.isPortable then \"24\" else \"20\"";
         description = "Font size.";
@@ -75,7 +90,7 @@ in
 
     extraFontPackages = mkOption {
       type = with types; listOf package;
-      default = [];
+      default = [ ];
       example = lib.literalExpression "[ pkgs.corefonts ]";
       description = "A list of extra fonts.packages to install.";
     };
@@ -87,21 +102,22 @@ in
 
       enableDefaultPackages = true;
 
-      packages = lib.unique ([
-        cfg.default.package
-        cfg.terminal.package
-      ]
-      ++ cfg.extraFontPackages
+      packages = lib.unique (
+        [
+          cfg.default.package
+          cfg.terminal.package
+        ]
+        ++ cfg.extraFontPackages
       );
     };
 
     console = {
       earlySetup = true;
       packages = [ pkgs.terminus_font ];
-      font = "ter-1${ cfg.tty.size }${ if cfg.tty.bold then "b" else "n" }";
+      font = "ter-1${cfg.tty.size}${if cfg.tty.bold then "b" else "n"}";
     };
 
-    home-manager.users = mapAttrs (username: u: {
-    }) users;
+    # home-manager.users = mapAttrs (_username: _u: {
+    # }) users;
   };
 }

@@ -1,6 +1,17 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
-  inherit (lib) mkIf types mkOption mapAttrs mkEnableOption;
+  inherit (lib)
+    mkIf
+    types
+    mkOption
+    mapAttrs
+    mkEnableOption
+    ;
 
   cfg = config.dro1dSystems.tools.kitty;
   users = config.dro1dSystems.system.users.users;
@@ -23,7 +34,7 @@ in
       kitty-themes
     ];
 
-    home-manager.users = mapAttrs (username: u: {
+    home-manager.users = mapAttrs (_username: _u: {
       programs.kitty = {
         enable = true;
         font = {

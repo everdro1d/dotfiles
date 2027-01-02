@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   inherit (lib) mkIf mkEnableOption mkDefault;
 
@@ -7,7 +12,8 @@ let
   cfg = config.dro1dSystems.profiles.hyprland;
 in
 {
-  options.dro1dSystems.profiles.hyprland.enable = mkEnableOption "Enable the default hyprland profile (auto-start with UWSM).";
+  options.dro1dSystems.profiles.hyprland.enable =
+    mkEnableOption "Enable the default hyprland profile (auto-start with UWSM).";
 
   config = mkIf cfg.enable {
     dro1dSystems = {

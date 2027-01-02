@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   inherit (lib) mkIf mkEnableOption mapAttrs;
 
@@ -24,7 +29,7 @@ in
       gcr-ssh-agent.enable = false;
     };
 
-    home-manager.users = mapAttrs (username: u: {
+    home-manager.users = mapAttrs (_username: _u: {
     }) users;
   };
 }

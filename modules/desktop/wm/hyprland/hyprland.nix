@@ -1,6 +1,18 @@
-{ self, config, lib, pkgs, ... }:
+{
+  self,
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
-  inherit (lib) mkIf mkEnableOption mapAttrs optional optionalString;
+  inherit (lib)
+    mkIf
+    mkEnableOption
+    mapAttrs
+    optional
+    optionalString
+    ;
   inherit (config.nix-styles) colors;
 
   cfg = config.dro1dSystems.desktop.wm.hyprland;
@@ -11,8 +23,15 @@ let
   hostName = config.networking.hostName;
 
   darkFileContent = lib.strings.trim (builtins.readFile (self + /.is-dark));
-  light-arg = if (config.dro1dSystems.desktop.wallpapers.allowAll) then "" else if (darkFileContent == "light") then "--light" else "--dark";
-  opactiyOrDefault = val: if config.dro1dSystems.desktop.setup.transparency.enable then val else "1.0";
+  light-arg =
+    if config.dro1dSystems.desktop.wallpapers.allowAll then
+      ""
+    else if (darkFileContent == "light") then
+      "--light"
+    else
+      "--dark";
+  opactiyOrDefault =
+    val: if config.dro1dSystems.desktop.setup.transparency.enable then val else "1.0";
 in
 {
   options.dro1dSystems.desktop.wm.hyprland = {
@@ -51,8 +70,7 @@ in
         pkgs.hyprpicker
         pkgs.hyprpolkitagent
       ]
-      ++ optional cfg.uwsm.enable pkgs.uwsm
-      ;
+      ++ optional cfg.uwsm.enable pkgs.uwsm;
 
       shellInit = mkIf (cfg.uwsm.enable && con.desktop.loginManagers.backend == "none") ''
         # add tmux check to stop attempting opening compositor on tmux launch
@@ -68,25 +86,27 @@ in
 
       uwsm = mkIf cfg.uwsm.enable {
         enable = true;
-        waylandCompositors = let
-          startScript = pkgs.writeShellScript "start-hyprland-uwsm" ''
-            ${optionalString con.tools.hyprdynamicmonitors.enable "${pkgs.hyprdynamicmonitors}/bin/hyprdynamicmonitors prepare"}
-            exec /run/current-system/sw/bin/start-hyprland
-          '';
+        waylandCompositors =
+          let
+            startScript = pkgs.writeShellScript "start-hyprland-uwsm" ''
+              ${optionalString con.tools.hyprdynamicmonitors.enable "${pkgs.hyprdynamicmonitors}/bin/hyprdynamicmonitors prepare"}
+              exec /run/current-system/sw/bin/start-hyprland
+            '';
 
-        in {
-          hyprland = {
-            prettyName = "Hyprland";
-            comment = "Hyprland compositor managed by UWSM";
-            binPath = startScript;
+          in
+          {
+            hyprland = {
+              prettyName = "Hyprland";
+              comment = "Hyprland compositor managed by UWSM";
+              binPath = startScript;
+            };
           };
-        };
       };
 
       dconf.enable = mkIf cfg.uwsm.enable true;
     };
 
-    home-manager.users = mapAttrs (username: u: { config, ... }: {
+    home-manager.users = mapAttrs (_username: _u: { config, ... }: {
       wayland.windowManager.hyprland = {
         enable = true;
         configType = "lua";
@@ -101,7 +121,7 @@ in
 
             input = {
               numlock_by_default = true;
-              accel_profile = if (con.system.isPortable) then "adaptive" else "flat";
+              accel_profile = if con.system.isPortable then "adaptive" else "flat";
             };
 
             cursor = {
@@ -113,8 +133,8 @@ in
             };
 
             general = {
-              gaps_in = 0;  #2
-              gaps_out = 0; #5
+              gaps_in  = 0; # 2
+              gaps_out = 0; # 5
 
               border_size = 1;
 
@@ -167,7 +187,7 @@ in
 
             # Fixes pixelation issues related to fractional scaling for xwayland apps
             xwayland = {
-               force_zero_scaling = true;
+              force_zero_scaling = true;
             };
 
             ecosystem = {
@@ -196,24 +216,12 @@ in
               ${builtins.readFile ./lua/hypr-binds.lua}
 
               -- Apps ---------------------------
-              ${optionalString con.applications.anyrun.enable
-                ''hl.bind(mod .. " + R", hl.dsp.exec_cmd("anyrun"))''
-              }
-              ${optionalString con.applications.waybar.enable
-                ''hl.bind(mod .. " + W", hl.dsp.exec_cmd("pgrep 'waybar' && pkill 'waybar' || waybar"))''
-              }
-              ${optionalString con.tools.wlogout.enable
-                ''hl.bind(mod .. " + P", hl.dsp.exec_cmd("wlogout-wrapper"))''
-              }
-              ${optionalString con.applications.qutebrowser.enable
-                ''hl.bind(mod .. " + B", hl.dsp.exec_cmd("qutebrowser"))''
-              }
-              ${optionalString con.tools.clipse.enable
-                ''hl.bind(mod .. " + SHIFT + V", hl.dsp.exec_cmd("kitty --class clipse -e 'clipse'"))''
-              }
-              ${optionalString con.applications.notify-history-tui.enable
-                ''hl.bind(mod .. " + SHIFT + N", hl.dsp.exec_cmd("pgrep '^(notify-history)$' && pkill '^(notify-history)$' || kitty --class 'notify-history' -e notify-history"))''
-              }
+              ${optionalString con.applications.anyrun.enable ''hl.bind(mod .. " + R", hl.dsp.exec_cmd("anyrun"))''}
+              ${optionalString con.applications.waybar.enable ''hl.bind(mod .. " + W", hl.dsp.exec_cmd("pgrep 'waybar' && pkill 'waybar' || waybar"))''}
+              ${optionalString con.tools.wlogout.enable ''hl.bind(mod .. " + P", hl.dsp.exec_cmd("wlogout-wrapper"))''}
+              ${optionalString con.applications.qutebrowser.enable ''hl.bind(mod .. " + B", hl.dsp.exec_cmd("qutebrowser"))''}
+              ${optionalString con.tools.clipse.enable ''hl.bind(mod .. " + SHIFT + V", hl.dsp.exec_cmd("kitty --class clipse -e 'clipse'"))''}
+              ${optionalString con.applications.notify-history-tui.enable ''hl.bind(mod .. " + SHIFT + N", hl.dsp.exec_cmd("pgrep '^(notify-history)$' && pkill '^(notify-history)$' || kitty --class 'notify-history' -e notify-history"))''}
               -- --------------------------------
 
               -- Wallpaper Mgmt -----------------
@@ -229,80 +237,70 @@ in
           # rules remain unaffected whether the match conditions exist or not
           # so just add whatever and dont care about conditionals like above
           "rules" = {
-            content = (builtins.readFile ./lua/hypr-rules.lua);
+            content = builtins.readFile ./lua/hypr-rules.lua;
             autoLoad = true;
           };
 
           "animations" = {
-            content = (builtins.readFile ./lua/hypr-animations.lua);
+            content = builtins.readFile ./lua/hypr-animations.lua;
             autoLoad = true;
           };
 
-          "startup" = let
-            lockOnStart = con.tools.hyprlock.enable && con.desktop.loginManagers.backend == "none";
-            paperEnabled = con.services.hyprpaper.enable;
-            randomizerEnabled = con.services.hyprpaper.randomizer.enable;
-          in {
-            content = ''
-              hl.on("hyprland.start", function()
+          "startup" =
+            let
+              lockOnStart = con.tools.hyprlock.enable && con.desktop.loginManagers.backend == "none";
+              paperEnabled = con.services.hyprpaper.enable;
+              randomizerEnabled = con.services.hyprpaper.randomizer.enable;
+            in
+            {
+              content = ''
+                hl.on("hyprland.start", function()
 
-                  ${optionalString con.tools.clipse.enable
-                    ''hl.exec_cmd("clipse -listen")''
-                  }
+                    ${optionalString con.tools.clipse.enable ''hl.exec_cmd("clipse -listen")''}
 
-                  ${optionalString con.applications.anyrun.enable
-                    ''hl.exec_cmd("anyrun daemon")''
-                  }
+                    ${optionalString con.applications.anyrun.enable ''hl.exec_cmd("anyrun daemon")''}
 
-                  ${optionalString con.tools.hyprdynamicmonitors.enable
-                    ''hl.exec_cmd("hyprdynamicmonitors run")''
-                  }
+                    ${optionalString con.tools.hyprdynamicmonitors.enable ''hl.exec_cmd("hyprdynamicmonitors run")''}
 
-                  ${
-                    if !lockOnStart then
-                      optionalString paperEnabled ''hl.exec_cmd("${pkgs.hyprpaper}/bin/hyprpaper")''
-                    else if paperEnabled then
-                      let
-                        randomizerCmd = optionalString randomizerEnabled "hyprpaper-randomizer ${light-arg} --multi --use-vertical --fit-mode cover; ";
-                      in
-                      ''hl.exec_cmd("until systemctl --user is-active --quiet hyprpaper; do sleep 0.15; done && ${randomizerCmd}sleep 0.1; ${pkgs.hyprlock}/bin/hyprlock")''
-                    else
-                      ''hl.exec_cmd("${pkgs.hyprlock}/bin/hyprlock")''
-                  }
+                    ${
+                      if !lockOnStart then
+                        optionalString paperEnabled ''hl.exec_cmd("${pkgs.hyprpaper}/bin/hyprpaper")''
+                      else if paperEnabled then
+                        let
+                          randomizerCmd = optionalString randomizerEnabled "hyprpaper-randomizer ${light-arg} --multi --use-vertical --fit-mode cover; ";
+                        in
+                        ''hl.exec_cmd("until systemctl --user is-active --quiet hyprpaper; do sleep 0.15; done && ${randomizerCmd}sleep 0.1; ${pkgs.hyprlock}/bin/hyprlock")''
+                      else
+                        ''hl.exec_cmd("${pkgs.hyprlock}/bin/hyprlock")''
+                    }
 
-                  ${optionalString con.applications.waybar.enable
-                    ''hl.exec_cmd("pgrep 'waybar' || waybar")''
-                  }
+                    ${optionalString con.applications.waybar.enable ''hl.exec_cmd("pgrep 'waybar' || waybar")''}
 
-                  hl.exec_cmd("systemctl --user start hyprpolkitagent")
+                    hl.exec_cmd("systemctl --user start hyprpolkitagent")
 
-                  ${optionalString con.services.tailscale.enable
-                    ''hl.exec_cmd("tailscale systray")''
-                  }
+                    ${optionalString con.services.tailscale.enable ''hl.exec_cmd("tailscale systray")''}
 
-                  ${optionalString (con.services.proton-vpn.enable && con.services.proton-vpn.gui.enable && con.services.proton-vpn.gui.autoStart)
-                    ''hl.exec_cmd("protonvpn-app --start-minimized")''
-                  }
+                    ${optionalString (
+                      con.services.proton-vpn.enable
+                      && con.services.proton-vpn.gui.enable
+                      && con.services.proton-vpn.gui.autoStart
+                    ) ''hl.exec_cmd("protonvpn-app --start-minimized")''}
 
-                  ${optionalString con.applications.synology-drive.enable
-                    ''hl.exec_cmd("QT_STYLE_OVERRIDE=Fusion QT_QPA_PLATFORM=xcb synology-drive autostart")''
-                  }
+                    ${optionalString con.applications.synology-drive.enable ''hl.exec_cmd("QT_STYLE_OVERRIDE=Fusion QT_QPA_PLATFORM=xcb synology-drive autostart")''}
 
-                  ${optionalString con.applications.qutebrowser.enable
-                    # autostart qutebrowser to avoid long cold start times
-                    ''hl.exec_cmd("qutebrowser --nowindow")''
-                  }
-              end)
-            '';
-            autoLoad = true;
-          };
+                    ${optionalString con.applications.qutebrowser.enable
+                      # autostart qutebrowser to avoid long cold start times
+                      ''hl.exec_cmd("qutebrowser --nowindow")''
+                    }
+                end)
+              '';
+              autoLoad = true;
+            };
 
         };
 
         extraConfig = ''
-          ${optionalString con.tools.hyprdynamicmonitors.enable
-            ''require("monitors")''
-          }
+          ${optionalString con.tools.hyprdynamicmonitors.enable ''require("monitors")''}
         '';
 
       };
@@ -320,7 +318,8 @@ in
           };
         };
 
-        configFile."uwsm/env".source = mkIf cfg.uwsm.enable "${config.home.sessionVariablesPackage}/etc/profile.d/hm-session-vars.sh";
+        configFile."uwsm/env".source =
+          mkIf cfg.uwsm.enable "${config.home.sessionVariablesPackage}/etc/profile.d/hm-session-vars.sh";
       };
     }) users;
   };

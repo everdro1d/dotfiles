@@ -4,10 +4,10 @@
     enable    = true;
     allowPing = false;
 
-    allowedTCPPorts      = [];
-    allowedTCPPortRanges = [];
+    allowedTCPPorts      = [ ];
+    allowedTCPPortRanges = [ ];
 
-    allowedUDPPorts      = [];
-    allowedUDPPortRanges = [];
+    allowedUDPPorts      = [ ];
+    allowedUDPPortRanges = [ ];
   };
 }

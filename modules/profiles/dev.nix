@@ -7,7 +7,8 @@ let
   cfg = config.dro1dSystems.profiles.dev;
 in
 {
-  options.dro1dSystems.profiles.dev.enable = mkEnableOption "Enable the dev profile (default tools etc).";
+  options.dro1dSystems.profiles.dev.enable =
+    mkEnableOption "Enable the dev profile (default tools etc).";
 
   config = mkIf cfg.enable {
     dro1dSystems = {

@@ -1,6 +1,17 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
-  inherit (lib) mkIf mkOption types mkEnableOption optionals;
+  inherit (lib)
+    mkIf
+    mkOption
+    types
+    mkEnableOption
+    optionals
+    ;
   cfg = config.dro1dSystems.services.mounting;
 
   # wrapper for window rules and such
@@ -57,18 +68,24 @@ in
     # pwr off safely on unmount of drive
     systemd.services.devmon.serviceConfig.ExecStart = lib.mkForce [
       ""
-        "${pkgs.udevil}/bin/devmon --unmount-removable --detach-on-unmount"
+      "${pkgs.udevil}/bin/devmon --unmount-removable --detach-on-unmount"
     ];
 
     # ensure port depowers after unmount
     hardware.usbStorage.manageShutdown = true;
 
-    environment.systemPackages = with pkgs; [
-      exfat      # SD cards and LFS
-      ntfs3g     # Fix dirty windows drives
-      dosfstools # FAT32 (EFI & USBs)
-      cifs-utils # SMB/CIFS Net Shares
-    ] ++ optionals (cfg.tui.enable) [ bashmount run-bashmount ];
+    environment.systemPackages =
+      with pkgs;
+      [
+        exfat # SD cards and LFS
+        ntfs3g # Fix dirty windows drives
+        dosfstools # FAT32 (EFI & USBs)
+        cifs-utils # SMB/CIFS Net Shares
+      ]
+      ++ optionals cfg.tui.enable [
+        bashmount
+        run-bashmount
+      ];
 
     services.tlp = mkIf cfg.powerManagement {
       # ensure enabled

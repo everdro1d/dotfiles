@@ -1,14 +1,20 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   inherit (lib) mkIf mkEnableOption mkDefault;
 
   defTrue = mkDefault true;
 
   cfg = config.dro1dSystems.profiles.defaults;
-  users = config.dro1dSystems.system.users.users;
+  # users = config.dro1dSystems.system.users.users;
 in
 {
-  options.dro1dSystems.profiles.defaults.enable = mkEnableOption "Enable the default profile (sets default options without default profiles).";
+  options.dro1dSystems.profiles.defaults.enable =
+    mkEnableOption "Enable the default profile (sets default options without default profiles).";
 
   config = mkIf cfg.enable {
     dro1dSystems = {
@@ -68,7 +74,12 @@ in
         };
       };
 
-      system.users.defaults.extraGroups = [ "render" "input" "audio" "video" ];
+      system.users.defaults.extraGroups = [
+        "render"
+        "input"
+        "audio"
+        "video"
+      ];
     };
   };
 }

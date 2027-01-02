@@ -1,4 +1,10 @@
-{ inputs, config, lib, pkgs, ... }:
+{
+  inputs,
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   inherit (lib) mkIf mkEnableOption mapAttrs;
 
@@ -11,10 +17,12 @@ in
   };
 
   config = mkIf cfg.enable {
-    assertions = [{
-      assertion = config.dro1dSystems.desktop.wm.hyprland.enable;
-      message = "Error: cant enable ${cfg} - hyprland is not enabled.";
-    }];
+    assertions = [
+      {
+        assertion = config.dro1dSystems.desktop.wm.hyprland.enable;
+        message = "Error: cant enable ${cfg} - hyprland is not enabled.";
+      }
+    ];
 
     environment.systemPackages = [
       inputs.hyprdynamicmonitors.packages.${pkgs.stdenv.hostPlatform.system}.default
@@ -25,7 +33,7 @@ in
         inputs.hyprdynamicmonitors.homeManagerModules.default
       ];
 
-      users = mapAttrs (username: u: {
+      users = mapAttrs (_username: _u: {
         home.hyprdynamicmonitors = {
           enable = true;
 

@@ -3,5 +3,5 @@
     ./hyprland.nix
   ];
 
-  options.dro1dSystems.desktop.wm = {};
+  options.dro1dSystems.desktop.wm = { };
 }

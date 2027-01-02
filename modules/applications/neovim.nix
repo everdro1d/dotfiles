@@ -1,4 +1,10 @@
-{ inputs, config, lib, pkgs, ... }:
+{
+  inputs,
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   inherit (lib) mkIf mkEnableOption mapAttrs;
 
@@ -50,7 +56,7 @@ in
         inputs.neovim-dotfiles.homeManagerModules.default
       ];
 
-      users = mapAttrs (username: u: {
+      users = mapAttrs (_username: _u: {
         programs.neovim = {
           enable = true;
           withRuby = false;

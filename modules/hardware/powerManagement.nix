@@ -1,12 +1,22 @@
-{ self, config, lib, pkgs, ... }:
+{
+  self,
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   inherit (lib) mkIf mkEnableOption mapAttrs;
 
   cfg = config.dro1dSystems.hardware.powerManagement;
   users = config.dro1dSystems.system.users.users;
 
-  battery-notifier = pkgs.writeScriptBin "battery-notifier" (builtins.readFile (self + /utils/battery-notifier));
-  ac-adapter-monitor = pkgs.writeScriptBin "ac-adapter-monitor" (builtins.readFile (self + /utils/ac-adapter-monitor));
+  battery-notifier = pkgs.writeScriptBin "battery-notifier" (
+    builtins.readFile (self + /utils/battery-notifier)
+  );
+  ac-adapter-monitor = pkgs.writeScriptBin "ac-adapter-monitor" (
+    builtins.readFile (self + /utils/ac-adapter-monitor)
+  );
 in
 {
   options.dro1dSystems.hardware.powerManagement = {
@@ -18,12 +28,12 @@ in
   };
 
   config = mkIf cfg.enable {
-    environment.systemPackages = [ ]
-    ++ lib.optionals cfg.notify [
+    environment.systemPackages = lib.optionals cfg.notify [
       pkgs.libnotify # ensure installed
+
       battery-notifier
       ac-adapter-monitor
-      pkgs.acpi
+      pkgs.acpi # dependency of ac-adapter-monitor
     ];
 
     powerManagement = {
@@ -51,12 +61,12 @@ in
         // lib.optionalAttrs cfg.chargingLimit {
           # Causes issues with battery level calibration
           START_CHARGE_THRESH_BAT0 = 30; # 30 and below it starts to charge
-          STOP_CHARGE_THRESH_BAT0 = 90;  # 90 and above it stops charging
+          STOP_CHARGE_THRESH_BAT0 = 90; # 90 and above it stops charging
         };
       };
     };
 
-    home-manager.users = mapAttrs (username: u: {
+    home-manager.users = mapAttrs (_username: _u: {
       systemd.user = {
         services = {
           battery-notifier = {
@@ -92,7 +102,7 @@ in
           };
         };
 
-    # --- --- TIMERS --- ---
+        # --- --- TIMERS --- ---
 
         timers = {
           battery-notifier = {

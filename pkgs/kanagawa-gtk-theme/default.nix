@@ -7,8 +7,8 @@
   themeName ? "Kanagawa",
   themeVariants ? [ ], # e.g. [ "default" "green" ] or [ "all" ]
   colorVariants ? [ ], # e.g. [ "dark" "light" ]
-  sizeVariants ? [ ],  # e.g. [ "standard" "compact" ]
-  tweaks ? [ ],        # e.g. [ "dragon" "black" "float" "outline" "macos" ]
+  sizeVariants ? [ ], # e.g. [ "standard" "compact" ]
+  tweaks ? [ ], # e.g. [ "dragon" "black" "float" "outline" "macos" ]
 }:
 
 stdenvNoCC.mkDerivation {
@@ -41,21 +41,23 @@ stdenvNoCC.mkDerivation {
     bash themes/install.sh \
       --dest $out/share/themes \
       --name "${themeName}" \
-      ${lib.optionalString (themeVariants != [ ]) "--theme ${builtins.toString themeVariants}"} \
-      ${lib.optionalString (colorVariants != [ ]) "--color ${builtins.toString colorVariants}"} \
-      ${lib.optionalString (sizeVariants != [ ]) "--size ${builtins.toString sizeVariants}"} \
-      ${lib.optionalString (tweaks != [ ]) "--tweaks ${builtins.toString tweaks}"}
+      ${lib.optionalString (themeVariants != [ ]) "--theme ${toString themeVariants}"} \
+      ${lib.optionalString (colorVariants != [ ]) "--color ${toString colorVariants}"} \
+      ${lib.optionalString (sizeVariants != [ ]) "--size ${toString sizeVariants}"} \
+      ${lib.optionalString (tweaks != [ ]) "--tweaks ${toString tweaks}"}
 
     # build dragon too when nothing specific is defined
-    ${lib.optionalString (tweaks == [ ] && (colorVariants == [ ] || builtins.elem "dark" colorVariants)) ''
-      bash themes/install.sh \
-        --dest $out/share/themes \
-        --name "${themeName}" \
-        --color dark \
-        --tweaks dragon \
-        ${lib.optionalString (themeVariants != [ ]) "--theme ${builtins.toString themeVariants}"} \
-        ${lib.optionalString (sizeVariants != [ ]) "--size ${builtins.toString sizeVariants}"}
-    ''}
+    ${lib.optionalString (tweaks == [ ] && (colorVariants == [ ] || builtins.elem "dark" colorVariants))
+      ''
+        bash themes/install.sh \
+          --dest $out/share/themes \
+          --name "${themeName}" \
+          --color dark \
+          --tweaks dragon \
+          ${lib.optionalString (themeVariants != [ ]) "--theme ${toString themeVariants}"} \
+          ${lib.optionalString (sizeVariants != [ ]) "--size ${toString sizeVariants}"}
+      ''
+    }
 
     runHook postInstall
   '';

@@ -1,6 +1,18 @@
-{ inputs, config, lib, pkgs, ... }:
+{
+  inputs,
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
-  inherit (lib) mkIf mkEnableOption mapAttrs optionals optionalAttrs;
+  inherit (lib)
+    mkIf
+    mkEnableOption
+    mapAttrs
+    optionals
+    optionalAttrs
+    ;
   inherit (config.nix-styles) colors;
 
   cfg = config.dro1dSystems.applications.anyrun;
@@ -14,14 +26,22 @@ in
       anyrun
     ];
 
-    home-manager.users = mapAttrs (username: u: {
+    home-manager.users = mapAttrs (_username: _u: {
       programs.anyrun = {
         enable = true;
         config = {
-          x = { fraction = 0.5; };
-          y = { fraction = 0.25; };
-          width = { fraction = 0.6; };
-          height = { fraction = 0.06; };
+          x = {
+            fraction = 0.5;
+          };
+          y = {
+            fraction = 0.25;
+          };
+          width = {
+            fraction = 0.6;
+          };
+          height = {
+            fraction = 0.06;
+          };
 
           hideIcons = false;
           hidePluginInfo = true;
@@ -41,10 +61,14 @@ in
 
           ]
           ++ optionals config.dro1dSystems.applications.qutebrowser.enable [
-            "${inputs.dro1d-anyrun-plugins.packages.${pkgs.stdenv.hostPlatform.system}.bookmarks-launcher}/lib/libbookmarks_launcher.so"
+            "${
+              inputs.dro1d-anyrun-plugins.packages.${pkgs.stdenv.hostPlatform.system}.bookmarks-launcher
+            }/lib/libbookmarks_launcher.so"
           ]
           ++ optionals config.dro1dSystems.tools.tmux.enable [
-           "${inputs.dro1d-anyrun-plugins.packages.${pkgs.stdenv.hostPlatform.system}.tmuxinator-launcher}/lib/libtmuxinator_launcher.so"
+            "${
+              inputs.dro1d-anyrun-plugins.packages.${pkgs.stdenv.hostPlatform.system}.tmuxinator-launcher
+            }/lib/libtmuxinator_launcher.so"
           ];
         };
 
@@ -105,7 +129,8 @@ in
               max_entries: 3,
             )
           '';
-        } // optionalAttrs config.dro1dSystems.applications.qutebrowser.enable {
+        }
+        // optionalAttrs config.dro1dSystems.applications.qutebrowser.enable {
           "bookmarks-launcher.ron".text = ''
             Config(
               prefix: ":b",
@@ -114,7 +139,8 @@ in
               bookmarks_file: "~/.config/qutebrowser/bookmarks/urls"
             )
           '';
-        } // optionalAttrs config.dro1dSystems.tools.tmux.enable {
+        }
+        // optionalAttrs config.dro1dSystems.tools.tmux.enable {
           "tmuxinator-launcher.ron".text = ''
             Config(
               prefix: ":t",

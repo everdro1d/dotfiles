@@ -1,10 +1,22 @@
-{ inputs, config, lib, pkgs, ... }:
+{
+  inputs,
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
-  inherit (lib) mkIf mkEnableOption mkMerge mapAttrs optionalString;
+  inherit (lib)
+    mkIf
+    mkEnableOption
+    mkMerge
+    mapAttrs
+    optionalString
+    ;
   inherit (config.nix-styles) colors;
 
-  TAILSCALE_NAME="axolotl-beardie";
-  LINKDING_URL="https://linkding.${TAILSCALE_NAME}.ts.net";
+  TAILSCALE_NAME = "axolotl-beardie";
+  LINKDING_URL = "https://linkding.${TAILSCALE_NAME}.ts.net";
 
   # enable qutebrowser pdfjs if pdfcraft is not enabled
   enablePDF = !config.dro1dSystems.applications.artcraft.pdfcraft.enable;
@@ -13,7 +25,8 @@ let
   users = config.dro1dSystems.system.users.users;
 in
 {
-  options.dro1dSystems.applications.qutebrowser.enable = mkEnableOption "Enable and setup qutebrowser";
+  options.dro1dSystems.applications.qutebrowser.enable =
+    mkEnableOption "Enable and setup qutebrowser";
 
   config = mkIf cfg.enable {
     environment.systemPackages = with pkgs; [
@@ -29,12 +42,12 @@ in
         inputs.browserStartpage.homeManagerModules.default
       ];
 
-      users = mapAttrs (username: u: { lib, ... }: {
+      users = mapAttrs (username: _u: { lib, ... }: {
         browserStartpage.browserName = "qutebrowser";
 
         home = {
           # define base urls in dotfiles and copy to each user if the files dont yet exist
-          activation.linkFiles = lib.hm.dag.entryAfter ["writeBoundary"] ''
+          activation.linkFiles = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
             QUTE_DIR="$HOME/.config/qutebrowser"
             # ensure exists
             run mkdir -p "$QUTE_DIR/bookmarks"
@@ -52,22 +65,22 @@ in
 
           file = {
             ".config/qutebrowser/userscripts/open-proton-pass" = {
-              text = builtins.readFile (./scripts/open-proton-pass.sh);
+              text = builtins.readFile ./scripts/open-proton-pass.sh;
               executable = true;
             };
 
             ".config/qutebrowser/userscripts/translate" = {
-              text = builtins.readFile (./scripts/translate.sh);
+              text = builtins.readFile ./scripts/translate.sh;
               executable = true;
             };
 
             ".config/qutebrowser/userscripts/linkding" = {
-              text = builtins.readFile (./scripts/linkding.sh);
+              text = builtins.readFile ./scripts/linkding.sh;
               executable = true;
             };
 
             ".config/qutebrowser/help.html" = {
-              text = builtins.readFile (./help.html);
+              text = builtins.readFile ./help.html;
             };
           };
         };
@@ -97,11 +110,11 @@ in
               # h still works
               "t" = "scroll down";
               "T" = "tab-prev";
-              "J" = "tab-prev"; #qwerty
+              "J" = "tab-prev"; # qwerty
 
               "n" = "scroll up";
               "N" = "tab-next";
-              "K" = "tab-next"; #qwerty
+              "K" = "tab-next"; # qwerty
 
               "s" = "scroll right";
               "S" = "forward";
@@ -120,9 +133,9 @@ in
               "<Space>u" = "undo";
               "<Space>U" = "undo -w";
 
-              "<Space>vq" = "bookmark-list --tab";          # quickmarks
-              "<Space>vb" = "open -t ${LINKDING_URL}";      # view linkding page
-              "<Space>vlb" = "bookmark-list --tab --jump";  # view local bookmarks
+              "<Space>vq" = "bookmark-list --tab"; # quickmarks
+              "<Space>vb" = "open -t ${LINKDING_URL}"; # view linkding page
+              "<Space>vlb" = "bookmark-list --tab --jump"; # view local bookmarks
               "<Space>vh" = "history --tab";
               "<Space>vs" = "view-source";
 
@@ -133,8 +146,8 @@ in
               "b" = null;
               "B" = null;
 
-              "baa" = "spawn --userscript linkding ${LINKDING_URL}";  # add a bookmark to linkding
-              "bs" = "cmd-set-text :open -t ${LINKDING_URL}?q=";      # search linkding bookmarks for the given text
+              "baa" = "spawn --userscript linkding ${LINKDING_URL}"; # add a bookmark to linkding
+              "bs" = "cmd-set-text :open -t ${LINKDING_URL}?q="; # search linkding bookmarks for the given text
 
               "bal" = "cmd-set-text :bookmark-add {url} \"[";
               "baL" = "bookmark-add {url} {title}";
@@ -241,7 +254,7 @@ in
                   "https://github.com/uBlockOrigin/uAssets/raw/master/filters/lan-block.txt"
                 ];
 
-                whitelist = [];
+                whitelist = [ ];
               };
 
               headers = {
@@ -268,7 +281,7 @@ in
               chars = "aoeuidhtns";
             };
 
-            zoom.default = if (config.dro1dSystems.system.isPortable) then "90%" else "115%";
+            zoom.default = if config.dro1dSystems.system.isPortable then "90%" else "115%";
 
             completion = {
               scrollbar.width = 10;
@@ -321,7 +334,7 @@ in
                 };
 
                 passthrough = {
-                  fg = if (config.nix-styles.isDark) then colors.hex.foreground else colors.hex.background;
+                  fg = if config.nix-styles.isDark then colors.hex.foreground else colors.hex.background;
                   bg = colors.hex.color1;
                 };
 
@@ -353,27 +366,35 @@ in
                   };
                 };
 
-                preferred_color_scheme = if (config.nix-styles.isDark) then "dark" else "light";
+                preferred_color_scheme = if config.nix-styles.isDark then "dark" else "light";
               };
 
               tabs = {
                 bar.bg = colors.hex.background;
                 even = {
-                  fg = if (config.nix-styles.isDark) then colors.hex.inactive-tab-foreground else colors.hex.active-tab-foreground;
+                  fg =
+                    if config.nix-styles.isDark then
+                      colors.hex.inactive-tab-foreground
+                    else
+                      colors.hex.active-tab-foreground;
                   bg = colors.hex.inactive-tab-background;
                 };
                 odd = {
-                  fg = if (config.nix-styles.isDark) then colors.hex.inactive-tab-foreground else colors.hex.active-tab-foreground;
+                  fg =
+                    if config.nix-styles.isDark then
+                      colors.hex.inactive-tab-foreground
+                    else
+                      colors.hex.active-tab-foreground;
                   bg = colors.hex.inactive-tab-background;
                 };
 
                 selected = {
                   even = {
-                    fg = if (config.nix-styles.isDark) then colors.hex.active-tab-foreground else colors.hex.color4;
+                    fg = if config.nix-styles.isDark then colors.hex.active-tab-foreground else colors.hex.color4;
                     bg = colors.hex.active-tab-background;
                   };
                   odd = {
-                    fg = if (config.nix-styles.isDark) then colors.hex.active-tab-foreground else colors.hex.color4;
+                    fg = if config.nix-styles.isDark then colors.hex.active-tab-foreground else colors.hex.color4;
                     bg = colors.hex.active-tab-background;
                   };
                 };
@@ -448,7 +469,7 @@ in
                 };
 
                 error = {
-                  fg = if (config.nix-styles.isDark) then colors.hex.foreground else colors.hex.background;
+                  fg = if config.nix-styles.isDark then colors.hex.foreground else colors.hex.background;
                   bg = colors.hex.color1;
                 };
 
@@ -466,14 +487,16 @@ in
                   bg = colors.hex.color1;
                 };
 
-                start = { # queue download
+                start = {
+                  # queue download
                   # fg = colors.hex.color0;
                   # bg = colors.hex.color8;
                   fg = colors.hex.inactive-tab-foreground;
                   bg = colors.hex.inactive-tab-background;
                 };
 
-                stop = { #finish download
+                stop = {
+                  # finish download
                   # fg = if (config.nix-styles.isDark) then colors.hex.foreground else colors.hex.background;
                   # bg = colors.hex.color5;
                   fg = colors.hex.selection-foreground;
@@ -505,12 +528,13 @@ in
 
           #---
 
-          greasemonkey = let
-              dir = (./greasemonkey);
+          greasemonkey =
+            let
+              dir = ./greasemonkey;
               files = builtins.attrNames (builtins.readDir dir);
               jsFiles = builtins.filter (f: pkgs.lib.hasSuffix ".js" f) files;
             in
-              map (file: pkgs.writeText file (builtins.readFile (dir + "/${file}"))) jsFiles;
+            map (file: pkgs.writeText file (builtins.readFile (dir + "/${file}"))) jsFiles;
 
           searchEngines = {
             "DEFAULT" = "https://searxng.${TAILSCALE_NAME}.ts.net/search?q={}";
@@ -530,48 +554,52 @@ in
 
           extraConfig = ''
 
-          # bind with replacement
-          config.bind("?", f"open -t {(config.configdir / 'help.html').as_uri()}")
+            # bind with replacement
+            config.bind("?", f"open -t {(config.configdir / 'help.html').as_uri()}")
 
-          # auto enter passthrough mode on startpage
-          config.set("input.mode_override", "passthrough", (config.configdir / 'startpage/index.html').as_uri())
-          config.set("url.default_page", (config.configdir / "startpage/index.html").as_uri())
-          config.set("url.start_pages", [(config.configdir / "startpage/index.html").as_uri()])
+            # auto enter passthrough mode on startpage
+            config.set("input.mode_override", "passthrough", (config.configdir / 'startpage/index.html').as_uri())
+            config.set("url.default_page", (config.configdir / "startpage/index.html").as_uri())
+            config.set("url.start_pages", [(config.configdir / "startpage/index.html").as_uri()])
 
 
-          # check windows specific options
-          import platform
+            # check windows specific options
+            import platform
 
-          is_windows = platform.system() == "Windows"
+            is_windows = platform.system() == "Windows"
 
-          if is_windows:
-              config.set("downloads.location.directory", "~\\Downloads")
-              config.set("editor.command", [ "nvim-qt", "{file}" ])
-          else:
-              ${optionalString (!config.dro1dSystems.home.setup.useStandardNames) ''
-                config.set("downloads.location.directory", "$HOME/download")
-              '' }
-              ${optionalString config.dro1dSystems.home.setup.useStandardNames ''
-                config.set("downloads.location.directory", "$HOME/Downloads")
-              '' }
-
-              ${optionalString config.dro1dSystems.applications.neovim.enable
-                ''config.set("editor.command", [ "kitty", "--class", "floatingMedium", "-e", "nvim", "-f", "{file}" ])''
-              }
-
-              ${optionalString (config.dro1dSystems.applications.xplr.enable && config.dro1dSystems.applications.xplr.isDefaultFileChooser)''
-                config.set("fileselect.handler", "external")
+            if is_windows:
+                config.set("downloads.location.directory", "~\\Downloads")
+                config.set("editor.command", [ "nvim-qt", "{file}" ])
+            else:
                 ${optionalString (!config.dro1dSystems.home.setup.useStandardNames) ''
-                  config.set("fileselect.folder.command", [ "xplr-picker", "0", "1", "1", "/home/${username}/download", "{}" ])
-                  config.set("fileselect.multiple_files.command", [ "xplr-picker", "1", "0", "1", "/home/${username}/download", "{}" ])
-                  config.set("fileselect.single_file.command", [ "xplr-picker", "0", "0", "1", "/home/${username}/download", "{}" ])
-                '' }
+                  config.set("downloads.location.directory", "$HOME/download")
+                ''}
                 ${optionalString config.dro1dSystems.home.setup.useStandardNames ''
-                  config.set("fileselect.folder.command", [ "xplr-picker", "0", "1", "1", "/home/${username}/Downloads", "{}" ])
-                  config.set("fileselect.multiple_files.command", [ "xplr-picker", "1", "0", "1", "/home/${username}/Downloads", "{}" ])
-                  config.set("fileselect.single_file.command", [ "xplr-picker", "0", "0", "1", "/home/${username}/Downloads", "{}" ])
-                '' }
-              '' }
+                  config.set("downloads.location.directory", "$HOME/Downloads")
+                ''}
+
+                ${optionalString config.dro1dSystems.applications.neovim.enable ''config.set("editor.command", [ "kitty", "--class", "floatingMedium", "-e", "nvim", "-f", "{file}" ])''}
+
+                ${optionalString
+                  (
+                    config.dro1dSystems.applications.xplr.enable
+                    && config.dro1dSystems.applications.xplr.isDefaultFileChooser
+                  )
+                  ''
+                    config.set("fileselect.handler", "external")
+                    ${optionalString (!config.dro1dSystems.home.setup.useStandardNames) ''
+                      config.set("fileselect.folder.command", [ "xplr-picker", "0", "1", "1", "/home/${username}/download", "{}" ])
+                      config.set("fileselect.multiple_files.command", [ "xplr-picker", "1", "0", "1", "/home/${username}/download", "{}" ])
+                      config.set("fileselect.single_file.command", [ "xplr-picker", "0", "0", "1", "/home/${username}/download", "{}" ])
+                    ''}
+                    ${optionalString config.dro1dSystems.home.setup.useStandardNames ''
+                      config.set("fileselect.folder.command", [ "xplr-picker", "0", "1", "1", "/home/${username}/Downloads", "{}" ])
+                      config.set("fileselect.multiple_files.command", [ "xplr-picker", "1", "0", "1", "/home/${username}/Downloads", "{}" ])
+                      config.set("fileselect.single_file.command", [ "xplr-picker", "0", "0", "1", "/home/${username}/Downloads", "{}" ])
+                    ''}
+                  ''
+                }
           '';
         };
 

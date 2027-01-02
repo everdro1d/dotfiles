@@ -1,4 +1,10 @@
-{ inputs, config, lib, pkgs, ... }:
+{
+  inputs,
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   inherit (lib) mkIf mkEnableOption mapAttrs;
   inherit (config.nix-styles.colors) hex;
@@ -16,7 +22,7 @@ in
         inputs.gazelle.homeModules.gazelle
       ];
 
-      users = mapAttrs (username: u: {
+      users = mapAttrs (_username: _u: {
         home.packages = [ inputs.gazelle.packages.${pkgs.stdenv.hostPlatform.system}.default ];
 
         programs.gazelle = {
@@ -30,25 +36,25 @@ in
               };
 
               normal = {
-                black   = hex.color0;
-                red     = hex.color1;
-                green   = hex.color2;
-                yellow  = hex.color3;
-                blue    = hex.color4;
+                black = hex.color0;
+                red = hex.color1;
+                green = hex.color2;
+                yellow = hex.color3;
+                blue = hex.color4;
                 magenta = hex.color5;
-                cyan    = hex.color6;
-                white   = hex.color7;
+                cyan = hex.color6;
+                white = hex.color7;
               };
 
               bright = {
-                black   = hex.color8;
-                red     = hex.color9;
-                green   = hex.color10;
-                yellow  = hex.color11;
-                blue    = hex.color12;
+                black = hex.color8;
+                red = hex.color9;
+                green = hex.color10;
+                yellow = hex.color11;
+                blue = hex.color12;
                 magenta = hex.color13;
-                cyan    = hex.color14;
-                white   = hex.color15;
+                cyan = hex.color14;
+                white = hex.color15;
               };
             };
 

@@ -3,17 +3,18 @@
   nixpkgs,
   home-manager,
   ...
-}
-@inputs:
+}@inputs:
 let
-  lib = nixpkgs.lib;
+  inherit (nixpkgs) lib;
   inherit (lib) genAttrs attrNames filterAttrs;
 
   # host autodiscovery
   hostsDir = ./hosts;
-  hostNames = attrNames (filterAttrs (hostName: type:
-    type == "directory" && builtins.pathExists "${hostsDir}/${hostName}/default.nix"
-  ) (builtins.readDir hostsDir));
+  hostNames = attrNames (
+    filterAttrs (
+      hostName: type: type == "directory" && builtins.pathExists "${hostsDir}/${hostName}/default.nix"
+    ) (builtins.readDir hostsDir)
+  );
 
   # devShells need this to be specified, update list when a different system gets added
   systems = [ "x86_64-linux" ];
@@ -21,29 +22,35 @@ let
 
   # template autodiscovery
   templatesDir = ./templates;
-  templateNames = attrNames (filterAttrs (name: type:
-    type == "directory"
-  ) (builtins.readDir templatesDir));
+  templateNames = attrNames (
+    filterAttrs (_name: type: type == "directory") (builtins.readDir templatesDir)
+  );
 
-  mkPkgs = system: import nixpkgs {
-    inherit system;
-    overlays = [ (import ./pkgs) ];
-    config.allowUnfree = true;
-  };
-in {
-  nixosConfigurations = genAttrs hostNames (hostName:
+  mkPkgs =
+    system:
+    import nixpkgs {
+      inherit system;
+      overlays = [ (import ./pkgs) ];
+      config.allowUnfree = true;
+    };
+in
+{
+  nixosConfigurations = genAttrs hostNames (
+    hostName:
     let
       specialArgs = { inherit inputs self; };
-    in lib.nixosSystem {
+    in
+    lib.nixosSystem {
       inherit specialArgs;
 
       modules = [
         { networking.hostName = hostName; }
 
-        (./modules)
+        ./modules
         inputs.nix-secrets.nixosModules.default
 
-        home-manager.nixosModules.home-manager {
+        home-manager.nixosModules.home-manager
+        {
           # see system/home-manager module for other cfgs
           home-manager.extraSpecialArgs = specialArgs;
         }
@@ -54,9 +61,7 @@ in {
     }
   );
 
-  devShells = forAllSystems (system:
-    import ./shells { pkgs = mkPkgs system; }
-  );
+  devShells = forAllSystems (system: import ./shells { pkgs = mkPkgs system; });
 
   templates = genAttrs templateNames (name: {
     path = templatesDir + "/${name}";
@@ -64,7 +69,8 @@ in {
   });
 
   # documentation `nix build .#docs`
-  packages = forAllSystems (system:
+  packages = forAllSystems (
+    system:
     import ./docs.nix {
       pkgs = mkPkgs system;
       inherit lib inputs self;

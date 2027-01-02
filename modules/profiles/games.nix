@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   inherit (lib) mkIf mkEnableOption mkDefault;
 
@@ -7,7 +12,8 @@ let
   cfg = config.dro1dSystems.profiles.games;
 in
 {
-  options.dro1dSystems.profiles.games.enable = mkEnableOption "Enable the games profile (default applications/launchers etc).";
+  options.dro1dSystems.profiles.games.enable =
+    mkEnableOption "Enable the games profile (default applications/launchers etc).";
 
   config = mkIf cfg.enable {
     environment.systemPackages = with pkgs; [

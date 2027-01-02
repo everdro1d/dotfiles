@@ -18,5 +18,5 @@
     ./synology-drive.nix
   ];
 
-  options.dro1dSystems.applications = {};
+  options.dro1dSystems.applications = { };
 }

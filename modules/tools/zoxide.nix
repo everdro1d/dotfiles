@@ -18,7 +18,7 @@ in
       _ZO_RESOLVE_SYMLINKS = 1;
     };
 
-    home-manager.users = mapAttrs (username: u: {
+    home-manager.users = mapAttrs (_username: _u: {
       programs.zoxide = {
         enable = true;
       };

@@ -1,8 +1,14 @@
-{ inputs, config, pkgs, ... }:
+{
+  inputs,
+  config,
+  pkgs,
+  ...
+}:
 let
-  inherit(inputs.nix-secrets.private) identity;
-  inherit(config.security.nix-secrets) secrets;
-in {
+  inherit (inputs.nix-secrets.private) identity;
+  inherit (config.security.nix-secrets) secrets;
+in
+{
   dro1dSystems = {
 
     profiles = {
@@ -70,14 +76,14 @@ in {
     };
   };
 
-# --- PKGS ---
+  # --- PKGS ---
   environment.systemPackages = with pkgs; [
     yt-dlp
 
     spotify
   ];
 
-# --- MISC ---
+  # --- MISC ---
   time.timeZone = "America/Edmonton";
 
   i18n.defaultLocale = "en_CA.UTF-8";

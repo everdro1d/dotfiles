@@ -1,4 +1,11 @@
-{ self, inputs, config, lib, pkgs, ... }:
+{
+  self,
+  inputs,
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   inherit (lib) mkIf mkEnableOption mapAttrs;
 
@@ -6,7 +13,13 @@ let
   users = config.dro1dSystems.system.users.users;
 
   darkFileContent = lib.strings.trim (builtins.readFile (self + /.is-dark));
-  light-arg = if (config.dro1dSystems.desktop.wallpapers.allowAll) then "" else if (darkFileContent == "light") then "--light" else "--dark";
+  light-arg =
+    if config.dro1dSystems.desktop.wallpapers.allowAll then
+      ""
+    else if (darkFileContent == "light") then
+      "--light"
+    else
+      "--dark";
 
   rand_pkg = inputs.hyprpaper-randomizer.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in
@@ -20,19 +33,20 @@ in
   };
 
   config = mkIf cfg.enable {
-    assertions = [{
-      assertion = config.dro1dSystems.desktop.wm.hyprland.enable;
-      message = "Error: cant enable ${cfg} - hyprland is not enabled.";
-    }];
+    assertions = [
+      {
+        assertion = config.dro1dSystems.desktop.wm.hyprland.enable;
+        message = "Error: cant enable ${cfg} - hyprland is not enabled.";
+      }
+    ];
 
     environment.systemPackages = [
       pkgs.hyprpaper
     ]
-    ++ lib.optional cfg.randomizer.enable rand_pkg
-    ;
+    ++ lib.optional cfg.randomizer.enable rand_pkg;
 
     home-manager = {
-      users = mapAttrs (username: u: {
+      users = mapAttrs (_username: _u: {
         services.hyprpaper = {
           enable = true;
 

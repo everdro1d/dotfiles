@@ -4,5 +4,5 @@
     ./idea.nix
   ];
 
-  options.dro1dSystems.applications.jetbrains = {};
+  options.dro1dSystems.applications.jetbrains = { };
 }

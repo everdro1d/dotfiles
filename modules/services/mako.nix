@@ -1,6 +1,17 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
-  inherit (lib) mkIf mkOption types mkEnableOption mapAttrs;
+  inherit (lib)
+    mkIf
+    mkOption
+    types
+    mkEnableOption
+    mapAttrs
+    ;
   inherit (config.nix-styles) colors;
 
   cfg = config.dro1dSystems.services.mako;
@@ -37,7 +48,7 @@ in
       mako
     ];
 
-    home-manager.users = mapAttrs (username: u: {
+    home-manager.users = mapAttrs (_username: _u: {
       services.mako = {
         enable = true;
         settings = {

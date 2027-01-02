@@ -2,9 +2,9 @@
 let
   inherit (pkgs) lib;
 
-  shellFiles = builtins.filter (
-    path: path != ./default.nix && lib.hasSuffix ".nix" (toString path)
-  ) (lib.filesystem.listFilesRecursive ./.);
+  shellFiles = builtins.filter (path: path != ./default.nix && lib.hasSuffix ".nix" (toString path)) (
+    lib.filesystem.listFilesRecursive ./.
+  );
 
   mkName =
     path:
@@ -15,10 +15,7 @@ let
       parts = lib.splitString "/" noExt;
     in
     # Keep "default" as the root default shell (`nix develop`), otherwise join with "-"
-    if lib.last parts == "default" then
-      "default"
-    else
-      lib.concatStringsSep "-" parts;
+    if lib.last parts == "default" then "default" else lib.concatStringsSep "-" parts;
 in
 builtins.listToAttrs (
   map (path: {

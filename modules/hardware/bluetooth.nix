@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   inherit (lib) mkIf mkEnableOption;
 
@@ -14,9 +19,7 @@ in
   };
 
   config = mkIf cfg.enable {
-    environment.systemPackages = [ ]
-    ++ lib.optional cfg.tui.enable pkgs.bluetui
-    ;
+    environment.systemPackages = lib.optional cfg.tui.enable pkgs.bluetui;
 
     hardware = {
       bluetooth = {

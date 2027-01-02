@@ -1,13 +1,28 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
-  inherit (lib) types mkEnableOption mkOption mkIf mkMerge optionalAttrs;
+  inherit (lib)
+    types
+    mkEnableOption
+    mkOption
+    mkIf
+    mkMerge
+    optionalAttrs
+    ;
 
   cfg = config.dro1dSystems.desktop.loginManagers;
 in
 {
   options.dro1dSystems.desktop.loginManagers = {
     backend = mkOption {
-      type = types.enum [ "none" "tuigreet" ];
+      type = types.enum [
+        "none"
+        "tuigreet"
+      ];
       default = "none";
       description = "Active login manager backend.";
     };
@@ -75,7 +90,7 @@ in
             };
 
             secret = {
-              mode = "characters";  # "hidden" or "characters"
+              mode = "characters"; # "hidden" or "characters"
               characters = "*";
             };
 
@@ -86,7 +101,7 @@ in
               xsessions_dirs = [
                 "${config.services.displayManager.sessionData.desktops}/share/xsessions"
               ];
-              environments = [];
+              environments = [ ];
             };
 
             theme = {
@@ -114,7 +129,9 @@ in
 
         tuigreetArgs = lib.concatStringsSep " " [
           "--config '${tuigreetConfig}'"
-          (lib.optionalString (cfg.tuigreet.defaultSessionCommand != "") "--cmd ${cfg.tuigreet.defaultSessionCommand}")
+          (lib.optionalString (
+            cfg.tuigreet.defaultSessionCommand != ""
+          ) "--cmd ${cfg.tuigreet.defaultSessionCommand}")
         ];
       in
       {
@@ -135,14 +152,19 @@ in
         };
 
         # Prevent kernel log messages from corrupting the tuigreet TUI
-        boot.kernelParams = [ "console=tty1" "loglevel=3" ];
+        boot.kernelParams = [
+          "console=tty1"
+          "loglevel=3"
+        ];
+
         systemd.services.greetd.serviceConfig = {
-          Type = "idle";
-          StandardInput = "tty";
-          StandardOutput = "tty";
-          StandardError = "journal";
-          TTYReset = true;
-          TTYVHangup = true;
+          Type             = "idle";
+          StandardInput    = "tty";
+          StandardOutput   = "tty";
+          StandardError    = "journal";
+
+          TTYReset         = true;
+          TTYVHangup       = true;
           TTYVTDisallocate = true;
         };
       }

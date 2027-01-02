@@ -1,4 +1,10 @@
-{ inputs, config, lib, pkgs, ... }:
+{
+  inputs,
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   inherit (lib) mkIf mkEnableOption mapAttrs;
   cfg = config.dro1dSystems.services.tailscale;
@@ -83,7 +89,7 @@ in
     # trust the internal root certificates
     security.pki.certificateFiles = [ certs.root.path ];
 
-    home-manager.users = mapAttrs (username: u: { lib, pkgs, ... }: {
+    home-manager.users = mapAttrs (_username: _u: { lib, pkgs, ... }: {
       home.activation.importNssCerts = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         NSSDB="$HOME/.pki/nssdb"
         CERTUTIL="${pkgs.nssTools}/bin/certutil"
@@ -98,7 +104,7 @@ in
           # Delete existing entry first so updates are idempotent
           "$CERTUTIL" -d "sql:$NSSDB" -D -n "$CERT_NAME" 2>/dev/null || true
           run "$CERTUTIL" -d "sql:$NSSDB" -A -t "C,," -n "$CERT_NAME" -i "${cert}"
-        '') [ certs.root.path ] }
+        '') [ certs.root.path ]}
       '';
     }) users;
   };

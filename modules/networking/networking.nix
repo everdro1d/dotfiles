@@ -1,4 +1,10 @@
-{ self, config, lib, pkgs, ... }:
+{
+  self,
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   inherit (lib) mkIf mkEnableOption;
   cfg = config.dro1dSystems.networking;
@@ -12,7 +18,7 @@ in
 
   config = {
     networking = {
-      enableIPv6      = true;
+      enableIPv6 = true;
       nftables.enable = true;
 
       networkmanager = {
@@ -20,7 +26,9 @@ in
 
         dispatcherScripts = mkIf cfg.notify.enable [
           {
-            source = pkgs.writeShellScript "network-notifier" (builtins.readFile (self + /utils/network-notifier));
+            source = pkgs.writeShellScript "network-notifier" (
+              builtins.readFile (self + /utils/network-notifier)
+            );
             type = "basic";
           }
         ];

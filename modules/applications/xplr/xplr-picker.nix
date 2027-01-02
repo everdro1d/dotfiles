@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   inherit (lib) mkIf mapAttrs;
 
@@ -53,7 +58,7 @@ in
       xdg-desktop-portal-termfilechooser
     ];
 
-    home-manager.users = mapAttrs (username: u: {
+    home-manager.users = mapAttrs (_username: _u: {
       home.packages = [ xplr-picker ];
 
       xdg.portal = {

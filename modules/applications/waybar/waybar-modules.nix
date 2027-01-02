@@ -1,11 +1,23 @@
-{ self, config, lib, pkgs, ... }:
+{
+  self,
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 # https://www.nerdfonts.com/cheat-sheet
 # symbol lookup
 let
   inherit (config.nix-styles) colors;
 
   darkFileContent = lib.strings.trim (builtins.readFile (self + /.is-dark));
-  light-arg = if (config.dro1dSystems.desktop.wallpapers.allowAll) then "" else if (darkFileContent == "light") then "--light" else "--dark";
+  light-arg =
+    if config.dro1dSystems.desktop.wallpapers.allowAll then
+      ""
+    else if (darkFileContent == "light") then
+      "--light"
+    else
+      "--dark";
 in
 {
   "custom/left-arrow" = {
@@ -38,30 +50,32 @@ in
     on-click = "hyprpaper-randomizer --lock";
     on-click-middle = "pgrep '^(hyprpaper)$' && systemctl --user stop hyprpaper.service || systemctl --user start hyprpaper.service; sleep 1; hyprpaper-randomizer --fit-mode cover --multi --use-vertical ${light-arg}";
     on-scroll-up = "hyprpaper-randomizer --cache-cycle --fit-mode cover --multi --use-vertical ${light-arg}";
-    on-click-right = '' notify-send 'Active Cache' $(hyprpaper-randomizer --cache-list | grep "*" | cut -d " " -f2) '';
+    on-click-right = ''notify-send 'Active Cache' $(hyprpaper-randomizer --cache-list | grep "*" | cut -d " " -f2) '';
   };
 
   "custom/theme-switch" = {
     format = "{icon}";
     tooltip = false;
     return-type = "json";
-    exec = let
-      script = pkgs.writeShellScript "theme-status" ''
-      STATE=$(cat $FLAKE/.is-dark)
-      if [ "$STATE" = "dark" ]; then
-        echo '{"alt": "dark", "class": "dark-mode"}'
-      else
-        echo '{"alt": "light", "class": "light-mode"}'
-      fi
-    '';
-    in "${script}";
+    exec =
+      let
+        script = pkgs.writeShellScript "theme-status" ''
+          STATE=$(cat $FLAKE/.is-dark)
+          if [ "$STATE" = "dark" ]; then
+            echo '{"alt": "dark", "class": "dark-mode"}'
+          else
+            echo '{"alt": "light", "class": "light-mode"}'
+          fi
+        '';
+      in
+      "${script}";
 
     on-click = "setsid kitty --class floatingSmall -e theme-switch";
     on-click-right = "notify-send 'Active Theme:' $(cat $FLAKE/.is-dark)";
 
     format-icons = {
-      dark = "";  # Icon for dark mode bak:󰖔
-        light = ""; # Icon for light mode
+      dark = ""; # Icon for dark mode bak:󰖔
+      light = ""; # Icon for light mode
     };
   };
 
@@ -84,7 +98,7 @@ in
     device = "amdgpu_bl1";
     format = "{icon} {percent}%";
     format-icons = {
-      default = [""];
+      default = [ "" ];
     };
   };
 
@@ -110,24 +124,24 @@ in
     tooltip-format = "{node_name}: {source_desc}";
   };
 
-# pulseaudio = {
-#   format = "{icon} {volume}%";
-#   tooltip = false;
-#   format-muted = " M";
-#   on-click = "pamixer -t";
-#   on-scroll-up = "pamixer -i 5";
-#   on-scroll-down = "pamixer -d 5";
-#   scroll-step = 5;
-#   format-icons = {
-#     headphone = "";
-#     hands-free = "";
-#     headset = "";
-#     phone = "";
-#     portable = "";
-#     car = "";
-#     default = [ "" "" ];
-#   };
-# };
+  # pulseaudio = {
+  #   format = "{icon} {volume}%";
+  #   tooltip = false;
+  #   format-muted = " M";
+  #   on-click = "pamixer -t";
+  #   on-scroll-up = "pamixer -i 5";
+  #   on-scroll-down = "pamixer -d 5";
+  #   scroll-step = 5;
+  #   format-icons = {
+  #     headphone = "";
+  #     hands-free = "";
+  #     headset = "";
+  #     phone = "";
+  #     portable = "";
+  #     car = "";
+  #     default = [ "" "" ];
+  #   };
+  # };
 
   "hyprland/window" = {
     separate-outputs = true;
@@ -156,8 +170,8 @@ in
       Frequency:       {frequency} GHz
       Signal Strength: {signalStrength}%'';
 
-      on-click = "pgrep 'gazelle' && pkill 'gazelle' || kitty --class 'gazelle' -e gazelle";
-      on-click-right = "pgrep 'bandwhich' && pkill 'bandwhich' || kitty --class 'bandwhich' -e bandwhich";
+    on-click = "pgrep 'gazelle' && pkill 'gazelle' || kitty --class 'gazelle' -e gazelle";
+    on-click-right = "pgrep 'bandwhich' && pkill 'bandwhich' || kitty --class 'bandwhich' -e bandwhich";
   };
 
   bluetooth = {
@@ -195,7 +209,9 @@ in
     format-charging = "{icon}󱐋{capacity}%";
     #format-plugged = "{icon}󰚥{capacity}%"; # https://github.com/Alexays/Waybar/pull/4616
     format-icons = [
-      "󱊡" "󱊢" "󱊣"
+      "󱊡"
+      "󱊢"
+      "󱊣"
     ];
 
     states = {
@@ -218,7 +234,12 @@ in
     format-paused = "{player_icon} {artist} - {title} {status_icon}";
     format-stopped = "{status_icon}";
     format-disconnected = "{status_icon}";
-    dynamic-order = [ "artist" "title" "position" "length" ];
+    dynamic-order = [
+      "artist"
+      "title"
+      "position"
+      "length"
+    ];
 
     tooltip = true;
     tooltip-format = "{player_icon} {artist} - {title}\n{album}\n{position}/{length}";
@@ -235,7 +256,7 @@ in
     };
 
     on-click = "playerctl --player=spotify play-pause";
-    on-click-right  = "hyprctl dispatch 'hl.dsp.workspace.toggle_special(\"spotify\")'; pgrep 'spotify' || spotify";
+    on-click-right = "hyprctl dispatch 'hl.dsp.workspace.toggle_special(\"spotify\")'; pgrep 'spotify' || spotify";
   };
 
   tray = {

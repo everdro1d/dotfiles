@@ -1,16 +1,27 @@
 {
   description = "Bare files flake";
 
-  outputs = { self, ... }:
+  outputs =
+    { self, ... }:
     let
-      systems = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
-      forAllSystems = f: builtins.listToAttrs (map (system: {
-        name = system;
-        value = f system;
-      }) systems);
-    in {
+      systems = [
+        "x86_64-linux"
+        "aarch64-linux"
+        "x86_64-darwin"
+        "aarch64-darwin"
+      ];
+      forAllSystems =
+        f:
+        builtins.listToAttrs (
+          map (system: {
+            name = system;
+            value = f system;
+          }) systems
+        );
+    in
+    {
       # remove this if the only use is an import statement (no pkg needed)
-      packages = forAllSystems (system: {
+      packages = forAllSystems (_system: {
         default = self;
       });
 

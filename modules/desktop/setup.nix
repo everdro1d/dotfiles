@@ -1,6 +1,12 @@
 { config, lib, ... }:
 let
-  inherit (lib) mkIf mkOption mkEnableOption mapAttrs types;
+  inherit (lib)
+    mkIf
+    mkOption
+    mkEnableOption
+    mapAttrs
+    types
+    ;
 
   cfg = config.dro1dSystems.desktop.setup;
   users = config.dro1dSystems.system.users.users;
@@ -32,16 +38,14 @@ in
   };
 
   config = mkIf cfg.enable {
-    environment.systemPackages = [ ]
-    ++ lib.optional cfg.pointerCursor.enable cfg.pointerCursor.package
-    ;
+    environment.systemPackages = lib.optional cfg.pointerCursor.enable cfg.pointerCursor.package;
 
-    home-manager.users = mapAttrs (username: u: {
+    home-manager.users = mapAttrs (_username: _u: {
       home.pointerCursor = mkIf cfg.pointerCursor.enable {
         enable = true;
-        name = cfg.pointerCursor.name; #"Vimix-cursors";
-        size = cfg.pointerCursor.size; #20;
-        package = cfg.pointerCursor.package; #pkgs.vimix-cursors;
+        name    = cfg.pointerCursor.name;    # "Vimix-cursors";
+        size    = cfg.pointerCursor.size;    # 20;
+        package = cfg.pointerCursor.package; # pkgs.vimix-cursors;
 
         hyprcursor.enable = true;
         gtk.enable = true;

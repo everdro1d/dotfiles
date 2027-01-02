@@ -1,7 +1,12 @@
 { config, lib, ... }:
 let
-  inherit (lib) mkIf mkOption mkEnableOption mapAttrs types;
-  inherit (config) nix-styles;
+  inherit (lib)
+    mkIf
+    mkOption
+    mkEnableOption
+    mapAttrs
+    types
+    ;
 
   cfg = config.dro1dSystems.libraries.gtk;
   con = config.dro1dSystems.desktop;
@@ -56,7 +61,7 @@ in
       };
     };
 
-    home-manager.users = mapAttrs (username: u: { config, ... }: {
+    home-manager.users = mapAttrs (_username: _u: { config, ... }: {
       gtk = {
         enable = true;
 

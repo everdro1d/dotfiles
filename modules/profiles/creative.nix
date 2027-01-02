@@ -7,7 +7,8 @@ let
   cfg = config.dro1dSystems.profiles.creative;
 in
 {
-  options.dro1dSystems.profiles.creative.enable = mkEnableOption "Enable the creative profile (default applications etc).";
+  options.dro1dSystems.profiles.creative.enable =
+    mkEnableOption "Enable the creative profile (default applications etc).";
 
   config = mkIf cfg.enable {
     dro1dSystems = {

@@ -5,14 +5,24 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
   };
 
-  outputs = { self, nixpkgs }:
+  outputs =
+    { nixpkgs, ... }:
     let
-      systems = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
-      eachSystem = f:
+      systems = [
+        "x86_64-linux"
+        "aarch64-linux"
+        "x86_64-darwin"
+        "aarch64-darwin"
+      ];
+      eachSystem =
+        f:
         nixpkgs.lib.foldl' nixpkgs.lib.recursiveUpdate { } (
           map (system: nixpkgs.lib.mapAttrs (_: value: { ${system} = value; }) (f system)) systems
         );
-    in eachSystem (system: let
+    in
+    eachSystem (
+      system:
+      let
         pkgs = import nixpkgs { inherit system; };
 
         pythonPackages = pkgs.python3Packages;
@@ -22,9 +32,10 @@
         version = "1.0.0";
 
         # Runtime Python dependencies shared between package and devShell
-        pythonDeps = ps: with ps; [
-          argcomplete
-        ];
+        pythonDeps =
+          ps: with ps; [
+            argcomplete
+          ];
 
         app = pythonPackages.buildPythonApplication {
           inherit pname description version;

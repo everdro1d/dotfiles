@@ -1,7 +1,8 @@
 { config, lib, ... }:
 let
   cfg = config.dro1dSystems.containers.name;
-in {
+in
+{
   options.dro1dSystems.containers.name = {
     enable = lib.mkEnableOption "<name> container";
   };

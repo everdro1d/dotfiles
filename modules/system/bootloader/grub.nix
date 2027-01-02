@@ -1,8 +1,20 @@
-{ inputs, config, lib, pkgs, ... }:
+{
+  inputs,
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
-  inherit (lib) mkIf types mkOption mkEnableOption;
+  inherit (lib)
+    mkIf
+    types
+    mkOption
+    mkEnableOption
+    ;
   cfg = config.dro1dSystems.system.bootloader.grub;
-in {
+in
+{
   options.dro1dSystems.system.bootloader.grub = {
     enable = mkEnableOption "GRUB bootloader configuration";
 
@@ -28,7 +40,7 @@ in {
     defaultEntry = mkOption {
       type = with types; either int str;
       default = "0";
-      apply = builtins.toString;
+      apply = toString;
       description = ''
         Index of the default menu item to be booted.
         Can also be set to "saved", which will make GRUB select
@@ -67,7 +79,12 @@ in {
       };
 
       resolution = mkOption {
-        type = types.enum [ "1080p" "1920x1200" "2k" "4k" ];
+        type = types.enum [
+          "1080p"
+          "1920x1200"
+          "2k"
+          "4k"
+        ];
         default = "1080p";
         description = "Set resolution of main screen";
       };
@@ -91,26 +108,31 @@ in {
       systemd-boot.enable = false;
       timeout = cfg.timeout;
 
-      efi = mkIf (cfg.isEfi) {
+      efi = mkIf cfg.isEfi {
         canTouchEfiVariables = true;
         efiSysMountPoint = cfg.efiSysMountPoint;
       };
 
-      grub = let
-        themePkg = inputs.wuthering-grub2-themes.grubThemes.${pkgs.stdenv.hostPlatform.system}."${cfg.theme.name}"."${cfg.theme.resolution}";
-      in {
-        enable = true;
-        devices = if cfg.devices != null then cfg.devices else (if cfg.isEfi then [ "nodev" ] else [ "/dev/sda" ]);
-        useOSProber = cfg.useOSProber;
-        efiSupport = cfg.isEfi;
-        configurationLimit = 30;
-        default = cfg.defaultEntry;
+      grub =
+        let
+          themePkg =
+            inputs.wuthering-grub2-themes.grubThemes.${pkgs.stdenv.hostPlatform.system}."${cfg.theme.name
+            }"."${cfg.theme.resolution}";
+        in
+        {
+          enable = true;
+          devices =
+            if cfg.devices != null then cfg.devices else (if cfg.isEfi then [ "nodev" ] else [ "/dev/sda" ]);
+          useOSProber = cfg.useOSProber;
+          efiSupport = cfg.isEfi;
+          configurationLimit = 30;
+          default = cfg.defaultEntry;
 
-        gfxmodeEfi  = mkIf (cfg.theme.enable) cfg.theme.gfxScreenSize;
-        gfxmodeBios = mkIf (cfg.theme.enable) cfg.theme.gfxScreenSize;
-        theme       = mkIf (cfg.theme.enable) themePkg;
-        splashImage = mkIf (cfg.theme.enable) "${themePkg}/background.jpg";
-      };
+          gfxmodeEfi  = mkIf cfg.theme.enable cfg.theme.gfxScreenSize;
+          gfxmodeBios = mkIf cfg.theme.enable cfg.theme.gfxScreenSize;
+          theme       = mkIf cfg.theme.enable themePkg;
+          splashImage = mkIf cfg.theme.enable "${themePkg}/background.jpg";
+        };
     };
   };
 }

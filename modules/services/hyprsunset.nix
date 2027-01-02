@@ -1,6 +1,17 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
-  inherit (lib) mkIf mkEnableOption mkOption types mapAttrs;
+  inherit (lib)
+    mkIf
+    mkEnableOption
+    mkOption
+    types
+    mapAttrs
+    ;
 
   cfg = config.dro1dSystems.services.hyprsunset;
   users = config.dro1dSystems.system.users.users;
@@ -26,17 +37,19 @@ in
   };
 
   config = mkIf cfg.enable {
-    assertions = [{
-      assertion = config.dro1dSystems.desktop.wm.hyprland.enable;
-      message = "Error: cant enable ${cfg} - hyprland is not enabled.";
-    }];
+    assertions = [
+      {
+        assertion = config.dro1dSystems.desktop.wm.hyprland.enable;
+        message = "Error: cant enable ${cfg} - hyprland is not enabled.";
+      }
+    ];
 
     environment.systemPackages = [
       pkgs.hyprsunset
     ];
 
     home-manager = {
-      users = mapAttrs (username: u: {
+      users = mapAttrs (_username: _u: {
         services.hyprsunset = {
           enable = true;
           settings = {

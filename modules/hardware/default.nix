@@ -7,5 +7,5 @@
     ./tablet.nix
   ];
 
-  options.dro1dSystems.hardware = {};
+  options.dro1dSystems.hardware = { };
 }
