@@ -226,6 +226,7 @@ in
                   "https://github.com/uBlockOrigin/uAssets/raw/master/filters/filters-2024.txt"
                   "https://github.com/uBlockOrigin/uAssets/raw/master/filters/filters-2025.txt"
                   "https://github.com/uBlockOrigin/uAssets/raw/master/filters/filters-2026.txt"
+                  "https://github.com/uBlockOrigin/uAssets/raw/master/filters/filters-2027.txt"
                   "https://github.com/uBlockOrigin/uAssets/raw/master/filters/badware.txt"
                   "https://github.com/uBlockOrigin/uAssets/raw/master/filters/privacy.txt"
                   "https://github.com/uBlockOrigin/uAssets/raw/master/filters/privacy-removeparam.txt"
