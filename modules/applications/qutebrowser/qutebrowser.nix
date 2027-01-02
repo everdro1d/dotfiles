@@ -537,10 +537,11 @@ in
             map (file: pkgs.writeText file (builtins.readFile (dir + "/${file}"))) jsFiles;
 
           searchEngines = {
-            "DEFAULT" = "https://searxng.${TAILSCALE_NAME}.ts.net/search?q={}";
+            "DEFAULT" = "https://www.google.com/search?hl=en&q={}";
 
             # tailscale
             "ts" = "https://{}.${TAILSCALE_NAME}.ts.net";
+            "!xng" = "https://searxng.${TAILSCALE_NAME}.ts.net/search?q={}";
 
             "!nix" = "https://nixsearch.thekoppe.com/?q={}";
             "!npkg" = "https://search.nixos.org/packages?channel=unstable&query={}";
