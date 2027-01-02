@@ -75,6 +75,12 @@ in
             nixfmt
           ];
         };
+
+        xdg.configFile."statix/statix.toml".text = ''
+          disabled = [
+            "manual_inherit_from",
+          ]
+        '';
       }) users;
     };
   };
