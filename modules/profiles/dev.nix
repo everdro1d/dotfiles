@@ -28,6 +28,7 @@ in
 
       packages = {
         jq.enable = defTrue;
+        just.enable = defTrue;
       };
 
       # libraries.java.enable = defTrue;
