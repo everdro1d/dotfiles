@@ -1,0 +1,73 @@
+set dotenv-load := true
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+# Helper: runs commands inside `nix develop` if a flake exists, otherwise runs directly
+exec := if path_exists("flake.nix") == "true" { "nix develop -c" } else { "" }
+
+# List all available recipes
+[private]
+default:
+    @just --list --unsorted
+
+# --- Development & Building ---
+
+# Run the binary (passes extra args after `--`, e.g., `just run --port 8080`)
+[group('dev')]
+run *args:
+    {{exec}} cargo run -- {{args}}
+
+# Build in debug mode
+[group('dev')]
+build *args:
+    {{exec}} cargo build {{args}}
+
+# Build optimized release binary (uses `nix build` if flake exists, else `cargo build --release`)
+[group('dev')]
+release:
+    @if [ "{{path_exists('flake.nix')}}" = "true" ]; then \
+        nix build; \
+    else \
+        cargo build --release; \
+    fi
+
+# --- Quality & Testing ---
+
+# Format Rust code (and Nix files if present)
+[group('quality')]
+fmt:
+    {{exec}} cargo fmt --all
+    @if [ "{{path_exists('flake.nix')}}" = "true" ]; then \
+        nix fmt 2>/dev/null || true; \
+    fi
+
+# Run clippy lints (treats warnings as errors)
+[group('quality')]
+lint:
+    {{exec}} cargo clippy --all-targets --all-features -- -D warnings
+
+# Run tests (uses cargo-nextest if installed, otherwise standard cargo test)
+[group('quality')]
+test *args:
+    @if command -v cargo-nextest >/dev/null 2>&1; then \
+        {{exec}} cargo nextest run {{args}}; \
+    else \
+        {{exec}} cargo test {{args}}; \
+    fi
+
+# Run format check, clippy, and tests
+[group('quality')]
+check:
+    {{exec}} cargo fmt --all -- --check
+    {{exec}} cargo clippy --all-targets --all-features -- -D warnings
+    {{exec}} cargo test
+
+alias test := check # backup in case of habit
+
+# --- Maintenance ---
+
+# Clean Cargo target directory and Nix result symlinks
+[group('maintentance')]
+clean:
+    {{exec}} cargo clean
+    rm -rf result result-*
+

@@ -1,0 +1,73 @@
+# adapt this template to the needs of the project
+
+
+# Load .env automatically if present (won't error if missing)
+set dotenv-load := true
+
+# Use bash with strict error handling for all recipes
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+# Helper: runs commands inside `nix develop` if a flake exists, otherwise runs directly
+exec := if path_exists("flake.nix") == "true" { "nix develop -c" } else { "" }
+
+# Default recipe: print grouped list of commands when running `just`
+[private]
+default:
+    @just --list --unsorted
+
+# --- Development & Execution ---
+
+# Run the project (passes any extra args through)
+[group('dev')]
+run *args:
+    @if [ "{{path_exists('flake.nix')}}" = "true" ]; then \
+        nix run . -- {{args}}; \
+    else \
+        echo "Add non-flake run command here"; \
+    fi
+
+# Build the project
+[group('dev')]
+build *args:
+    @if [ "{{path_exists('flake.nix')}}" = "true" ]; then \
+        nix build {{args}}; \
+    else \
+        echo "Add non-flake build command here"; \
+    fi
+
+# --- Quality & Formatting ---
+
+# Format code (uses `nix fmt` if flake exists, otherwise local formatters)
+[group('quality')]
+fmt:
+    @if [ "{{path_exists('flake.nix')}}" = "true" ]; then \
+        nix fmt; \
+    else \
+        nixfmt . 2>/dev/null || prettier --write .; \
+    fi
+
+# Run tests and flake checks
+[group('quality')]
+check: fmt
+    @if [ "{{path_exists('flake.nix')}}" = "true" ]; then \
+        nix flake check; \
+    fi
+
+alias test := check # alias check to test due to habit
+
+# --- Nix Maintenance ---
+
+# Update flake inputs (or a single input: `just update nixpkgs`)
+[group('nix')]
+update input="":
+    @if [ -z "{{input}}" ]; then \
+        nix flake update; \
+    else \
+        nix flake update {{input}}; \
+    fi
+
+# Clean build artifacts and result symlinks
+[group('nix')]
+clean:
+    rm -rf result result-*
+

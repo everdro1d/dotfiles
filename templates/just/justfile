@@ -1,0 +1,47 @@
+# adapt this template to the needs of the project
+
+
+# Load .env automatically if present (won't error if missing)
+set dotenv-load := true
+
+# Use bash with strict error handling for all recipes
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+# Helper: runs commands inside `nix develop` if a flake exists, otherwise runs directly
+exec := if path_exists("flake.nix") == "true" { "nix develop -c" } else { "" }
+
+# Default recipe: print grouped list of commands when running `just`
+[private]
+default:
+    @just --list --unsorted
+
+# --- Development & Execution ---
+
+# Run the project (passes any extra args through if ending with '--')
+[group('dev')]
+run *args:
+    {{exec}} # whatever the run cmd is
+
+# Build the project
+[group('dev')]
+build *args:
+    {{exec}} # whatever the build cmd is
+
+# --- Quality & Formatting ---
+
+# Format code
+[group('quality')]
+fmt:
+    {{exec}} # whatever the fmt cmd is
+
+# Run tests (optionally append 'fmt')
+[group('quality')]
+test:
+    {{exec}} # whatever the validation cmd is
+
+alias check := test # alias test to check due to habit
+
+# --- Maintentance ---
+[group('maintentance')]
+clean:
+    {{exec}} #whatever the clean cmd is

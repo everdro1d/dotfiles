@@ -1,0 +1,60 @@
+set dotenv-load := true
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+# Helper: runs commands inside `nix develop` if a flake exists, otherwise runs directly
+exec := if path_exists("flake.nix") == "true" { "nix develop -c" } else { "" }
+
+# List all available recipes
+[private]
+default:
+    @just --list --unsorted
+
+# --- Development & Execution ---
+
+# Run the main entrypoint or module (e.g., `just run src/main.py --flag`)
+[group('dev')]
+run *args:
+    {{exec}} python3 {{args}}
+
+# Open an interactive Python REPL in the project environment
+[group('dev')]
+repl:
+    {{exec}} python3
+
+# --- Quality & Testing ---
+
+# Format code with ruff
+[group('quality')]
+fmt:
+    {{exec}} ruff format .
+
+# Lint and auto-fix issues with ruff
+[group('quality')]
+lint:
+    {{exec}} ruff check --fix .
+
+# Run static type checking
+[group('quality')]
+typecheck:
+    {{exec}} mypy .
+
+# Run the test suite with pytest
+[group('quality')]
+test *args:
+    {{exec}} pytest {{args}}
+
+# Run format, lint, typecheck, and tests in sequence
+[group('quality')]
+check: fmt lint typecheck test
+    @if [ "{{path_exists('flake.nix')}}" = "true" ]; then \
+        nix flake check; \
+    fi
+
+# --- Maintenance ---
+
+# Remove Python cache files, test artifacts, and Nix results
+[group('maintentance')]
+clean:
+    rm -rf .pytest_cache .mypy_cache .ruff_cache __pycache__ dist build *.egg-info result result-*
+    find . -type d -name "__pycache__" -exec rm -rf {} +
+
