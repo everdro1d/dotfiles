@@ -57,10 +57,16 @@ in
           withPython3 = false;
 
           extraPackages = with pkgs; [
+            # functionality and formatting
             ripgrep
             fd
             gcc
             tree-sitter
+
+            # lsp
+            statix
+            deadnix
+            nixfmt
           ];
         };
       }) users;
