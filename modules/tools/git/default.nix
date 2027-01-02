@@ -1,0 +1,8 @@
+{ ... }:
+{
+  imports = [
+    ./hooks
+
+    ./git.nix
+  ];
+}
